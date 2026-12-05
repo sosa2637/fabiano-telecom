@@ -64,3 +64,44 @@ body {
     display: block !important;
   }
 }
+
+
+/* Fabiano Telecom — premium storefront refresh */
+:root {
+  --ft-ink: #101828;
+  --ft-muted: #667085;
+  --ft-blue: #2457e6;
+  --ft-orange: #f07832;
+  --ft-line: #e8ebf0;
+  --ft-paper: #f7f8fa;
+}
+html { scroll-behavior: smooth; }
+body { color: var(--ft-ink); background: #fff; font-family: Arial, Helvetica, sans-serif; }
+::selection { background: #dbe7ff; color: #12348f; }
+header.sticky { box-shadow: 0 8px 30px rgba(16,24,40,.055); }
+header.sticky > div:first-child { background:#101828; border:0; }
+header.sticky > div:nth-child(2) { background:rgba(255,255,255,.96); backdrop-filter:blur(18px); }
+header.sticky nav { background:#fff; color:#344054; border-top:1px solid #eef0f3; }
+header.sticky nav a { color:#475467; border-radius:9px; margin:5px 2px; padding:11px 13px; }
+header.sticky nav a:hover { color:#2457e6; background:#f2f5ff; }
+header.sticky form input { background:#f6f7f9; border-color:#e7eaf0; border-radius:14px; }
+header.sticky form button { border-radius:12px; }
+main { width:100%; overflow:hidden; }
+main > div { gap:0 !important; }
+main section { scroll-margin-top:140px; }
+main section:not(:first-child) { margin-top:0; padding-top:clamp(2.5rem,5vw,5rem); padding-bottom:clamp(2.5rem,5vw,5rem); }
+main section .max-w-7xl { max-width:1440px; }
+main section h2 { letter-spacing:-.045em; font-weight:750; }
+main section .grid { row-gap:1.25rem; }
+main .bg-white.rounded-2xl, main .bg-white.rounded-3xl { border-color:#edf0f4; }
+main .shadow-xl { box-shadow:0 18px 55px rgba(16,24,40,.08); }
+footer { margin-top:2rem; }
+@media(max-width:767px) {
+ header.sticky > div:first-child { font-size:10px; }
+ header.sticky > div:first-child > div > div:last-child { display:none; }
+ header.sticky > div:nth-child(2) { padding-bottom:0; }
+ main section:not(:first-child) { padding-top:2.4rem; padding-bottom:2.4rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
