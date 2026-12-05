@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "prisma db push && prisma generate && node prisma/seed-products.js && next build",
+  "buildCommand": "prisma db push && prisma generate && next build",
   "regions": ["cdg1"],
   "headers": [
     {
