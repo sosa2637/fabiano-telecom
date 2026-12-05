@@ -77,11 +77,19 @@ export async function saveImageFile(file: File): Promise<UploadResult> {
         size: file.size,
       };
     } catch (err: any) {
-      console.warn("Échec upload Cloudinary, repli sur stockage local persistant:", err.message);
+      console.warn("Échec upload Cloudinary:", err.message);
+      if (process.env.VERCEL === "1") {
+        throw new Error("Le stockage Cloudinary est indisponible. Vérifiez CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY et CLOUDINARY_API_SECRET avant de réessayer.");
+      }
     }
   }
 
-  // 4. Stockage local persistant dans public/uploads/products/
+  // Vercel utilise un système de fichiers éphémère : ne jamais y enregistrer une image localement.
+  if (process.env.VERCEL === "1") {
+    throw new Error("Le téléversement en production nécessite la configuration de Cloudinary (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET).");
+  }
+
+  // 4. Stockage local pour le développement uniquement dans public/uploads/products/
   const uploadDir = path.join(process.cwd(), "public", "uploads", "products");
   if (!fs.existsSync(uploadDir)) {
     fs.mkdirSync(uploadDir, { recursive: true });
