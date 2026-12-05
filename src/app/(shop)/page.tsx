@@ -87,115 +87,40 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-16 pb-16">
-      {/* 1. HERO BANNER */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-8 pb-16 lg:pt-14 lg:pb-24">
-        {/* Decorative background glow */}
-        <div className="absolute top-0 right-1/4 -z-0 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl"></div>
-        <div className="absolute bottom-0 left-10 -z-0 h-80 w-80 rounded-full bg-orange-600/15 blur-3xl"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              {/* Pill Location */}
-              <div className="inline-flex items-center space-x-2 rounded-full bg-slate-800/80 px-4 py-1.5 text-xs font-semibold text-slate-200 border border-slate-700/60 backdrop-blur-sm">
-                <MapPin className="h-3.5 w-3.5 text-orange-400" />
-                <span>Boutique Physique Avenue Kennedy, Yaoundé</span>
-                <span className="h-1 w-1 rounded-full bg-slate-500"></span>
-                <span className="text-emerald-400 font-bold">Ouvert 7j/7</span>
-              </div>
-
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
-                Vente de Smartphones & Accessoires Certifiés à{" "}
-                <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-orange-400 bg-clip-text text-transparent">
-                  Yaoundé
-                </span>
-              </h1>
-
-              {/* Subtext */}
-              <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                Découvrez les derniers <span className="font-semibold text-white">iPhone, Samsung Galaxy, Tecno, Infinix</span> et accessoires d'origine au meilleur prix en FCFA. Retrait gratuit au comptoir Avenue Kennedy ou expédition sécurisée sous 24h dans les 10 régions du Cameroun.
-              </p>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-                <Link
-                  href="/catalogue"
-                  className="w-full sm:w-auto flex items-center justify-center space-x-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 hover:bg-blue-700 transition"
-                >
-                  <Smartphone className="h-4 w-4" />
-                  <span>Voir le catalogue (40+ modèles)</span>
-                </Link>
-
-                <a
-                  href={SITE_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto flex items-center justify-center space-x-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 hover:bg-[#128C7E] transition"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Commander sur WhatsApp</span>
-                </a>
-
-                <Link
-                  href="/contact"
-                  className="w-full sm:w-auto flex items-center justify-center space-x-2 rounded-xl bg-slate-800/90 border border-slate-700 px-5 py-3.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition"
-                >
-                  <MapPin className="h-4 w-4 text-orange-400" />
-                  <span>Nous trouver</span>
-                </Link>
-              </div>
-
-              {/* Trust Indicators */}
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/80 text-left">
-                <div>
-                  <p className="text-lg sm:text-xl font-black text-white">100%</p>
-                  <p className="text-[11px] text-slate-400">D'origine & Garantis</p>
-                </div>
-                <div>
-                  <p className="text-lg sm:text-xl font-black text-white">10 Régions</p>
-                  <p className="text-[11px] text-slate-400">Expédition Sécurisée</p>
-                </div>
-                <div>
-                  <p className="text-lg sm:text-xl font-black text-white">MoMo & OM</p>
-                  <p className="text-[11px] text-slate-400">Paiement Mobile Simple</p>
+      {/* 1. PREMIUM EDITORIAL HERO */}
+      <section className="relative overflow-hidden bg-[#0c1424] text-white">
+        <div className="pointer-events-none absolute -right-24 -top-32 h-[34rem] w-[34rem] rounded-full bg-blue-600/20 blur-[110px]"/>
+        <div className="pointer-events-none absolute -bottom-40 left-0 h-[28rem] w-[28rem] rounded-full bg-orange-500/10 blur-[100px]"/>
+        <div className="relative mx-auto grid min-h-[620px] max-w-[1440px] items-center gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:px-12 lg:py-20">
+          <div className="relative z-10 max-w-2xl">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.06] px-4 py-2 text-[11px] font-semibold text-slate-200 backdrop-blur"><span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"/><MapPin className="h-3.5 w-3.5 text-orange-300"/> Avenue Kennedy, Yaoundé <span className="text-slate-500">·</span><span className="text-emerald-300">Ouvert 7j/7</span></div>
+            <p className="mb-4 text-[11px] font-bold uppercase tracking-[.28em] text-blue-300">La technologie, en toute confiance</p>
+            <h1 className="max-w-[780px] text-[clamp(2.7rem,5.5vw,5.4rem)] font-semibold leading-[.99] tracking-[-.065em] text-white">Le meilleur de la tech.<br/><span className="bg-gradient-to-r from-blue-300 via-sky-200 to-orange-300 bg-clip-text text-transparent">Au cœur de Yaoundé.</span></h1>
+            <p className="mt-7 max-w-xl text-[15px] leading-7 text-slate-300 sm:text-base">iPhone, Samsung Galaxy, Tecno, Infinix et accessoires soigneusement sélectionnés. Retrouvez la boutique Fabiano Telecom en ligne et commandez simplement, partout au Cameroun.</p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/catalogue" className="inline-flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-4 text-sm font-bold text-white shadow-[0_12px_35px_rgba(37,99,235,.28)] transition hover:-translate-y-0.5 hover:bg-blue-500"><Smartphone className="h-4 w-4"/> Explorer le catalogue <ArrowRight className="h-4 w-4"/></Link>
+              <a href={SITE_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[.06] px-6 py-4 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"><MessageCircle className="h-4 w-4 text-emerald-300"/> Parler à un conseiller</a>
+            </div>
+            <div className="mt-12 grid max-w-lg grid-cols-3 border-t border-white/10 pt-6">
+              <div><p className="text-2xl font-semibold tracking-tight text-white">10</p><p className="mt-1 text-[10px] uppercase tracking-wider text-slate-400">Régions livrées</p></div>
+              <div className="border-l border-white/10 pl-5"><p className="text-2xl font-semibold tracking-tight text-white">7j/7</p><p className="mt-1 text-[10px] uppercase tracking-wider text-slate-400">À votre service</p></div>
+              <div className="border-l border-white/10 pl-5"><p className="text-2xl font-semibold tracking-tight text-white">MoMo</p><p className="mt-1 text-[10px] uppercase tracking-wider text-slate-400">& Orange Money</p></div>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-[570px]">
+            <div className="absolute -inset-5 rounded-[34px] bg-gradient-to-br from-blue-500/20 to-orange-400/10 blur-2xl"/>
+            <div className="relative overflow-hidden rounded-[28px] border border-white/15 bg-slate-800 p-2 shadow-2xl">
+              <div className="relative aspect-[4/4.7] overflow-hidden rounded-[21px] bg-slate-900">
+                <img src="/images/boutique-fabiano.jpg" alt="Équipe et espace de vente Fabiano Telecom à Yaoundé" className="h-full w-full object-cover object-center transition duration-700 hover:scale-[1.025]"/>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08111f] via-transparent to-transparent"/>
+                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7">
+                  <span className="mb-3 inline-flex rounded-full border border-white/15 bg-black/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.18em] text-white/80 backdrop-blur">Votre boutique à Yaoundé</span>
+                  <p className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Fabiano Telecom</p>
+                  <div className="mt-2 flex items-center justify-between gap-3"><p className="text-xs text-slate-300">Avenue Kennedy · Centre-ville</p><Link href="/contact" className="rounded-lg bg-[#f07832] px-4 py-2 text-xs font-bold text-white transition hover:bg-orange-500">Nous trouver</Link></div>
                 </div>
               </div>
             </div>
-
-            {/* Right Showcase: Real Boutique Photo */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md rounded-3xl bg-gradient-to-tr from-blue-500/20 to-orange-500/20 p-2 sm:p-3 ring-1 ring-white/10 shadow-2xl">
-                <div className="overflow-hidden rounded-2xl bg-slate-900 relative aspect-[4/4.5]">
-                  <img
-                    src="/images/boutique-fabiano.jpg"
-                    alt="Boutique Fabiano Telecom Avenue Kennedy Yaoundé"
-                    className="h-full w-full object-cover object-top hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
-
-                  {/* Overlaid Badge */}
-                  <div className="absolute bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur-md p-3.5 rounded-xl border border-white/10 flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-bold text-white flex items-center space-x-1.5">
-                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Boutique Fabiano Telecom</span>
-                      </p>
-                      <p className="text-[11px] text-slate-300">
-                        Avenue Kennedy, Yaoundé - En plein cœur de la ville
-                      </p>
-                    </div>
-                    <Link
-                      href="/contact"
-                      className="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold rounded-lg transition"
-                    >
-                      Plan
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <div className="absolute -bottom-5 -left-5 hidden rounded-2xl border border-white/10 bg-[#17243a] px-5 py-4 shadow-xl sm:block"><div className="flex items-center gap-2 text-xs font-semibold text-white"><ShieldCheck className="h-4 w-4 text-emerald-300"/> Sélection & garantie</div><p className="mt-1 text-[10px] text-slate-400">Un accompagnement de proximité</p></div>
           </div>
         </div>
       </section>
