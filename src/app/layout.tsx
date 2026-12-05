@@ -3,6 +3,8 @@ import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { SITE_INFO } from "@/lib/constants";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Fabiano Telecom | Téléphones & Accessoires - Avenue Kennedy, Yaoundé",
   description:
