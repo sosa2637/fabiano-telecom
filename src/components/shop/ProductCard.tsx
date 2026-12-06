@@ -12,7 +12,7 @@ interface ProductCardProps {
     id: string; name: string; slug: string; price: number; promoPrice?: number | null;
     isPromo?: boolean; isNew?: boolean; stock: number; condition: string;
     storage?: string | null; ram?: string | null; model?: string | null; color?: string | null;
-    warranty: string; brand?: { name: string; slug: string } | null;
+    warranty: string; catalogReviewRequired?: boolean; brand?: { name: string; slug: string } | null;
     category?: { name: string; slug: string } | null;
     images?: Array<{ url: string; altText?: string | null; isPrimary?: boolean }>;
   };
@@ -38,14 +38,14 @@ export default function ProductCard({ product }: ProductCardProps) {
     color: product.color, storage: product.storage, price: product.price, promoPrice: product.promoPrice, quantity: 1 });
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_45px_rgba(16,24,40,.10)]">
-      <div className="relative m-2.5 overflow-hidden rounded-[17px] bg-[#f5f6f8]">
-        <div className="relative aspect-[1/1.04] w-full p-5 sm:p-6">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_22px_55px_rgba(16,24,40,.12)]">
+      <div className="relative m-2.5 overflow-hidden rounded-[19px] bg-gradient-to-br from-[#f7f8fa] to-[#edf1f7]">
+        <div className="relative aspect-[1/1.08] w-full p-5 sm:p-6">
           <div className="absolute left-3 top-3 z-10 flex flex-col gap-1.5">
             {hasPromo && <span className="rounded-full bg-[#f07832] px-2.5 py-1 text-[10px] font-bold tracking-wide text-white">-{discountPercent}%</span>}
             {product.isNew && <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-slate-700 shadow-sm">Nouveau</span>}
           </div>
-          <span className="absolute right-3 top-3 z-10 rounded-full border border-white/80 bg-white/85 px-2.5 py-1 text-[9px] font-semibold text-slate-600 backdrop-blur">{product.condition}</span>
+          <span className="absolute right-3 top-3 z-10 rounded-full border border-white/80 bg-white/90 px-2.5 py-1 text-[9px] font-semibold text-slate-600 backdrop-blur">{product.condition}</span>
           <Link href={`/produit/${product.slug}`} className="flex h-full w-full items-center justify-center">
             <ProductImage src={mainImage} alt={product.name} className="transition-transform duration-500 group-hover:scale-105" />
           </Link>
@@ -55,11 +55,11 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
       </div>
       <div className="flex flex-1 flex-col px-4 pb-4 pt-1 sm:px-5">
-        <div className="mb-2 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[.13em] text-blue-600">
+        <div className="mb-2 flex items-center justify-between gap-2 text-[9px] font-bold uppercase tracking-[.13em] text-blue-600 sm:text-[10px]">
           <span className="truncate">{product.brand?.name || "Fabiano sélection"}</span>
           <span className="truncate text-slate-400">{product.category?.name || "Accessoire"}</span>
         </div>
-        <h3 className="min-h-[2.7rem] text-[13px] font-semibold leading-5 text-slate-900 sm:text-sm">
+        <h3 className="min-h-[2.7rem] text-[13px] font-bold leading-5 text-slate-900 sm:text-sm">
           <Link href={`/produit/${product.slug}`} className="transition-colors hover:text-blue-600">{product.name}</Link>
         </h3>
         <div className="mt-2 flex items-center gap-1.5 text-[10px] text-amber-700">
@@ -73,8 +73,8 @@ export default function ProductCard({ product }: ProductCardProps) {
               <p className="text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">{formatFCFA(currentPrice)}</p>
               {hasPromo && <p className="text-[10px] text-slate-400 line-through">{formatFCFA(product.price)}</p>}
             </div>
-            <span className={`mb-1 whitespace-nowrap text-[9px] font-semibold ${product.stock > 0 ? "text-emerald-700" : "text-amber-700"}`}>
-              {product.stock > 0 ? "● Disponible" : "Sur commande"}
+            <span className={`mb-1 whitespace-nowrap text-[9px] font-semibold ${product.catalogReviewRequired ? "text-amber-700" : product.stock > 0 ? "text-emerald-700" : "text-amber-700"}`}>
+              {product.catalogReviewRequired ? "Disponibilité à confirmer" : product.stock > 0 ? "● Disponible" : "Sur commande"}
             </span>
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-2">
