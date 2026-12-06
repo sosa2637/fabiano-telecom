@@ -20,7 +20,7 @@ export default function AboutPage() {
           À Propos de Fabiano Telecom
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-          Votre spécialiste agréé en vente de smartphones certifiés, accessoires officiels et services mobiles à Yaoundé et dans tout le Cameroun.
+          Votre boutique de smartphones et accessoires à Avenue Kennedy, Yaoundé : appareils neufs scellés, en boîte ouverte ou en bon état, selon les références.
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
           Implantée sur la prestigieuse <strong>Avenue Kennedy</strong>, l'épicentre historique de la téléphonie et des nouvelles technologies à Yaoundé, la boutique <strong>Fabiano Telecom</strong> s'est imposée comme une référence de confiance auprès des particuliers, professionnels et revendeurs camerounais.
         </p>
         <p>
-          Face à la prolifération des appareils contrefaits ou bloqués sur le marché local, notre mission fondatrice est simple : <strong>garantir l'authenticité absolue de chaque appareil vendu</strong>. Tous nos smartphones neufs sont vendus sous scellé d'origine constructeur, compatibles avec l'ensemble des réseaux camerounais (MTN, Orange, Camtel), avec facture en règle.
+          Nous proposons différents états d’appareils selon les arrivages : <strong>neufs scellés, neufs en boîte ouverte ou téléphones en bon état</strong>. Avant l’achat, notre équipe vous aide à vérifier l’état réel, les fonctions, les accessoires et les informations propres à chaque référence.
         </p>
 
         <h3 className="text-lg font-bold text-slate-900 pt-2">Nos 4 Piliers d'Excellence</h3>
@@ -54,10 +54,10 @@ export default function AboutPage() {
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5">
             <p className="font-bold text-slate-900 flex items-center space-x-1.5">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>Authenticité & Garantie Écrite</span>
+              <span>État annoncé & conditions claires</span>
             </p>
             <p className="text-xs text-slate-600">
-              Jusqu'à 1 an ou 24 mois de garantie constructeur sur nos téléphones neufs et reconditionnés testés.
+              Les conditions de garantie, de retour, de remplacement ou de remboursement sont précisées selon l’appareil et confirmées lors de l’achat.
             </p>
           </div>
 
@@ -84,10 +84,10 @@ export default function AboutPage() {
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1.5">
             <p className="font-bold text-slate-900 flex items-center space-x-1.5">
               <Users className="h-4 w-4 text-purple-600" />
-              <span>Accompagnement 7j/7 sur WhatsApp</span>
+              <span>Conseil & possibilité de troc</span>
             </p>
             <p className="text-xs text-slate-600">
-              Une assistance client humaine, courtoise et disponible en direct pour toutes vos questions.
+              Échangez avec l’équipe pour obtenir des conseils ou faire évaluer votre ancien téléphone en vue d’un troc.
             </p>
           </div>
         </div>
