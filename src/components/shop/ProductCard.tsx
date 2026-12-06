@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ShoppingBag, MessageCircle, Check, ShieldCheck, Zap, ArrowUpRight } from "lucide-react";
+import { ShoppingBag, MessageCircle, Check, ArrowUpRight, ImageOff } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatFCFA, createProductWhatsAppUrl } from "@/lib/whatsapp";
 import ProductImage from "@/components/ui/ProductImage";
@@ -57,14 +57,14 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="flex flex-1 flex-col px-4 pb-4 pt-1 sm:px-5">
         <div className="mb-2 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[.13em] text-blue-600">
           <span className="truncate">{product.brand?.name || "Fabiano sélection"}</span>
-          <span className="truncate text-slate-400">{product.storage || product.category?.name}</span>
+          <span className="truncate text-slate-400">{product.category?.name || "Accessoire"}</span>
         </div>
         <h3 className="min-h-[2.7rem] text-[13px] font-semibold leading-5 text-slate-900 sm:text-sm">
           <Link href={`/produit/${product.slug}`} className="transition-colors hover:text-blue-600">{product.name}</Link>
         </h3>
-        <div className="mt-2 flex items-center gap-2 text-[10px] text-slate-500">
-          {product.ram && <span className="rounded-md bg-slate-100 px-2 py-1">{product.ram} RAM</span>}
-          <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3 w-3 text-emerald-600"/> Garantie {product.warranty}</span>
+        <div className="mt-2 flex items-center gap-1.5 text-[10px] text-amber-700">
+          <ImageOff className="h-3.5 w-3.5" />
+          <span>Photo et caractéristiques à confirmer</span>
         </div>
         <div className="mt-auto border-t border-slate-100 pt-3.5">
           <div className="mb-3 flex items-end justify-between gap-2">
