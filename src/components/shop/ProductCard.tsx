@@ -64,7 +64,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </h3>
         <div className="mt-2 flex items-center gap-1.5 text-[10px] text-amber-700">
           <ImageOff className="h-3.5 w-3.5" />
-          <span>Photo et caractéristiques à confirmer</span>
+          <span>État indiqué : {product.condition} · à vérifier en boutique</span>
         </div>
         <div className="mt-auto border-t border-slate-100 pt-3.5">
           <div className="mb-3 flex items-end justify-between gap-2">
