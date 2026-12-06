@@ -175,11 +175,11 @@ function CatalogueContent() {
     maxPrice < 1000000;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-7">
       {/* Page Title & Breadcrumb */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 rounded-3xl border border-slate-200 bg-gradient-to-r from-white to-slate-50 px-5 py-6 sm:px-7 sm:py-7">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-blue-600">La sélection Fabiano Telecom</p>\n          <h1 className="text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">
             Catalogue Produits & Accessoires
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -197,10 +197,10 @@ function CatalogueContent() {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-8">
         {/* DESKTOP SIDEBAR FILTERS */}
         <aside className="hidden lg:block space-y-6">
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 space-y-5">
+          <div className="bg-white p-5 rounded-2xl shadow-[0_8px_30px_rgba(16,24,40,.045)] border border-slate-200/80 space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <span className="font-bold text-sm text-slate-900 flex items-center space-x-1.5">
                 <Filter className="h-4 w-4 text-blue-600" />
@@ -378,7 +378,7 @@ function CatalogueContent() {
         </aside>
 
         {/* PRODUCTS MAIN CONTENT */}
-        <main className="lg:col-span-3 space-y-6">
+        <main className="min-w-0 space-y-6">
           {/* Top Bar: Count & Sort */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80">
             <p className="text-xs font-semibold text-slate-600">
@@ -444,7 +444,7 @@ function CatalogueContent() {
               <p className="text-xs font-semibold text-slate-500">Chargement du catalogue Fabiano Telecom...</p>
             </div>
           ) : filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
