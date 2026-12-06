@@ -7,8 +7,8 @@ import { Smartphone, Lock, Mail, ArrowRight, ShieldCheck, AlertCircle } from "lu
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@fabianotelecom.cm");
-  const [password, setPassword] = useState("AdminFabiano2024!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -135,12 +135,7 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          {/* Demo Credentials Box */}
-          <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-[11px] text-slate-400 space-y-1">
-            <p className="font-bold text-slate-200">Identifiants de démonstration :</p>
-            <p>E-mail : <code className="text-amber-400 font-mono">admin@fabianotelecom.cm</code></p>
-            <p>Mot de passe : <code className="text-amber-400 font-mono">AdminFabiano2024!</code></p>
-          </div>
+          <p className="text-center text-[11px] leading-5 text-slate-500">Accès réservé aux comptes administrateurs autorisés. Si votre compte est inactif ou si vous avez perdu vos accès, contactez la direction de la boutique.</p>
         </div>
 
         <div className="text-center">
