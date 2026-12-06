@@ -285,11 +285,7 @@ export default function ProductDetailClient({
               {product.name}
             </h1>
 
-            {product.shortDesc && (
-              <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
-                {product.shortDesc}
-              </p>
-            )}
+            <p className="mt-2.5 text-xs sm:text-sm text-amber-700 leading-relaxed font-medium">Les caractéristiques détaillées sont en cours de vérification. Contactez la boutique pour confirmer la référence exacte avant commande.</p>
           </div>
 
           {/* Price Box */}
@@ -329,35 +325,7 @@ export default function ProductDetailClient({
             </div>
           </div>
 
-          {/* Key Attributes Pills */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            {product.storage && (
-              <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Stockage</span>
-                <span className="font-black text-slate-900 text-sm mt-0.5 block">{product.storage}</span>
-              </div>
-            )}
-            {product.ram && (
-              <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Mémoire RAM</span>
-                <span className="font-black text-slate-900 text-sm mt-0.5 block">{product.ram}</span>
-              </div>
-            )}
-            {product.color && (
-              <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Couleur</span>
-                <span className="font-bold text-slate-900 text-sm mt-0.5 truncate block">
-                  {product.color}
-                </span>
-              </div>
-            )}
-            <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-              <span className="text-[10px] text-slate-400 font-bold uppercase block">Garantie</span>
-              <span className="font-bold text-slate-900 text-sm mt-0.5 block">
-                {product.warranty}
-              </span>
-            </div>
-          </div>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">Référence, configuration, couleur et garantie à confirmer auprès de la boutique.</div>
 
           {/* Action CTAs */}
           <div className="space-y-3.5 pt-2">
@@ -470,11 +438,9 @@ export default function ProductDetailClient({
       {/* Description & Technical Specifications */}
       <div className="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 space-y-6">
         <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-          Description & Fiche Technique Détaillée
+          Informations produit
         </h2>
-        <div className="prose prose-sm text-slate-700 leading-relaxed max-w-none whitespace-pre-line text-xs sm:text-sm">
-          {product.description}
-        </div>
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">La fiche technique sera publiée après vérification du modèle et des informations communiquées par la boutique.</div>
       </div>
 
       {/* Similar Products */}
