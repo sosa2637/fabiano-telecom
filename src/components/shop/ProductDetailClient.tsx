@@ -311,7 +311,7 @@ export default function ProductDetailClient({
                 <div>
                   <span className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>En stock ({product.stock} dispo)</span>
+                    <span>Stock indiqué : {product.stock} · à confirmer</span>
                   </span>
                   <p className="text-[11px] text-slate-500 mt-1 font-medium">
                     Boutique Avenue Kennedy
@@ -401,9 +401,9 @@ export default function ProductDetailClient({
                 <MapPin className="h-4 w-4" />
               </div>
               <div>
-                <strong className="text-slate-900 block font-bold">Retrait Immédiat en Boutique :</strong>
+                <strong className="text-slate-900 block font-bold">Retrait en boutique :</strong>
                 <span className="text-slate-600">
-                  Gratuit au comptoir Avenue Kennedy, Yaoundé. Venez tester votre téléphone sur place.
+                  Retrait à Avenue Kennedy, Yaoundé. Les modalités sont à confirmer avec la boutique.
                 </span>
               </div>
             </div>
@@ -413,9 +413,9 @@ export default function ProductDetailClient({
                 <Truck className="h-4 w-4" />
               </div>
               <div>
-                <strong className="text-slate-900 block font-bold">Livraison Yaoundé & Expédition 10 Régions :</strong>
+                <strong className="text-slate-900 block font-bold">Livraison & expédition :</strong>
                 <span className="text-slate-600">
-                  Coursier moto rapide à Yaoundé (1 500 FCFA) ou expédition sécurisée sous 24h par agence (Buca, Touristique Express, Finexs) dans tout le Cameroun.
+                  Contactez la boutique pour confirmer les destinations desservies, le transporteur, les délais et les frais.
                 </span>
               </div>
             </div>
@@ -425,9 +425,9 @@ export default function ProductDetailClient({
                 <ShieldCheck className="h-4 w-4" />
               </div>
               <div>
-                <strong className="text-slate-900 block font-bold">Garantie & Facture Officielle :</strong>
+                <strong className="text-slate-900 block font-bold">Garantie & facture :</strong>
                 <span className="text-slate-600">
-                  Garantie {product.warranty} avec facture authentique remise à l'achat.
+                  Les conditions de garantie et la remise de facture sont à confirmer pour cette référence.
                 </span>
               </div>
             </div>
