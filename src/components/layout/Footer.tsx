@@ -37,10 +37,8 @@ export default function Footer() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">Informations produit</p>
-              <p className="text-slate-400 mt-0.5 leading-relaxed">
-                Les caractéristiques, l’état et les conditions de garantie sont à confirmer pour chaque référence.
-              </p>
+              <p className="font-bold text-white text-sm">État clairement annoncé</p>
+              <p className="text-slate-400 mt-0.5 leading-relaxed">Neuf scellé, boîte ouverte ou bon état : l’état de chaque téléphone est précisé avant l’achat.</p>
             </div>
           </div>
 
@@ -49,10 +47,8 @@ export default function Footer() {
               <CreditCard className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">Moyens de règlement</p>
-              <p className="text-slate-400 mt-0.5 leading-relaxed">
-                Les moyens de paiement disponibles sont précisés lors de la confirmation de commande.
-              </p>
+              <p className="font-bold text-white text-sm">Retour & solutions</p>
+              <p className="text-slate-400 mt-0.5 leading-relaxed">Retour, remplacement ou remboursement selon les conditions convenues à l’achat.</p>
             </div>
           </div>
 
@@ -61,10 +57,8 @@ export default function Footer() {
               <MessageCircle className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">Conseil sur WhatsApp</p>
-              <p className="text-slate-400 mt-0.5 leading-relaxed">
-                Contactez la boutique pour obtenir des conseils et vérifier la disponibilité des articles.
-              </p>
+              <p className="font-bold text-white text-sm">Troc possible</p>
+              <p className="text-slate-400 mt-0.5 leading-relaxed">Vous pouvez proposer votre ancien téléphone en échange, après évaluation en boutique.</p>
             </div>
           </div>
         </div>
@@ -82,7 +76,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Découvrez une sélection de smartphones et d’accessoires. Notre équipe vous accompagne pour vérifier les informations et la disponibilité avant votre achat.
+              Smartphones neufs scellés, en boîte ouverte ou en bon état : découvrez nos appareils et échangez avec l’équipe sur les conditions de retour, remplacement, remboursement et troc.
             </p>
             <div className="pt-2">
               <div className="flex items-center space-x-2 text-xs text-slate-400">
