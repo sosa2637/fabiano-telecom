@@ -17,7 +17,7 @@ export async function generateMetadata({
 
   return {
     title: `${product.name} - Prix au Cameroun (FCFA) | Fabiano Telecom`,
-    description: `Achetez ${product.name} authentique à Yaoundé (Avenue Kennedy). ${product.shortDesc || product.description.slice(0, 150)}. Retrait boutique ou livraison Cameroun.`,
+    description: `${product.name} chez Fabiano Telecom. Contactez la boutique pour confirmer la disponibilité et les caractéristiques avant commande.`,
   };
 }
 
@@ -56,10 +56,25 @@ export default async function ProductPage({
     take: 4,
   });
 
+  const imageInventory = await prisma.product.findMany({
+    where: { isActive: true },
+    select: { images: { select: { url: true } } },
+  });
+  const imageUsage = new Map<string, number>();
+  imageInventory.forEach((item) => item.images.forEach((image) => {
+    imageUsage.set(image.url, (imageUsage.get(image.url) || 0) + 1);
+  }));
+  const cleanImages = (item: any) => ({
+    ...item,
+    images: item.images.filter((image: any) =>
+      !image.url.includes("/images/boutique-fabiano.jpg") && imageUsage.get(image.url) === 1
+    ),
+  });
+
   return (
     <ProductDetailClient
-      product={product}
-      similarProducts={similarProducts}
+      product={cleanImages(product)}
+      similarProducts={similarProducts.map(cleanImages)}
     />
   );
 }
