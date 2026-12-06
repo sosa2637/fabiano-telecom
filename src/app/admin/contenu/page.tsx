@@ -153,6 +153,18 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
+        <section className="space-y-4 border-t border-slate-100 pt-6">
+          <div><h2 className="text-base font-black text-slate-900">Conditions commerciales & service après-vente</h2><p className="mt-1 text-xs leading-5 text-slate-500">Ces informations seront affichées sur la page publique « Retours & garanties ». Renseignez uniquement les conditions réellement appliquées par la boutique.</p></div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div><label className="mb-1.5 block font-bold text-slate-700">Conditions de retour</label><textarea rows={3} value={settings.RETURN_POLICY || ""} onChange={(e) => handleChange("RETURN_POLICY", e.target.value)} placeholder="Délai, état exigé et justificatifs…" className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900" /></div>
+            <div><label className="mb-1.5 block font-bold text-slate-700">Conditions de remplacement</label><textarea rows={3} value={settings.REPLACEMENT_POLICY || ""} onChange={(e) => handleChange("REPLACEMENT_POLICY", e.target.value)} placeholder="Cas acceptés et procédure…" className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900" /></div>
+            <div><label className="mb-1.5 block font-bold text-slate-700">Conditions de remboursement</label><textarea rows={3} value={settings.REFUND_POLICY || ""} onChange={(e) => handleChange("REFUND_POLICY", e.target.value)} placeholder="Situations et modalités…" className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900" /></div>
+            <div><label className="mb-1.5 block font-bold text-slate-700">Conditions de garantie</label><textarea rows={3} value={settings.WARRANTY_POLICY || ""} onChange={(e) => handleChange("WARRANTY_POLICY", e.target.value)} placeholder="Couverture, durée et exclusions…" className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900" /></div>
+            <div className="sm:col-span-2"><label className="mb-1.5 block font-bold text-slate-700">Politique de troc / reprise</label><textarea rows={3} value={settings.TRADE_IN_POLICY || ""} onChange={(e) => handleChange("TRADE_IN_POLICY", e.target.value)} placeholder="Appareils repris, évaluation, valeur et complément éventuel…" className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900" /></div>
+          </div>
+          <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">Ces textes seront visibles par les clients. Vérifiez leur exactitude avant de les publier.</div>
+        </section>
+
         <div className="pt-4 border-t border-slate-100 flex justify-end">
           <button
             type="submit"
