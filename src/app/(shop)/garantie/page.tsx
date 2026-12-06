@@ -1,90 +1,38 @@
 import React from "react";
-import Link from "next/link";
-import { ShieldCheck, RotateCcw, AlertTriangle, CheckCircle, FileText } from "lucide-react";
+import { ShieldCheck, RotateCcw, RefreshCw, Smartphone, MessageCircle } from "lucide-react";
 import { SITE_INFO } from "@/lib/constants";
 
 export const metadata = {
-  title: "Garantie & Politique de Retour | Fabiano Telecom Yaoundé",
-  description: "Conditions de garantie constructeur et boutique jusqu'à 24 mois, SAV local et politique de retour chez Fabiano Telecom Avenue Kennedy.",
+  title: "Retours, échanges & garanties | Fabiano Telecom Yaoundé",
+  description: "Découvrez les possibilités de retour, remplacement, remboursement et troc chez Fabiano Telecom à Yaoundé. Conditions confirmées lors de l'achat.",
 };
 
 export default function WarrantyPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="text-center space-y-3">
-        <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
-          Achetez l'esprit tranquille
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          Garantie & Service Après-Vente (SAV)
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-          Chez Fabiano Telecom, chaque téléphone et accessoire vendu bénéficie d'une garantie claire et d'une prise en charge directe à notre boutique de Yaoundé.
-        </p>
+    <div className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="space-y-3 text-center">
+        <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Acheter en toute confiance</span>
+        <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Retours, remplacement & remboursement</h1>
+        <p className="mx-auto max-w-2xl text-sm leading-6 text-slate-600">Chez Fabiano Telecom, nous vous accompagnons après votre achat. Les solutions applicables et leurs conditions sont expliquées clairement par la boutique avant la validation de la vente.</p>
       </div>
-
-      <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <div className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-            <ShieldCheck className="h-5 w-5 text-emerald-600" />
-            <span>1. Durée et Couverture de la Garantie</span>
-          </h2>
-          <ul className="list-disc pl-5 space-y-1 text-xs">
-            <li><strong>Smartphones neufs (Apple, Samsung, Tecno, Infinix, itel, Xiaomi) :</strong> Garantie constructeur de 12 à 24 mois avec accès aux centres de service agréés (Carlcare, Samsung Service Center, etc.).</li>
-            <li><strong>Smartphones reconditionnés certifiés (Grade A+) :</strong> Garantie commerciale Fabiano Telecom de 6 mois pièces et main-d'œuvre.</li>
-            <li><strong>Accessoires d'origine (Chargeurs, écouteurs, câbles) :</strong> Garantie de 3 à 12 mois contre tout dysfonctionnement technique.</li>
-          </ul>
-        </div>
-
-        <div className="space-y-3 pt-4 border-t border-slate-100">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-            <FileText className="h-5 w-5 text-blue-600" />
-            <span>2. La Facture avec Cachet Officiel</span>
-          </h2>
-          <p>
-            Chaque achat donne lieu à la délivrance d'une facture détaillée portant le numéro IMEI unique de votre téléphone, la date d'achat et le cachet commercial de Fabiano Telecom. Conservez précieusement ce document qui fait foi pour toute prise en charge sous garantie.
-          </p>
-        </div>
-
-        <div className="space-y-3 pt-4 border-t border-slate-100">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-            <RotateCcw className="h-5 w-5 text-orange-600" />
-            <span>3. Droit d'Échange & Remplacement sous 72h</span>
-          </h2>
-          <p>
-            En cas de panne matérielle avérée constatée dès le déballage ou dans les 72 heures suivant la réception de votre commande, Fabiano Telecom procède au remplacement immédiat de votre appareil par un modèle identique neuf, sous réserve de la restitution de la boîte complète et de tous ses accessoires d'origine.
-          </p>
-        </div>
-
-        <div className="space-y-3 pt-4 border-t border-slate-100">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2 text-rose-700">
-            <AlertTriangle className="h-5 w-5 text-rose-600" />
-            <span>4. Exclusions de Garantie</span>
-          </h2>
-          <p className="text-xs">
-            Comme le prévoient les normes constructeurs internationales, la garantie ne couvre pas :
-          </p>
-          <ul className="list-disc pl-5 space-y-1 text-xs text-slate-600">
-            <li>La casse d'écran consécutive à une chute ou un choc mécanique violent.</li>
-            <li>L'oxydation due à une immersion dans un liquide (eau, transpiration excessive).</li>
-            <li>Les surtensions électriques causées par un chargeur non certifié ou une foudre.</li>
-            <li>Toute tentative de déblocage illégal ou de modification du système d'exploitation (root / jailbreak non autorisé).</li>
-          </ul>
-        </div>
-
-        <div className="pt-4 border-t border-slate-100 text-center space-y-2">
-          <p className="font-bold text-slate-900 text-xs">Un problème technique sur un appareil acheté chez nous ?</p>
-          <p className="text-xs text-slate-500">Contactez directement notre technicien SAV sur WhatsApp ou passez à la boutique Avenue Kennedy.</p>
-          <a
-            href={SITE_INFO.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 rounded-xl bg-blue-600 text-white px-5 py-2.5 text-xs font-bold hover:bg-blue-700 transition"
-          >
-            <span>Assistance SAV WhatsApp (+237 6 95 35 66 40)</span>
-          </a>
-        </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><RotateCcw className="h-6 w-6 text-blue-600" /><h2 className="mt-3 font-bold text-slate-900">Retour</h2><p className="mt-1 text-sm leading-6 text-slate-600">Une possibilité de retour est proposée. Contactez la boutique pour connaître le délai, l’état requis de l’appareil et les justificatifs à présenter.</p></div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><RefreshCw className="h-6 w-6 text-emerald-600" /><h2 className="mt-3 font-bold text-slate-900">Remplacement ou remboursement</h2><p className="mt-1 text-sm leading-6 text-slate-600">Selon la situation et les conditions convenues à l’achat, la boutique peut proposer un remplacement ou un remboursement.</p></div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><Smartphone className="h-6 w-6 text-orange-600" /><h2 className="mt-3 font-bold text-slate-900">Troc de téléphone</h2><p className="mt-1 text-sm leading-6 text-slate-600">Vous pouvez proposer votre ancien téléphone en échange d’un autre appareil. Le modèle, l’état et la valeur de reprise sont évalués par la boutique.</p></div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><ShieldCheck className="h-6 w-6 text-violet-600" /><h2 className="mt-3 font-bold text-slate-900">Garantie</h2><p className="mt-1 text-sm leading-6 text-slate-600">La garantie et sa durée dépendent du téléphone, de son état et des conditions annoncées au moment de la vente. Demandez-les et faites-les préciser sur votre preuve d’achat.</p></div>
       </div>
+      <div className="space-y-4 rounded-3xl border border-slate-200 bg-slate-50 p-6 text-sm leading-6 text-slate-700 sm:p-8">
+        <h2 className="text-lg font-bold text-slate-900">L’état de nos téléphones</h2>
+        <p>Selon les références proposées, les téléphones peuvent être :</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li><strong>Neufs scellés :</strong> boîte et scellés d’origine non ouverts.</li>
+          <li><strong>Neufs en boîte ouverte :</strong> emballage déjà ouvert, état et contenu à vérifier avec la boutique.</li>
+          <li><strong>En bon état :</strong> appareil d’occasion ou remis en état, avec son état réel présenté avant l’achat.</li>
+        </ul>
+        <p className="text-xs text-slate-500">L’état exact est celui annoncé pour chaque appareil. Nous vous recommandons de vérifier le téléphone, ses fonctions et ses accessoires avec le vendeur avant de régler.</p>
+        <div className="border-t border-slate-200 pt-4"><h3 className="font-bold text-slate-900">Avant de conclure votre achat</h3><p>Faites confirmer par écrit le prix, l’état, les accessoires inclus, la durée de garantie et les modalités de retour, de remplacement ou de remboursement applicables à votre appareil.</p></div>
+      </div>
+      <div className="space-y-2 text-center"><p className="font-bold text-slate-900">Une question sur un téléphone ou un troc ?</p><p className="text-sm text-slate-500">Écrivez à l’équipe ou passez à la boutique Avenue Kennedy, Yaoundé.</p><a href={SITE_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"><MessageCircle className="h-4 w-4" /> Contacter Fabiano Telecom</a></div>
     </div>
   );
 }
