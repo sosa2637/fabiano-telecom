@@ -1010,21 +1010,24 @@ export default function AdminProductsPage() {
                       onChange={(e) => setCondition(e.target.value)}
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold"
                     >
-                      <option value="Neuf">Neuf (Scellé d'origine)</option>
-                      <option value="Reconditionné">Reconditionné Certifié (Comme neuf)</option>
-                      <option value="Occasion">Occasion Premium Garanti</option>
+                      <option value="Neuf scellé">Neuf scellé (boîte fermée)</option>
+                      <option value="Neuf boîte ouverte">Neuf en boîte ouverte</option>
+                      <option value="Bon état">En bon état</option>
+                      <option value="Neuf">Neuf (ancienne fiche)</option>
+                      <option value="Reconditionné">Reconditionné</option>
+                      <option value="Occasion">Occasion</option>
                     </select>
                   </div>
 
                   <div>
                     <label className="font-bold text-slate-700 block mb-1">
-                      Garantie boutique / constructeur
+                      Garantie applicable à ce produit
                     </label>
                     <input
                       type="text"
                       value={warranty}
                       onChange={(e) => setWarranty(e.target.value)}
-                      placeholder="Ex: 1 an, 24 mois, 6 mois"
+                      placeholder="Ex: 3 mois, 6 mois, garantie constructeur…"
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs"
                     />
                   </div>
