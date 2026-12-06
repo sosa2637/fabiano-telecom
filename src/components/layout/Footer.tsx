@@ -25,9 +25,9 @@ export default function Footer() {
               <Truck className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">Expédition 10 Régions</p>
+              <p className="font-bold text-white text-sm">Livraison & expédition</p>
               <p className="text-slate-400 mt-0.5 leading-relaxed">
-                Livraison express à Yaoundé et expédition sécurisée via agences partout au Cameroun.
+                Les options et frais d’acheminement sont confirmés selon votre destination.
               </p>
             </div>
           </div>
@@ -37,9 +37,9 @@ export default function Footer() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">Produits Garantis</p>
+              <p className="font-bold text-white text-sm">Informations produit</p>
               <p className="text-slate-400 mt-0.5 leading-relaxed">
-                Smartphones certifiés d'origine avec facture et garantie constructeur ou boutique jusqu'à 24 mois.
+                Les caractéristiques, l’état et les conditions de garantie sont à confirmer pour chaque référence.
               </p>
             </div>
           </div>
@@ -49,9 +49,9 @@ export default function Footer() {
               <CreditCard className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">MTN MoMo & Orange Money</p>
+              <p className="font-bold text-white text-sm">Moyens de règlement</p>
               <p className="text-slate-400 mt-0.5 leading-relaxed">
-                Paiement mobile sécurisé sans frais cachés ou règlement en espèces à la livraison.
+                Les moyens de paiement disponibles sont précisés lors de la confirmation de commande.
               </p>
             </div>
           </div>
@@ -61,9 +61,9 @@ export default function Footer() {
               <MessageCircle className="h-5 w-5" />
             </div>
             <div>
-              <p className="font-bold text-white text-sm">Assistance WhatsApp 7j/7</p>
+              <p className="font-bold text-white text-sm">Conseil sur WhatsApp</p>
               <p className="text-slate-400 mt-0.5 leading-relaxed">
-                Notre équipe commerciale vous conseille et répond en direct au +237 6 95 35 66 40.
+                Contactez la boutique pour obtenir des conseils et vérifier la disponibilité des articles.
               </p>
             </div>
           </div>
@@ -82,12 +82,12 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              La boutique de référence pour l'achat de smartphones haut de gamme, téléphones économiques et accessoires d'origine à Yaoundé et dans tout le Cameroun.
+              Découvrez une sélection de smartphones et d’accessoires. Notre équipe vous accompagne pour vérifier les informations et la disponibilité avant votre achat.
             </p>
             <div className="pt-2">
               <div className="flex items-center space-x-2 text-xs text-slate-400">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Boutique physique Avenue Kennedy ouverte</span>
+                <span>Boutique située Avenue Kennedy, Yaoundé</span>
               </div>
               <div className="mt-3 flex items-center space-x-3">
                 <a
@@ -167,12 +167,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/livraison" className="hover:text-white transition">
-                  Conditions & Tarifs de Livraison
+                  Livraison & retrait
                 </Link>
               </li>
               <li>
                 <Link href="/garantie" className="hover:text-white transition">
-                  Garantie & Service Après-Vente
+                  Garantie & service après-vente
                 </Link>
               </li>
               <li>
