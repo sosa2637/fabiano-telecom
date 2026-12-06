@@ -325,7 +325,16 @@ export default function ProductDetailClient({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">Référence, configuration, couleur et garantie à confirmer auprès de la boutique.</div>
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-950">
+            <p className="font-bold">Votre achat chez Fabiano Telecom</p>
+            <p className="mt-1">L’état de l’appareil est indiqué sur la fiche : neuf scellé, boîte ouverte ou bon état. Vérifiez le téléphone et ses accessoires avec la boutique avant de finaliser votre achat.</p>
+            <div className="mt-3 grid grid-cols-1 gap-2 text-xs font-semibold sm:grid-cols-3">
+              <span className="flex items-center gap-1.5"><RotateCcw className="h-4 w-4" /> Retour possible</span>
+              <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4" /> Remplacement / remboursement</span>
+              <span className="flex items-center gap-1.5"><MessageCircle className="h-4 w-4" /> Troc envisageable</span>
+            </div>
+            <p className="mt-2 text-[11px] text-emerald-800">Les modalités et délais sont précisés par la boutique au moment de l’achat. Contactez-nous pour connaître les conditions applicables à cette référence.</p>
+          </div>
 
           {/* Action CTAs */}
           <div className="space-y-3.5 pt-2">
