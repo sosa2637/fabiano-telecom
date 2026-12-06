@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Smartphone, Search, ShoppingBag, Menu, X, Phone, MessageCircle, Truck, ArrowUpRight } from "lucide-react";
@@ -12,6 +13,15 @@ export default function Header() {
   const { totalItems } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMobileMenuOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener("keydown", closeOnEscape); };
+  }, [mobileMenuOpen]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,14 +77,17 @@ export default function Header() {
         </div>
       </nav>
 
-      {mobileMenuOpen && <div className="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-sm md:hidden" onClick={() => setMobileMenuOpen(false)}>
-        <div className="absolute right-0 top-0 h-full w-[min(88%,380px)] overflow-y-auto bg-white p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
-          <div className="mb-6 flex items-center justify-between"><strong className="text-lg text-slate-900">Explorer la boutique</strong><button onClick={() => setMobileMenuOpen(false)} className="rounded-xl bg-slate-100 p-2" aria-label="Fermer le menu"><X className="h-5 w-5" /></button></div>
-          <form onSubmit={handleSearch} className="relative mb-5"><input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Rechercher un produit…" aria-label="Rechercher un produit" className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 pr-11 text-sm" /><button type="submit" aria-label="Rechercher" className="absolute right-2 top-2 rounded-lg bg-blue-600 p-2 text-white"><Search className="h-4 w-4" /></button></form>
-          <div className="space-y-1">{links.map(([href, label]) => <Link key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700">{label}</Link>)}</div>
-          <a href={SITE_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 p-3 font-bold text-white"><MessageCircle className="h-4 w-4" /> WhatsApp Direct</a>
-        </div>
-      </div>}
+      {mobileMenuOpen && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[100] bg-slate-950/55 backdrop-blur-sm md:hidden" onClick={() => setMobileMenuOpen(false)}>
+          <aside role="dialog" aria-modal="true" aria-label="Menu de navigation" className="absolute inset-y-0 right-0 flex h-[100dvh] w-[min(88vw,390px)] flex-col overflow-y-auto overscroll-contain bg-white p-5 shadow-2xl sm:p-6" onClick={e => e.stopPropagation()}>
+            <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4"><div><strong className="block text-lg text-slate-900">Explorer la boutique</strong><span className="mt-1 block text-[11px] text-slate-500">Fabiano Telecom · Yaoundé</span></div><button onClick={() => setMobileMenuOpen(false)} className="rounded-xl bg-slate-100 p-2.5 text-slate-800" aria-label="Fermer le menu"><X className="h-5 w-5" /></button></div>
+            <form onSubmit={handleSearch} className="relative mb-5 shrink-0"><input value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="Rechercher un produit…" aria-label="Rechercher un produit" className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 pr-11 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><button type="submit" aria-label="Rechercher" className="absolute right-2 top-2 rounded-lg bg-blue-600 p-2 text-white"><Search className="h-4 w-4" /></button></form>
+            <nav aria-label="Navigation mobile" className="flex-1 space-y-1">{links.map(([href, label]) => <Link key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="block rounded-xl px-4 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700">{label}</Link>)}</nav>
+            <div className="mt-5 border-t border-slate-100 pt-5"><a href={SITE_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 p-3.5 font-bold text-white"><MessageCircle className="h-4 w-4" /> WhatsApp Direct</a><p className="mt-3 text-center text-[10px] text-slate-400">Avenue Kennedy · Yaoundé, Cameroun</p></div>
+          </aside>
+        </div>,
+        document.body
+      )}
     </header>
   );
 }
