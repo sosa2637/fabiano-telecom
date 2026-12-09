@@ -96,6 +96,7 @@ model Product {
   reviews        Review[]
   stocks         Stock[]
   stockMovements StockMovement[]
+  partnerOffers  PartnerOffer[]
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
 
