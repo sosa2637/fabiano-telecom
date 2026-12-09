@@ -29,6 +29,9 @@ export async function GET() {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé au super administrateur" }, { status: 403 });
+    }
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
   }
 }
@@ -43,7 +46,19 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Champs obligatoires manquants" }, { status: 400 });
     }
 
-    if (typeof name !== "string" || name.trim().length < 2 || name.trim().length > 100) {\n      return NextResponse.json({ error: "Nom invalide." }, { status: 400 });\n    }\n    if (typeof email !== "string" || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim())) {\n      return NextResponse.json({ error: "Adresse e-mail invalide." }, { status: 400 });\n    }\n    if (typeof password !== "string" || password.length < 12 || password.length > 128) {\n      return NextResponse.json({ error: "Le mot de passe doit contenir entre 12 et 128 caractères." }, { status: 400 });\n    }\n    const role = await prisma.role.findUnique({ where: { id: roleId } });\n    if (!role) return NextResponse.json({ error: "Rôle invalide." }, { status: 400 });\n\n    const existing = await prisma.user.findUnique({ where: { email: email.toLowerCase().trim() } });
+    if (typeof name !== "string" || name.trim().length < 2 || name.trim().length > 100) {
+      return NextResponse.json({ error: "Nom invalide." }, { status: 400 });
+    }
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return NextResponse.json({ error: "Adresse e-mail invalide." }, { status: 400 });
+    }
+    if (typeof password !== "string" || password.length < 12 || password.length > 128) {
+      return NextResponse.json({ error: "Le mot de passe doit contenir entre 12 et 128 caractères." }, { status: 400 });
+    }
+    const role = await prisma.role.findUnique({ where: { id: roleId } });
+    if (!role) return NextResponse.json({ error: "Rôle invalide." }, { status: 400 });
+
+    const existing = await prisma.user.findUnique({ where: { email: email.toLowerCase().trim() } });
     if (existing) {
       return NextResponse.json({ error: "Cet email est déjà utilisé." }, { status: 400 });
     }
@@ -73,6 +88,9 @@ export async function POST(req: Request) {
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé au super administrateur" }, { status: 403 });
     }
     return NextResponse.json({ error: "Erreur création utilisateur" }, { status: 500 });
   }
