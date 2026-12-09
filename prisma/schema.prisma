@@ -362,6 +362,7 @@ model Notification {
   isRead    Boolean  @default(false)
   link      String?
   createdAt DateTime @default(now())
+}
 
 // Commerçants partenaires du réseau Avenue Kennedy.
 // Les offres partenaires restent séparées du stock physique Fabiano.
@@ -402,6 +403,4 @@ model PartnerOffer {
   @@index([partnerId])
   @@index([availability])
   @@index([lastVerifiedAt])
-}
-
 }
