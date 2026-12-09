@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdminAuth, hashPassword, logAdminAction } from "@/lib/auth";
+import { requireSuperAdmin, hashPassword, logAdminAction } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    await requireAdminAuth();
+    await requireSuperAdmin();
     const [users, roles] = await Promise.all([
       prisma.user.findMany({
         select: {
@@ -35,7 +35,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireSuperAdmin();
     const body = await req.json();
     const { name, email, password, phone, roleId } = body;
 
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Champs obligatoires manquants" }, { status: 400 });
     }
 
-    const existing = await prisma.user.findUnique({ where: { email: email.toLowerCase().trim() } });
+    if (typeof name !== "string" || name.trim().length < 2 || name.trim().length > 100) {\n      return NextResponse.json({ error: "Nom invalide." }, { status: 400 });\n    }\n    if (typeof email !== "string" || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim())) {\n      return NextResponse.json({ error: "Adresse e-mail invalide." }, { status: 400 });\n    }\n    if (typeof password !== "string" || password.length < 12 || password.length > 128) {\n      return NextResponse.json({ error: "Le mot de passe doit contenir entre 12 et 128 caractères." }, { status: 400 });\n    }\n    const role = await prisma.role.findUnique({ where: { id: roleId } });\n    if (!role) return NextResponse.json({ error: "Rôle invalide." }, { status: 400 });\n\n    const existing = await prisma.user.findUnique({ where: { email: email.toLowerCase().trim() } });
     if (existing) {
       return NextResponse.json({ error: "Cet email est déjà utilisé." }, { status: 400 });
     }
