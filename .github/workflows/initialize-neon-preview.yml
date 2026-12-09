@@ -13,17 +13,24 @@ jobs:
     timeout-minutes: 15
     env:
       DATABASE_URL: ${{ secrets.NEON_PREVIEW_DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.NEON_PREVIEW_DIRECT_URL }}
     steps:
-      - name: Check required secret and Neon host
+      - name: Check required secrets and Neon endpoints
         shell: bash
         run: |
           set -euo pipefail
           test -n "${DATABASE_URL}" || { echo "Missing NEON_PREVIEW_DATABASE_URL"; exit 1; }
+          test -n "${DIRECT_URL}" || { echo "Missing NEON_PREVIEW_DIRECT_URL"; exit 1; }
           node -e '
-            const u = new URL(process.env.DATABASE_URL);
-            if (u.protocol !== "postgresql:" && u.protocol !== "postgres:") throw new Error("Expected PostgreSQL URL");
-            if (!u.hostname.endsWith(".neon.tech")) throw new Error("Refusing to run: database host is not Neon");
-            if (!u.hostname.includes("-pooler.")) throw new Error("Refusing to run: expected Neon pooled endpoint");
+            const pooled = new URL(process.env.DATABASE_URL);
+            const direct = new URL(process.env.DIRECT_URL);
+            for (const u of [pooled, direct]) {
+              if (u.protocol !== "postgresql:" && u.protocol !== "postgres:") throw new Error("Expected PostgreSQL URL");
+              if (!u.hostname.endsWith(".neon.tech")) throw new Error("Refusing to run: database host is not Neon");
+            }
+            if (!pooled.hostname.includes("-pooler.")) throw new Error("Refusing to run: DATABASE_URL must be Neon pooled endpoint");
+            if (direct.hostname.includes("-pooler.")) throw new Error("Refusing to run: DIRECT_URL must be Neon direct endpoint");
+            if (pooled.hostname.replace("-pooler", "") !== direct.hostname) throw new Error("Refusing to run: pooled and direct URLs must target the same Neon host");
           '
       - uses: actions/checkout@v4
         with:
@@ -36,7 +43,7 @@ jobs:
         run: npm ci
       - name: Validate Prisma schema
         run: npx prisma validate
-      - name: Apply schema to isolated Neon database through pooled endpoint
+      - name: Apply schema to isolated Neon database
         run: npx prisma db push
       - name: Generate Prisma Client
         run: npx prisma generate
