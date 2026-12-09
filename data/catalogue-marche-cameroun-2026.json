@@ -60,62 +60,697 @@
       "url": "https://lebonplan.cm/products?categoryId=6aaecd2edf66ee5646b41a17",
       "type": "annonces",
       "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "salomonstore237-smartphones",
+      "name": "Salomonstore237 - smartphones et tablettes",
+      "url": "https://salomonstore237.cm/categorie/smartphone/",
+      "type": "detaillant",
+      "checkedAt": "2026-12-09"
     }
   ],
   "categories": [
-    {"name":"Smartphones","slug":"smartphones"},
-    {"name":"Téléphones basiques","slug":"telephones-basiques"},
-    {"name":"Tablettes","slug":"tablettes"},
-    {"name":"Ordinateurs portables","slug":"ordinateurs-portables"},
-    {"name":"Ordinateurs de bureau et composants","slug":"ordinateurs-bureau-composants"},
-    {"name":"Écrans et vidéoprojecteurs","slug":"ecrans-video"},
-    {"name":"Imprimantes et consommables","slug":"imprimantes-consommables"},
-    {"name":"Écouteurs et casques","slug":"audio-ecouteurs"},
-    {"name":"Enceintes et audio","slug":"audio-enceintes"},
-    {"name":"Chargeurs et câbles","slug":"chargeurs-cables"},
-    {"name":"Powerbanks et énergie","slug":"powerbanks-energie"},
-    {"name":"Coques et protections","slug":"coques-protections"},
-    {"name":"Stockage et mémoire","slug":"stockage-memoire"},
-    {"name":"Réseaux et connectivité","slug":"reseaux-connectivite"},
-    {"name":"Sécurité et vidéosurveillance","slug":"securite-videosurveillance"},
-    {"name":"Gaming et consoles","slug":"gaming-consoles"},
-    {"name":"Montres et objets connectés","slug":"objets-connectes"},
-    {"name":"Accessoires divers","slug":"accessoires-divers"}
+    {
+      "name": "Smartphones",
+      "slug": "smartphones"
+    },
+    {
+      "name": "Téléphones basiques",
+      "slug": "telephones-basiques"
+    },
+    {
+      "name": "Tablettes",
+      "slug": "tablettes"
+    },
+    {
+      "name": "Ordinateurs portables",
+      "slug": "ordinateurs-portables"
+    },
+    {
+      "name": "Ordinateurs de bureau et composants",
+      "slug": "ordinateurs-bureau-composants"
+    },
+    {
+      "name": "Écrans et vidéoprojecteurs",
+      "slug": "ecrans-video"
+    },
+    {
+      "name": "Imprimantes et consommables",
+      "slug": "imprimantes-consommables"
+    },
+    {
+      "name": "Écouteurs et casques",
+      "slug": "audio-ecouteurs"
+    },
+    {
+      "name": "Enceintes et audio",
+      "slug": "audio-enceintes"
+    },
+    {
+      "name": "Chargeurs et câbles",
+      "slug": "chargeurs-cables"
+    },
+    {
+      "name": "Powerbanks et énergie",
+      "slug": "powerbanks-energie"
+    },
+    {
+      "name": "Coques et protections",
+      "slug": "coques-protections"
+    },
+    {
+      "name": "Stockage et mémoire",
+      "slug": "stockage-memoire"
+    },
+    {
+      "name": "Réseaux et connectivité",
+      "slug": "reseaux-connectivite"
+    },
+    {
+      "name": "Sécurité et vidéosurveillance",
+      "slug": "securite-videosurveillance"
+    },
+    {
+      "name": "Gaming et consoles",
+      "slug": "gaming-consoles"
+    },
+    {
+      "name": "Montres et objets connectés",
+      "slug": "objets-connectes"
+    },
+    {
+      "name": "Accessoires divers",
+      "slug": "accessoires-divers"
+    }
   ],
   "products": [
-    {"brand":"Apple","name":"Apple iPhone 17","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":243200,"condition":"Neuf annoncé","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPhone 16","category":"smartphones","variants":["128 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":200600,"condition":"Neuf annoncé","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPhone 16 Plus","category":"smartphones","variants":["512 Go"],"priceObservations":[{"seller":"JeFlexx (offre comparée)","priceFCFA":650000,"condition":"Neuf annoncé","source":"jeflexx-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPhone 15","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":200600,"condition":"Neuf annoncé","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPhone 15 Pro Max","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":270400,"condition":"Neuf annoncé","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPhone 14","category":"smartphones","variants":["128 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":124200,"condition":"Seconde main annoncée","source":"easyshop-smartphones"},{"seller":"Lebonplan Yaoundé","priceFCFA":181500,"condition":"Comme neuf annoncé","source":"lebonplan-phones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPhone 13","category":"smartphones","variants":["128 Go","512 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":169500,"condition":"Seconde main annoncée","source":"easyshop-smartphones"},{"seller":"JeFlexx (offre comparée)","priceFCFA":240000,"condition":"Condition à vérifier","source":"jeflexx-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPhone 12 Pro Max","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":112600,"condition":"Seconde main annoncée","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Samsung","name":"Samsung Galaxy S25 Ultra","category":"smartphones","variants":["256 Go","512 Go","1 To"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":170000,"condition":"Neuf annoncé - prix à vérifier","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Samsung","name":"Samsung Galaxy A56 5G","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":229500,"condition":"Neuf annoncé","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Samsung","name":"Samsung Galaxy A26 5G","category":"smartphones","variants":["128 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":166000,"condition":"Neuf annoncé","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Samsung","name":"Samsung Galaxy A18","category":"smartphones","variants":["128 Go","256 Go"],"priceObservations":[{"seller":"KMERPHONE","priceFCFA":129990,"condition":"Neuf annoncé - variante 128 Go","source":"kmerphone-smartphones"},{"seller":"KMERPHONE","priceFCFA":209990,"condition":"Neuf annoncé - variante 256 Go","source":"kmerphone-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Samsung","name":"Samsung Galaxy A08","category":"smartphones","variants":["64 Go","128 Go"],"priceObservations":[{"seller":"KMERPHONE","priceFCFA":92990,"condition":"Neuf annoncé - variante 64 Go","source":"kmerphone-smartphones"},{"seller":"KMERPHONE","priceFCFA":116990,"condition":"Neuf annoncé - variante 128 Go","source":"kmerphone-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Samsung","name":"Samsung Galaxy A07","category":"smartphones","variants":["64 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":66500,"condition":"Neuf annoncé","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Xiaomi / Redmi","name":"Xiaomi Redmi Note 17 Pro Max","category":"smartphones","variants":["256 Go","512 Go"],"priceObservations":[{"seller":"KMERPHONE","priceFCFA":279990,"condition":"Neuf annoncé - 256 Go","source":"kmerphone-smartphones"},{"seller":"JeFlexx (offre comparée)","priceFCFA":299500,"condition":"Offre comparée - variante à confirmer","source":"jeflexx-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Xiaomi / Redmi","name":"Xiaomi Redmi Note 15 4G","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Loving Tech","priceFCFA":200000,"condition":"Neuf annoncé","source":"lovingtech-phones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Xiaomi / Redmi","name":"Xiaomi Redmi 15C","category":"smartphones","variants":["128 Go","256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":70000,"condition":"Neuf annoncé - variante à confirmer","source":"easyshop-smartphones"},{"seller":"Loving Tech","priceFCFA":70000,"condition":"Neuf annoncé","source":"lovingtech-phones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Xiaomi / Redmi","name":"Xiaomi Redmi 14C","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Loving Tech","priceFCFA":65000,"condition":"Neuf annoncé","source":"lovingtech-phones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Tecno","name":"Tecno Camon 50","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":157500,"condition":"Neuf annoncé","source":"easyshop-smartphones"},{"seller":"JeFlexx (offre comparée)","priceFCFA":82500,"condition":"Écart de prix important - vérifier modèle/offre","source":"jeflexx-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Tecno","name":"Tecno Camon 50 Pro","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":187000,"condition":"Neuf annoncé","source":"easyshop-smartphones"},{"seller":"KMERPHONE / JeFlexx","priceFCFA":218000,"condition":"Offre comparée","source":"jeflexx-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Tecno","name":"Tecno Spark 50","category":"smartphones","variants":["128 Go","256 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":86500,"condition":"Neuf annoncé - variante 128 Go","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Tecno","name":"Tecno Pop 20","category":"smartphones","variants":["64 Go"],"priceObservations":[{"seller":"Easyshop Cameroun","priceFCFA":61000,"condition":"Neuf annoncé","source":"easyshop-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Infinix","name":"Infinix Hot 60 Pro","category":"smartphones","variants":["128 Go"],"priceObservations":[{"seller":"Salomonstore237","priceFCFA":125000,"condition":"Neuf annoncé - variante à confirmer","source":"lebonplan-phones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Infinix","name":"Infinix Hot 60i","category":"smartphones","variants":["à confirmer"],"priceObservations":[{"seller":"Salomonstore237","priceFCFA":77000,"condition":"Neuf annoncé","source":"lebonplan-phones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Infinix","name":"Infinix Note 50 Pro","category":"smartphones","variants":["à confirmer"],"priceObservations":[{"seller":"Salomonstore237","priceFCFA":145000,"condition":"Neuf annoncé","source":"lebonplan-phones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"itel","name":"itel A100Cs","category":"smartphones","variants":["64 Go"],"priceObservations":[{"seller":"KMERPHONE","priceFCFA":52990,"condition":"Neuf annoncé","source":"kmerphone-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"TCL","name":"TCL K70 Power 4G","category":"smartphones","variants":["256 Go"],"priceObservations":[{"seller":"KMERPHONE","priceFCFA":89990,"condition":"Neuf annoncé","source":"kmerphone-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Huawei","name":"Huawei P30 Lite","category":"smartphones","variants":["128 Go"],"priceObservations":[{"seller":"JeFlexx (offre comparée)","priceFCFA":145000,"condition":"État à confirmer","source":"jeflexx-smartphones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPad 11e génération","category":"tablettes","variants":["à confirmer"],"priceObservations":[{"seller":"Salomonstore237","priceFCFA":250000,"condition":"Neuf annoncé","source":"lebonplan-phones"}],"availability":"A_CONFIRMEr"},
-    {"brand":"Apple","name":"Apple iPad Air 2","category":"tablettes","variants":["64 Go","128 Go"],"priceObservations":[{"seller":"FAYA COMPUTER","priceFCFA":60000,"condition":"Ancien modèle - état à confirmer","source":"faya-computer"}],"availability":"A_CONFIRMEr"},
-    {"brand":"HP / Dell / Lenovo / Apple","name":"Ordinateurs portables professionnels et grand public","category":"ordinateurs-portables","variants":["Core i3/i5/i7 ou Ryzen; RAM/SSD à préciser par référence"],"priceObservations":[],"availability":"A_CONFIRMEr","note":"La source confirme les marques et catégories, pas un prix universel."},
-    {"brand":"Canon / HP","name":"Imprimantes et consommables","category":"imprimantes-consommables","variants":["Jet d'encre; laser; multifonction; toner/encre selon référence"],"priceObservations":[],"availability":"A_CONFIRMEr"},
-    {"brand":"TP-Link / Cisco / Fortinet","name":"Équipements réseau","category":"reseaux-connectivite","variants":["Routeurs; switches; points d'accès; équipements sécurité selon référence"],"priceObservations":[],"availability":"A_CONFIRMEr"},
-    {"brand":"Oraimo / JBL / Anker","name":"Audio, charge et énergie mobile","category":"audio-ecouteurs","variants":["Écouteurs; casques; enceintes; chargeurs; câbles; powerbanks - références à vérifier"],"priceObservations":[],"availability":"A_CONFIRMEr"}
+    {
+      "brand": "Apple",
+      "name": "Apple iPhone 17",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 243200,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPhone 16",
+      "category": "smartphones",
+      "variants": [
+        "128 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 200600,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPhone 16 Plus",
+      "category": "smartphones",
+      "variants": [
+        "512 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "JeFlexx (offre comparée)",
+          "priceFCFA": 650000,
+          "condition": "Neuf annoncé",
+          "source": "jeflexx-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPhone 15",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 200600,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPhone 15 Pro Max",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 270400,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPhone 14",
+      "category": "smartphones",
+      "variants": [
+        "128 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 124200,
+          "condition": "Seconde main annoncée",
+          "source": "easyshop-smartphones"
+        },
+        {
+          "seller": "Lebonplan Yaoundé",
+          "priceFCFA": 181500,
+          "condition": "Comme neuf annoncé",
+          "source": "lebonplan-phones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPhone 13",
+      "category": "smartphones",
+      "variants": [
+        "128 Go",
+        "512 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 169500,
+          "condition": "Seconde main annoncée",
+          "source": "easyshop-smartphones"
+        },
+        {
+          "seller": "JeFlexx (offre comparée)",
+          "priceFCFA": 240000,
+          "condition": "Condition à vérifier",
+          "source": "jeflexx-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPhone 12 Pro Max",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 112600,
+          "condition": "Seconde main annoncée",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Samsung",
+      "name": "Samsung Galaxy S25 Ultra",
+      "category": "smartphones",
+      "variants": [
+        "256 Go",
+        "512 Go",
+        "1 To"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 170000,
+          "condition": "Neuf annoncé - prix à vérifier",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Samsung",
+      "name": "Samsung Galaxy A56 5G",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 229500,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Samsung",
+      "name": "Samsung Galaxy A26 5G",
+      "category": "smartphones",
+      "variants": [
+        "128 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 166000,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Samsung",
+      "name": "Samsung Galaxy A18",
+      "category": "smartphones",
+      "variants": [
+        "128 Go",
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "KMERPHONE",
+          "priceFCFA": 129990,
+          "condition": "Neuf annoncé - variante 128 Go",
+          "source": "kmerphone-smartphones"
+        },
+        {
+          "seller": "KMERPHONE",
+          "priceFCFA": 209990,
+          "condition": "Neuf annoncé - variante 256 Go",
+          "source": "kmerphone-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Samsung",
+      "name": "Samsung Galaxy A08",
+      "category": "smartphones",
+      "variants": [
+        "64 Go",
+        "128 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "KMERPHONE",
+          "priceFCFA": 92990,
+          "condition": "Neuf annoncé - variante 64 Go",
+          "source": "kmerphone-smartphones"
+        },
+        {
+          "seller": "KMERPHONE",
+          "priceFCFA": 116990,
+          "condition": "Neuf annoncé - variante 128 Go",
+          "source": "kmerphone-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Samsung",
+      "name": "Samsung Galaxy A07",
+      "category": "smartphones",
+      "variants": [
+        "64 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 66500,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Xiaomi / Redmi",
+      "name": "Xiaomi Redmi Note 17 Pro Max",
+      "category": "smartphones",
+      "variants": [
+        "256 Go",
+        "512 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "KMERPHONE",
+          "priceFCFA": 279990,
+          "condition": "Neuf annoncé - 256 Go",
+          "source": "kmerphone-smartphones"
+        },
+        {
+          "seller": "JeFlexx (offre comparée)",
+          "priceFCFA": 299500,
+          "condition": "Offre comparée - variante à confirmer",
+          "source": "jeflexx-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Xiaomi / Redmi",
+      "name": "Xiaomi Redmi Note 15 4G",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Loving Tech",
+          "priceFCFA": 200000,
+          "condition": "Neuf annoncé",
+          "source": "lovingtech-phones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Xiaomi / Redmi",
+      "name": "Xiaomi Redmi 15C",
+      "category": "smartphones",
+      "variants": [
+        "128 Go",
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 70000,
+          "condition": "Neuf annoncé - variante à confirmer",
+          "source": "easyshop-smartphones"
+        },
+        {
+          "seller": "Loving Tech",
+          "priceFCFA": 70000,
+          "condition": "Neuf annoncé",
+          "source": "lovingtech-phones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Xiaomi / Redmi",
+      "name": "Xiaomi Redmi 14C",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Loving Tech",
+          "priceFCFA": 65000,
+          "condition": "Neuf annoncé",
+          "source": "lovingtech-phones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Tecno",
+      "name": "Tecno Camon 50",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 157500,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        },
+        {
+          "seller": "JeFlexx (offre comparée)",
+          "priceFCFA": 82500,
+          "condition": "Écart de prix important - vérifier modèle/offre",
+          "source": "jeflexx-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Tecno",
+      "name": "Tecno Camon 50 Pro",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 187000,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        },
+        {
+          "seller": "KMERPHONE / JeFlexx",
+          "priceFCFA": 218000,
+          "condition": "Offre comparée",
+          "source": "jeflexx-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Tecno",
+      "name": "Tecno Spark 50",
+      "category": "smartphones",
+      "variants": [
+        "128 Go",
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 86500,
+          "condition": "Neuf annoncé - variante 128 Go",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Tecno",
+      "name": "Tecno Pop 20",
+      "category": "smartphones",
+      "variants": [
+        "64 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Easyshop Cameroun",
+          "priceFCFA": 61000,
+          "condition": "Neuf annoncé",
+          "source": "easyshop-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Infinix",
+      "name": "Infinix Hot 60 Pro",
+      "category": "smartphones",
+      "variants": [
+        "128 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Salomonstore237",
+          "priceFCFA": 125000,
+          "condition": "Neuf annoncé - variante à confirmer",
+          "source": "salomonstore237-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Infinix",
+      "name": "Infinix Hot 60i",
+      "category": "smartphones",
+      "variants": [
+        "à confirmer"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Salomonstore237",
+          "priceFCFA": 77000,
+          "condition": "Neuf annoncé",
+          "source": "salomonstore237-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Infinix",
+      "name": "Infinix Note 50 Pro",
+      "category": "smartphones",
+      "variants": [
+        "à confirmer"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Salomonstore237",
+          "priceFCFA": 145000,
+          "condition": "Neuf annoncé",
+          "source": "salomonstore237-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "itel",
+      "name": "itel A100Cs",
+      "category": "smartphones",
+      "variants": [
+        "64 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "KMERPHONE",
+          "priceFCFA": 52990,
+          "condition": "Neuf annoncé",
+          "source": "kmerphone-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "TCL",
+      "name": "TCL K70 Power 4G",
+      "category": "smartphones",
+      "variants": [
+        "256 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "KMERPHONE",
+          "priceFCFA": 89990,
+          "condition": "Neuf annoncé",
+          "source": "kmerphone-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Huawei",
+      "name": "Huawei P30 Lite",
+      "category": "smartphones",
+      "variants": [
+        "128 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "JeFlexx (offre comparée)",
+          "priceFCFA": 145000,
+          "condition": "État à confirmer",
+          "source": "jeflexx-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPad 11e génération",
+      "category": "tablettes",
+      "variants": [
+        "à confirmer"
+      ],
+      "priceObservations": [
+        {
+          "seller": "Salomonstore237",
+          "priceFCFA": 250000,
+          "condition": "Neuf annoncé",
+          "source": "salomonstore237-smartphones"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Apple",
+      "name": "Apple iPad Air 2",
+      "category": "tablettes",
+      "variants": [
+        "64 Go",
+        "128 Go"
+      ],
+      "priceObservations": [
+        {
+          "seller": "FAYA COMPUTER",
+          "priceFCFA": 60000,
+          "condition": "Ancien modèle - état à confirmer",
+          "source": "faya-computer"
+        }
+      ],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "HP / Dell / Lenovo / Apple",
+      "name": "Ordinateurs portables professionnels et grand public",
+      "category": "ordinateurs-portables",
+      "variants": [
+        "Core i3/i5/i7 ou Ryzen; RAM/SSD à préciser par référence"
+      ],
+      "priceObservations": [],
+      "availability": "A_CONFIRMEr",
+      "note": "La source confirme les marques et catégories, pas un prix universel."
+    },
+    {
+      "brand": "Canon / HP",
+      "name": "Imprimantes et consommables",
+      "category": "imprimantes-consommables",
+      "variants": [
+        "Jet d'encre; laser; multifonction; toner/encre selon référence"
+      ],
+      "priceObservations": [],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "TP-Link / Cisco / Fortinet",
+      "name": "Équipements réseau",
+      "category": "reseaux-connectivite",
+      "variants": [
+        "Routeurs; switches; points d'accès; équipements sécurité selon référence"
+      ],
+      "priceObservations": [],
+      "availability": "A_CONFIRMEr"
+    },
+    {
+      "brand": "Oraimo / JBL / Anker",
+      "name": "Audio, charge et énergie mobile",
+      "category": "audio-ecouteurs",
+      "variants": [
+        "Écouteurs; casques; enceintes; chargeurs; câbles; powerbanks - références à vérifier"
+      ],
+      "priceObservations": [],
+      "availability": "A_CONFIRMEr"
+    }
   ]
 }
