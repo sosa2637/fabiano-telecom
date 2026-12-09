@@ -362,4 +362,46 @@ model Notification {
   isRead    Boolean  @default(false)
   link      String?
   createdAt DateTime @default(now())
+
+// Commerçants partenaires du réseau Avenue Kennedy.
+// Les offres partenaires restent séparées du stock physique Fabiano.
+model SupplierPartner {
+  id            String         @id @default(uuid())
+  name          String
+  contactName   String?
+  phone         String?
+  whatsapp      String?
+  address       String?
+  notes         String?
+  isActive      Boolean        @default(true)
+  offers        PartnerOffer[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([name])
+  @@index([isActive])
+}
+
+model PartnerOffer {
+  id                String          @id @default(uuid())
+  productId         String
+  product           Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  partnerId         String
+  partner           SupplierPartner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  partnerSku        String?
+  price             Float?
+  quantityReported  Int?
+  condition         String          @default("Neuf")
+  availability      String          @default("TO_CONFIRM") // AVAILABLE, OUT_OF_STOCK, TO_CONFIRM
+  lastVerifiedAt    DateTime?
+  notes             String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([productId])
+  @@index([partnerId])
+  @@index([availability])
+  @@index([lastVerifiedAt])
+}
+
 }
