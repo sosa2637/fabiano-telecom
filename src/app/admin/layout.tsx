@@ -26,6 +26,7 @@ import {
 const NAV_ITEMS = [
   { name: "Tableau de Bord", href: "/admin", icon: LayoutDashboard },
   { name: "Gestion Produits", href: "/admin/produits", icon: Smartphone },
+  { name: "Réseau partenaires", href: "/admin/partenaires", icon: Users },
   { name: "Commandes", href: "/admin/commandes", icon: ShoppingBag },
   { name: "Stocks & Mouvements", href: "/admin/stocks", icon: Layers },
   { name: "Paiements MoMo & OM", href: "/admin/paiements", icon: CreditCard },
