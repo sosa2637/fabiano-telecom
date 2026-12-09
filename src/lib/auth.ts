@@ -5,14 +5,8 @@ import { prisma } from "./prisma";
 
 function getJwtSecret(): Uint8Array {
   const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error(
-        "CRITICAL SECURITY CONFIGURATION ERROR: JWT_SECRET environment variable is missing in production!"
-      );
-    }
-    // Clé locale pour l'environnement de développement uniquement
-    return new TextEncoder().encode("fabiano_telecom_super_secret_jwt_key_2024_yaounde_kennedy_cm");
+  if (!secret || secret.length < 32) {
+    throw new Error("JWT_SECRET must be configured with at least 32 characters.");
   }
   return new TextEncoder().encode(secret);
 }
@@ -39,31 +33,67 @@ export async function createAdminToken(payload: AdminPayload): Promise<string> {
   return new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("7d")
+    .setExpirationTime("8h")
     .sign(getJwtSecret());
 }
 
 export async function verifyAdminToken(token: string): Promise<AdminPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, getJwtSecret());
-    return payload as unknown as AdminPayload;
-  } catch (error) {
+    const { payload } = await jwtVerify(token, getJwtSecret(), { algorithms: ["HS256"] });
+    if (
+      typeof payload.userId !== "string" ||
+      typeof payload.email !== "string" ||
+      typeof payload.name !== "string" ||
+      typeof payload.role !== "string"
+    ) return null;
+    return {
+      userId: payload.userId,
+      email: payload.email,
+      name: payload.name,
+      role: payload.role,
+    };
+  } catch {
     return null;
   }
 }
 
+/** Revalidate every session against the database so disabled/deleted users lose access immediately. */
 export async function getSessionAdmin(): Promise<AdminPayload | null> {
-  const cookieStore = cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
-  if (!token) return null;
-  return verifyAdminToken(token);
+  try {
+    const cookieStore = cookies();
+    const token = cookieStore.get(COOKIE_NAME)?.value;
+    if (!token) return null;
+
+    const payload = await verifyAdminToken(token);
+    if (!payload) return null;
+
+    const user = await prisma.user.findUnique({
+      where: { id: payload.userId },
+      include: { role: true },
+    });
+
+    if (!user || !user.isActive || user.email !== payload.email) return null;
+
+    return {
+      userId: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role.name,
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function requireAdminAuth(): Promise<AdminPayload> {
   const admin = await getSessionAdmin();
-  if (!admin) {
-    throw new Error("UNAUTHORIZED");
-  }
+  if (!admin) throw new Error("UNAUTHORIZED");
+  return admin;
+}
+
+export async function requireSuperAdmin(): Promise<AdminPayload> {
+  const admin = await requireAdminAuth();
+  if (admin.role !== "SUPER_ADMIN") throw new Error("FORBIDDEN");
   return admin;
 }
 
