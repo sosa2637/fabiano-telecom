@@ -1,0 +1,46 @@
+name: Initialize Neon preview database
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  initialize-preview-database:
+    if: github.ref == 'refs/heads/feat/marketplace-catalogue-kennedy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.NEON_PREVIEW_DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.NEON_PREVIEW_DIRECT_URL }}
+    steps:
+      - name: Check required secrets and Neon host
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${DATABASE_URL}" || { echo "Missing NEON_PREVIEW_DATABASE_URL"; exit 1; }
+          test -n "${DIRECT_URL}" || { echo "Missing NEON_PREVIEW_DIRECT_URL"; exit 1; }
+          node -e '
+            const urls = [process.env.DATABASE_URL, process.env.DIRECT_URL];
+            for (const raw of urls) {
+              const u = new URL(raw);
+              if (u.protocol !== "postgresql:" && u.protocol !== "postgres:") throw new Error("Expected PostgreSQL URL");
+              if (!u.hostname.endsWith(".neon.tech")) throw new Error("Refusing to run: database host is not Neon");
+            }
+          '
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/marketplace-catalogue-kennedy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate Prisma schema
+        run: npx prisma validate
+      - name: Apply schema to isolated Neon database
+        run: npx prisma db push
+      - name: Generate Prisma Client
+        run: npx prisma generate
