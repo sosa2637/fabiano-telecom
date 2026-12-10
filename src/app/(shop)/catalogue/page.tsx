@@ -80,20 +80,33 @@ function CatalogueContent() {
           (referenceData.brands || []).map((brand: any) => [brand.slug, brand])
         );
         const marketProducts = (referenceData.products || []).map((item: any) => {
-          const category = referenceCategories.get(item.category) || {
-            name: item.category || "Autre",
-            slug: item.category || "autre",
-          };
-          const brandSlug = String(item.brand || "")
+          // The API already returns brand/category objects; the JSON source stores strings.
+          // Accept both shapes so reference products never pass objects as React text.
+          const categoryValue =
+            typeof item.category === "object" ? item.category?.slug : item.category;
+          const category =
+            (typeof item.category === "object" && item.category?.name
+              ? item.category
+              : referenceCategories.get(categoryValue)) || {
+              name: categoryValue || "Autre",
+              slug: categoryValue || "autre",
+            };
+
+          const brandName =
+            typeof item.brand === "object" ? item.brand?.name : item.brand;
+          const brandSlug = String(brandName || "")
             .toLowerCase()
             .normalize("NFD")
-            .replace(/[\\u0300-\\u036f]/g, "")
+            .replace(/[\u0300-\u036f]/g, "")
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-|-$/g, "");
-          const brand = referenceBrands.get(brandSlug) || {
-            name: item.brand || "Autre",
-            slug: brandSlug || "autre",
-          };
+          const brand =
+            (typeof item.brand === "object" && item.brand?.name
+              ? item.brand
+              : referenceBrands.get(brandSlug)) || {
+              name: brandName || "Autre",
+              slug: brandSlug || "autre",
+            };
 
           return {
             ...item,
