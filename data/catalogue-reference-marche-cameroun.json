@@ -306,7 +306,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934654/fabiano-telecom/catalogue/gl-tecno-pop-20c-64.webp"
     },
     {
       "id": "gl-infinix-smart-20-64",
@@ -527,7 +528,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934658/fabiano-telecom/catalogue/gl-lenovo-ssd-ps8s-1to.jpg"
     },
     {
       "id": "gl-jbl-tune-flex-2",
