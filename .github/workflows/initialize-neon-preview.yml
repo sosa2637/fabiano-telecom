@@ -13,17 +13,24 @@ jobs:
     timeout-minutes: 15
     env:
       DATABASE_URL: ${{ secrets.NEON_PREVIEW_DATABASE_URL }}
+      # Prisma db push uses directUrl; override it with Neon Pooler for CI runners.
+      DIRECT_URL: ${{ secrets.NEON_PREVIEW_DATABASE_URL }}
     steps:
-      - name: Check required secret and Neon host
+      - name: Check isolated Neon pooled endpoint
         shell: bash
         run: |
           set -euo pipefail
           test -n "${DATABASE_URL}" || { echo "Missing NEON_PREVIEW_DATABASE_URL"; exit 1; }
+          test -n "${DIRECT_URL}" || { echo "Missing Neon pooled URL for Prisma directUrl override"; exit 1; }
           node -e '
-            const u = new URL(process.env.DATABASE_URL);
-            if (u.protocol !== "postgresql:" && u.protocol !== "postgres:") throw new Error("Expected PostgreSQL URL");
-            if (!u.hostname.endsWith(".neon.tech")) throw new Error("Refusing to run: database host is not Neon");
-            if (!u.hostname.includes("-pooler.")) throw new Error("Refusing to run: expected Neon pooled endpoint");
+            const urls = [process.env.DATABASE_URL, process.env.DIRECT_URL];
+            for (const raw of urls) {
+              const u = new URL(raw);
+              if (u.protocol !== "postgresql:" && u.protocol !== "postgres:") throw new Error("Expected PostgreSQL URL");
+              if (!u.hostname.endsWith(".neon.tech") || !u.hostname.includes("-pooler.")) {
+                throw new Error("Refusing to run: both Prisma URLs must use the Neon pooled endpoint");
+              }
+            }
           '
       - uses: actions/checkout@v4
         with:
