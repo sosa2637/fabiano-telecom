@@ -99,19 +99,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          psql "$DIRECT_URL" -v ON_ERROR_STOP=1 <<'SQL'
-          DO $
-          BEGIN
-            IF to_regclass('public.playing_with_neon') IS NOT NULL THEN
-              CREATE SCHEMA IF NOT EXISTS neon_sample_backup;
-              ALTER TABLE public.playing_with_neon SET SCHEMA neon_sample_backup;
-              RAISE NOTICE 'Preserved playing_with_neon in neon_sample_backup';
-            ELSE
-              RAISE NOTICE 'No Neon sample table to preserve';
-            END IF;
-          END
-          $;
-          SQL
+          if [ "$(psql "$DIRECT_URL" -Atqc "SELECT to_regclass('public.playing_with_neon') IS NOT NULL")" = "t" ]; then
+            psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -c "CREATE SCHEMA IF NOT EXISTS neon_sample_backup"
+            psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -c "ALTER TABLE public.playing_with_neon SET SCHEMA neon_sample_backup"
+            echo "Preserved playing_with_neon in neon_sample_backup."
+          else
+            echo "No Neon sample table to preserve."
+          fi
       - name: Apply schema to isolated Neon database using direct connection
         shell: bash
         run: |
