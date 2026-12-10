@@ -202,7 +202,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934568/fabiano-telecom/catalogue/gl-zte-nubia-v70-256.webp"
     },
     {
       "id": "gl-redmi-15c-256",
@@ -278,7 +279,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934572/fabiano-telecom/catalogue/gl-samsung-a27-128.webp"
     },
     {
       "id": "gl-samsung-a27-256",
@@ -290,7 +292,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934575/fabiano-telecom/catalogue/gl-samsung-a27-256.webp"
     },
     {
       "id": "gl-tecno-pop-20c-64",
@@ -314,7 +317,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934532/fabiano-telecom/catalogue/gl-infinix-smart-20-64.jpg"
     },
     {
       "id": "gl-iphone-18-pro-max-512",
@@ -327,7 +331,8 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "note": "Annonce du vendeur à revérifier avant publication commerciale."
+      "note": "Annonce du vendeur à revérifier avant publication commerciale.",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934617/fabiano-telecom/catalogue/gl-iphone-18-pro-max-512.webp"
     },
     {
       "id": "gl-samsung-s26-ultra-256",
@@ -365,7 +370,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Reconditionné annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934536/fabiano-telecom/catalogue/gl-iphone-16-refurb-128.png"
     },
     {
       "id": "gl-sandisk-ssd-1to",
@@ -402,7 +408,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934483/fabiano-telecom/catalogue/gl-hp-15-fd-ultra5-touch.jpg"
     },
     {
       "id": "gl-lenovo-thinkbook-16-g8",
@@ -452,7 +459,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934604/fabiano-telecom/catalogue/gl-dell-pro-15-essential.png"
     },
     {
       "id": "gl-acer-nitro-lite-3050",
@@ -464,7 +472,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934600/fabiano-telecom/catalogue/gl-acer-nitro-lite-3050.jpg"
     },
     {
       "id": "gl-acer-nitro-lite-4050",
@@ -476,7 +485,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934555/fabiano-telecom/catalogue/gl-acer-nitro-lite-4050.jpg"
     },
     {
       "id": "gl-aoc-24b30h2",
@@ -501,7 +511,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934609/fabiano-telecom/catalogue/gl-hp-wireless-mouse-w10.jpg"
     },
     {
       "id": "gl-lenovo-ssd-ps8s-1to",
@@ -525,7 +536,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934514/fabiano-telecom/catalogue/gl-jbl-tune-flex-2.jpg"
     },
     {
       "id": "gl-oraimo-boompop-air",
@@ -537,7 +549,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934613/fabiano-telecom/catalogue/gl-oraimo-boompop-air.webp"
     },
     {
       "id": "gl-or-oraimo-spacbuds2",
@@ -586,7 +599,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934587/fabiano-telecom/catalogue/gl-oraimo-powernova-q31.png"
     },
     {
       "id": "gl-camera-uniarch-uho-s2e",
@@ -598,7 +612,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934545/fabiano-telecom/catalogue/gl-camera-uniarch-uho-s2e.png"
     },
     {
       "id": "gl-camera-tapo-c200",
@@ -623,7 +638,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934549/fabiano-telecom/catalogue/gl-salicru-ups-1100.jpg"
     },
     {
       "id": "gl-salicru-ups-700",
@@ -635,7 +651,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934583/fabiano-telecom/catalogue/gl-salicru-ups-700.jpg"
     },
     {
       "id": "gl-samsung-tv-55-qled",
