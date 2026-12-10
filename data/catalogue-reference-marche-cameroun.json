@@ -267,7 +267,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934693/fabiano-telecom/catalogue/gl-redmi-a7-64.webp"
     },
     {
       "id": "gl-samsung-a27-128",
@@ -383,7 +384,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934697/fabiano-telecom/catalogue/gl-sandisk-ssd-1to.png"
     },
     {
       "id": "gl-hp-15-fd-ultra7",
@@ -447,7 +449,8 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934706/fabiano-telecom/catalogue/gl-hp-probook-440-g11.jpg"
     },
     {
       "id": "gl-dell-pro-15-essential",
@@ -575,7 +578,9 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934702/fabiano-telecom/catalogue/gl-depin-powerbank-20k.webp",
+      "imageNote": "Visuel représentatif du modèle DEPIN 20 000 mAh avec câbles intégrés; vérifier la correspondance exacte du boîtier."
     },
     {
       "id": "gl-depin-powerbank-50k",
@@ -587,7 +592,9 @@
       "seller": "Glotelho",
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM"
+      "availability": "A_CONFIRM",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934726/fabiano-telecom/catalogue/gl-depin-powerbank-50k.webp",
+      "imageNote": "Visuel illustratif d'un powerbank 50 000 mAh avec câbles intégrés; ne pas considérer comme photo certifiée du modèle DEPIN LD-63."
     },
     {
       "id": "gl-oraimo-powernova-q31",
