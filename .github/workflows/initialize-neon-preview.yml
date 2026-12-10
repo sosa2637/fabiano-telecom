@@ -32,7 +32,7 @@ jobs:
             if (direct.hostname.includes("-pooler.")) throw new Error("DIRECT_URL must use Neon direct endpoint");
             if (pooled.hostname.replace("-pooler", "") !== direct.hostname) throw new Error("Both URLs must target the same Neon endpoint");
             direct.searchParams.set("connect_timeout", "30");
-            require("node:fs").appendFileSync(process.env.GITHUB_ENV, "DIRECT_URL=" + direct.toString() + "\\n");
+            require("node:fs").appendFileSync(process.env.GITHUB_ENV, "DIRECT_URL=" + direct.toString() + String.fromCharCode(10));
           '
       - uses: actions/checkout@v4
         with:
