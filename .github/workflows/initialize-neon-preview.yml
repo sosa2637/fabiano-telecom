@@ -13,24 +13,26 @@ jobs:
     timeout-minutes: 15
     env:
       DATABASE_URL: ${{ secrets.NEON_PREVIEW_DATABASE_URL }}
-      # Prisma db push uses directUrl; override it with Neon Pooler for CI runners.
-      DIRECT_URL: ${{ secrets.NEON_PREVIEW_DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.NEON_PREVIEW_DIRECT_URL }}
     steps:
-      - name: Check isolated Neon pooled endpoint
+      - name: Check isolated Neon endpoints
         shell: bash
         run: |
           set -euo pipefail
           test -n "${DATABASE_URL}" || { echo "Missing NEON_PREVIEW_DATABASE_URL"; exit 1; }
-          test -n "${DIRECT_URL}" || { echo "Missing Neon pooled URL for Prisma directUrl override"; exit 1; }
+          test -n "${DIRECT_URL}" || { echo "Missing NEON_PREVIEW_DIRECT_URL"; exit 1; }
           node -e '
-            const urls = [process.env.DATABASE_URL, process.env.DIRECT_URL];
-            for (const raw of urls) {
-              const u = new URL(raw);
+            const pooled = new URL(process.env.DATABASE_URL);
+            const direct = new URL(process.env.DIRECT_URL);
+            for (const u of [pooled, direct]) {
               if (u.protocol !== "postgresql:" && u.protocol !== "postgres:") throw new Error("Expected PostgreSQL URL");
-              if (!u.hostname.endsWith(".neon.tech") || !u.hostname.includes("-pooler.")) {
-                throw new Error("Refusing to run: both Prisma URLs must use the Neon pooled endpoint");
-              }
+              if (!u.hostname.endsWith(".neon.tech")) throw new Error("Refusing to run: database host is not Neon");
             }
+            if (!pooled.hostname.includes("-pooler.")) throw new Error("DATABASE_URL must use Neon pooled endpoint");
+            if (direct.hostname.includes("-pooler.")) throw new Error("DIRECT_URL must use Neon direct endpoint");
+            if (pooled.hostname.replace("-pooler", "") !== direct.hostname) throw new Error("Both URLs must target the same Neon endpoint");
+            direct.searchParams.set("connect_timeout", "30");
+            require("node:fs").appendFileSync(process.env.GITHUB_ENV, "DIRECT_URL=" + direct.toString() + String.fromCharCode(10));
           '
       - uses: actions/checkout@v4
         with:
@@ -43,7 +45,21 @@ jobs:
         run: npm ci
       - name: Validate Prisma schema
         run: npx prisma validate
-      - name: Apply schema to isolated Neon database through pooled endpoint
-        run: npx prisma db push
+      - name: Apply schema to isolated Neon database using direct connection
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "Neon schema push attempt ${attempt}/3"
+            if npx prisma db push; then
+              exit 0
+            fi
+            if [ "${attempt}" -lt 3 ]; then
+              echo "Connection failed; waiting 10 seconds for Neon compute to become active..."
+              sleep 10
+            fi
+          done
+          echo "Neon schema push failed after 3 attempts."
+          exit 1
       - name: Generate Prisma Client
         run: npx prisma generate
