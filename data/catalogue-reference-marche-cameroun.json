@@ -176,7 +176,8 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "note": "Prix promotionnel observé sur la page du vendeur."
+      "note": "Prix promotionnel observé sur la page du vendeur.",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933696/fabiano-telecom/catalogue/redmi-17-4g.jpg"
     },
     {
       "id": "gl-google-pixel-10-pro-512",
@@ -189,7 +190,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://hi-stores.ru/upload/iblock/77d/6qhe3r4rp46fnuadri2fm7by9lnflbhg.jpg"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933716/fabiano-telecom/catalogue/gl-google-pixel-10-pro-512.jpg"
     },
     {
       "id": "gl-zte-nubia-v70-256",
@@ -253,7 +254,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://media.gadgetbytenepal.com/2026/05/Tecno-Spark-50-4G-Halo-Blue.png"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933836/fabiano-telecom/catalogue/gl-tecno-spark-50-128.png"
     },
     {
       "id": "gl-redmi-a7-64",
@@ -339,7 +340,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://smartkoshk.com/cdn/shop/files/uk-galaxy-s26-ultra-s948-577114-sm-s948bzkgeub-550747263.png?v=1772052040&width=1920"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933839/fabiano-telecom/catalogue/gl-samsung-s26-ultra-256.png"
     },
     {
       "id": "gl-tecno-camon-50-pro-256",
@@ -352,7 +353,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://cdn.beebom.com/mobile/tecno-camon-50-pro-front-back-3.png"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933842/fabiano-telecom/catalogue/gl-tecno-camon-50-pro-256.png"
     },
     {
       "id": "gl-iphone-16-refurb-128",
@@ -389,7 +390,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://cdn.billiger.com/dynimg/ffbKvi05pINof0p75-xL_SSDf1lgS3LE6hE8nUhH7Pc88MgR1b3VHcWvS03VxtgwF3TH_CReObJh4vRBpDL3BZym5vzT3AxAYCPPj8Yvu1l/HP-15-fd0068ng-Intel-Core-5-120U-16-GB-RAM-1-TB-SSD-FreeDOS-Natural-Silver.webp"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933847/fabiano-telecom/catalogue/gl-hp-15-fd-ultra7.gif"
     },
     {
       "id": "gl-hp-15-fd-ultra5-touch",
@@ -414,7 +415,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://p1-ofp.static.pub/medias/26775402917_ThinkBook16G8_202504170425391747835851134.png"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933851/fabiano-telecom/catalogue/gl-lenovo-thinkbook-16-g8.png"
     },
     {
       "id": "gl-lenovo-thinkpad-e14-g7",
@@ -427,7 +428,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://p1-ofp.static.pub/ShareResource/na/subseries/gallery/lenovo-thinkpad-e14-gen7-intel-14inch.png?height=584&width=584"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933858/fabiano-telecom/catalogue/gl-lenovo-thinkpad-e14-g7.png"
     },
     {
       "id": "gl-hp-probook-440-g11",
@@ -488,7 +489,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://ik.imagekit.io/intercompras/images/product/AOC_24B30H2.jpg"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933862/fabiano-telecom/catalogue/gl-aoc-24b30h2.jpg"
     },
     {
       "id": "gl-hp-wireless-mouse-w10",
@@ -549,7 +550,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://ng.jumia.is/cms/external/pet/OR537EA6YBH9JNAFAMZ/26eee31eb476766002c77149a0b4d5e2.jpg"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933866/fabiano-telecom/catalogue/gl-or-oraimo-spacbuds2.jpg"
     },
     {
       "id": "gl-depin-powerbank-20k",
@@ -610,7 +611,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://www.solocctv.co.id/image-product/img618-1693041432.png"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933873/fabiano-telecom/catalogue/gl-camera-tapo-c200.png"
     },
     {
       "id": "gl-salicru-ups-1100",
@@ -647,7 +648,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://www.cdiscount.com/pdt2/0/4/2/1/700x700/his1719015784042/rw/hisense-55e7nq-tv-qled-55-139-cm-4k-uhd-38.jpg"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933877/fabiano-telecom/catalogue/gl-samsung-tv-55-qled.jpg"
     }
   ],
   "plannedReferenceFamilies": [
