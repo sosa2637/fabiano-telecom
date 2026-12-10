@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import catalogue from "@/data/catalogue-reference-marche-cameroun.json";
+import catalogue from "../../../../data/catalogue-reference-marche-cameroun.json";
 
 export const dynamic = "force-static";
 
