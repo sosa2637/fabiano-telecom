@@ -398,6 +398,19 @@ export default function AdminProductsPage() {
     }
   };
 
+  const handleImportMarketCatalogue = async () => {
+    if (!confirm("Importer les références du catalogue dans la gestion des produits ? Les références déjà présentes seront conservées sans écraser leurs prix ni leurs stocks.")) return;
+    try {
+      const response = await fetch("/api/admin/catalogue-reference/import", { method: "POST" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Échec de l'import");
+      alert(`Import terminé : ${result.created} produit(s) ajouté(s), ${result.skipped} déjà présent(s).`);
+      await loadData();
+    } catch (error: any) {
+      alert(error.message || "Impossible d'importer le catalogue.");
+    }
+  };
+
   // Filtrage des produits
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
@@ -445,6 +458,14 @@ export default function AdminProductsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            onClick={handleImportMarketCatalogue}
+            className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition"
+          >
+            <Layers className="h-4 w-4" />
+            <span>Importer le catalogue de référence</span>
+          </button>
+
           <button
             onClick={() => {
               setCsvContent("");
