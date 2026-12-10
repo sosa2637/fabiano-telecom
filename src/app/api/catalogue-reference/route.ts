@@ -10,6 +10,7 @@ export async function GET() {
     brand: { name: item.brand, slug: item.brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") },
     category: { name: catalogue.categories.find((category: any) => category.slug === item.category)?.name || item.category, slug: item.category },
     variant: item.variant,
+    imageUrl: item.imageUrl || null,
     observedPrice: item.observedPrice ?? null,
     seller: item.seller,
     sourceUrl: catalogue.sources.find((source: any) => source.id === item.source)?.url || null,
