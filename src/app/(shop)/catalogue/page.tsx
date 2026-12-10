@@ -42,12 +42,16 @@ function CatalogueContent() {
     const s = searchParams.get("search") || "";
     const c = searchParams.get("category") || "";
     const b = searchParams.get("brand") || "";
+    const condition = searchParams.get("condition") || "";
+    const sort = searchParams.get("sort") || "featured";
     const isP = searchParams.get("isPromo") === "true";
     const isN = searchParams.get("isNew") === "true";
 
     setSearch(s);
     setSelectedCategory(c);
     setSelectedBrand(b);
+    setSelectedCondition(condition);
+    setSortBy(sort);
     setPromoOnly(isP);
     setNewOnly(isN);
   }, [searchParams]);
@@ -130,10 +134,10 @@ function CatalogueContent() {
         // Search
         if (search.trim()) {
           const q = search.toLowerCase();
-          const matchName = p.name.toLowerCase().includes(q);
-          const matchSku = p.sku.toLowerCase().includes(q);
-          const matchBrand = p.brand?.name?.toLowerCase().includes(q);
-          const matchModel = p.model?.toLowerCase().includes(q);
+          const matchName = String(p.name || "").toLowerCase().includes(q);
+          const matchSku = String(p.sku || "").toLowerCase().includes(q);
+          const matchBrand = String(p.brand?.name || "").toLowerCase().includes(q);
+          const matchModel = String(p.model || "").toLowerCase().includes(q);
           if (!matchName && !matchSku && !matchBrand && !matchModel) return false;
         }
 
@@ -196,6 +200,10 @@ function CatalogueContent() {
     maxPrice,
     sortBy,
   ]);
+
+  const conditionOptions = Array.from(
+    new Set(products.map((product) => product.condition).filter(Boolean))
+  ).sort((a, b) => String(a).localeCompare(String(b), "fr"));
 
   const clearAllFilters = () => {
     setSearch("");
@@ -406,7 +414,7 @@ function CatalogueContent() {
             <div className="pt-2 border-t border-slate-100">
               <label className="text-xs font-bold text-slate-700 block mb-2">État du produit</label>
               <div className="space-y-1">
-                {["", "Neuf", "Comme neuf (Reconditionné Grade A+)", "Très bon état (Occasion testée 30 points)"].map((cond) => (
+                {["", ...conditionOptions].map((cond) => (
                   <button
                     key={cond}
                     onClick={() => setSelectedCondition(cond)}
@@ -469,10 +477,28 @@ function CatalogueContent() {
                   <X className="h-3 w-3 cursor-pointer" onClick={() => setSelectedBrand("")} />
                 </span>
               )}
+              {selectedCondition && (
+                <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
+                  <span>État : {selectedCondition}</span>
+                  <X className="h-3 w-3 cursor-pointer" onClick={() => setSelectedCondition("")} />
+                </span>
+              )}
               {promoOnly && (
                 <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-medium">
                   <span>Promotions</span>
                   <X className="h-3 w-3 cursor-pointer" onClick={() => setPromoOnly(false)} />
+                </span>
+              )}
+              {newOnly && (
+                <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-medium">
+                  <span>Nouveautés</span>
+                  <X className="h-3 w-3 cursor-pointer" onClick={() => setNewOnly(false)} />
+                </span>
+              )}
+              {inStockOnly && (
+                <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-medium">
+                  <span>En stock</span>
+                  <X className="h-3 w-3 cursor-pointer" onClick={() => setInStockOnly(false)} />
                 </span>
               )}
               <button
@@ -574,6 +600,21 @@ function CatalogueContent() {
                   <option key={b.id} value={b.slug}>
                     {b.name}
                   </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Condition */}
+            <div>
+              <label className="text-xs font-bold text-slate-700 block mb-2">État du produit</label>
+              <select
+                value={selectedCondition}
+                onChange={(e) => setSelectedCondition(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl py-2 px-3 text-xs"
+              >
+                <option value="">Tous les états</option>
+                {conditionOptions.map((condition) => (
+                  <option key={condition} value={condition}>{condition}</option>
                 ))}
               </select>
             </div>
