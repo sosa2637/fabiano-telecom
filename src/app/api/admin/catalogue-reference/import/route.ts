@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdminAuth, logAdminAction } from "@/lib/auth";
 import { slugify } from "@/lib/utils";
-import catalogue from "../../../../../data/catalogue-reference-marche-cameroun.json";
+import catalogue from "../../../../../../data/catalogue-reference-marche-cameroun.json";
 
 export const dynamic = "force-dynamic";
 
