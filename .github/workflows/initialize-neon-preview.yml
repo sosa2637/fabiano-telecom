@@ -95,6 +95,23 @@ jobs:
           sudo apt-get install -y postgresql-client
           echo "Testing PostgreSQL connection with libpq..."
           psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -c "SELECT current_database(), current_user, NOW();"
+      - name: Preserve Neon sample table outside Prisma schema
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql "$DIRECT_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $
+          BEGIN
+            IF to_regclass('public.playing_with_neon') IS NOT NULL THEN
+              CREATE SCHEMA IF NOT EXISTS neon_sample_backup;
+              ALTER TABLE public.playing_with_neon SET SCHEMA neon_sample_backup;
+              RAISE NOTICE 'Preserved playing_with_neon in neon_sample_backup';
+            ELSE
+              RAISE NOTICE 'No Neon sample table to preserve';
+            END IF;
+          END
+          $;
+          SQL
       - name: Apply schema to isolated Neon database using direct connection
         shell: bash
         run: |
