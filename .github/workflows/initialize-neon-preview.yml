@@ -46,8 +46,6 @@ jobs:
       - name: Validate Prisma schema
         run: npx prisma validate
       - name: Diagnose Neon DNS and TCP connectivity from GitHub runner
-        env:
-          NEON_HOST: ${{ fromJSON('["", ""]')[0] }}
         shell: bash
         run: |
           node <<'NODE'
