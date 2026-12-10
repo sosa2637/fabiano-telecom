@@ -73,23 +73,48 @@ function CatalogueContent() {
         const referenceData = await referenceRes.json();
 
         const storeProducts = prodData.products || [];
-        const marketProducts = (referenceData.products || []).map((item: any) => ({
-          ...item,
-          sku: item.id,
-          slug: item.id,
-          model: item.variant || "",
-          stock: 0,
-          price: item.observedPrice || 0,
-          promoPrice: null,
-          isPromo: false,
-          isNew: false,
-          isFeatured: false,
-          createdAt: new Date().toISOString(),
-          warranty: "À confirmer",
-          condition: item.condition?.toLowerCase().includes("reconditionné") ? "Reconditionné" : "Neuf",
-          catalogReviewRequired: true,
-          isMarketReference: true,
-        }));
+        const referenceCategories = new Map(
+          (referenceData.categories || []).map((category: any) => [category.slug, category])
+        );
+        const referenceBrands = new Map(
+          (referenceData.brands || []).map((brand: any) => [brand.slug, brand])
+        );
+        const marketProducts = (referenceData.products || []).map((item: any) => {
+          const category = referenceCategories.get(item.category) || {
+            name: item.category || "Autre",
+            slug: item.category || "autre",
+          };
+          const brandSlug = String(item.brand || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\\u0300-\\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+          const brand = referenceBrands.get(brandSlug) || {
+            name: item.brand || "Autre",
+            slug: brandSlug || "autre",
+          };
+
+          return {
+            ...item,
+            brand,
+            category,
+            sku: item.id,
+            slug: item.id,
+            model: item.variant || "",
+            stock: 0,
+            price: item.observedPrice || 0,
+            promoPrice: null,
+            isPromo: false,
+            isNew: false,
+            isFeatured: false,
+            createdAt: new Date().toISOString(),
+            warranty: "À confirmer",
+            condition: item.condition?.toLowerCase().includes("reconditionné") ? "Reconditionné" : "Neuf",
+            catalogReviewRequired: true,
+            isMarketReference: true,
+          };
+        });
 
         const existingReferenceIds = new Set(
           storeProducts
@@ -617,6 +642,28 @@ function CatalogueContent() {
                   <option key={condition} value={condition}>{condition}</option>
                 ))}
               </select>
+            </div>
+
+            {/* Price filter */}
+            <div className="pt-2 border-t border-slate-100">
+              <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-700">
+                <label htmlFor="mobile-max-price">Prix maximum</label>
+                <span className="text-blue-600">{formatFCFA(maxPrice)}</span>
+              </div>
+              <input
+                id="mobile-max-price"
+                type="range"
+                min={5000}
+                max={1000000}
+                step={5000}
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
+                className="w-full cursor-pointer accent-blue-600"
+              />
+              <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+                <span>5 000 FCFA</span>
+                <span>1 000 000 FCFA</span>
+              </div>
             </div>
 
             {/* Checkboxes */}
