@@ -87,9 +87,33 @@ function CatalogueContent() {
           isMarketReference: true,
         }));
 
-        setProducts(storeProducts.length > 0 ? storeProducts : marketProducts);
-        setCategories((catData || []).length > 0 ? catData : (referenceData.categories || []));
-        setBrands((brandData || []).length > 0 ? brandData : (referenceData.brands || []));
+        const existingReferenceIds = new Set(
+          storeProducts
+            .map((product: any) => String(product.sku || "").replace(/^REF-/i, "").toLowerCase())
+            .filter(Boolean)
+        );
+        const uniqueMarketProducts = marketProducts.filter(
+          (product: any) => !existingReferenceIds.has(String(product.id).toLowerCase())
+        );
+
+        // Keep the real store inventory and add the wider market reference catalogue.
+        setProducts([...storeProducts, ...uniqueMarketProducts]);
+
+        const mergedCategories = new Map<string, any>();
+        [...(catData || []), ...(referenceData.categories || [])].forEach((category: any) => {
+          if (category?.slug && !mergedCategories.has(category.slug)) {
+            mergedCategories.set(category.slug, category);
+          }
+        });
+        setCategories(Array.from(mergedCategories.values()));
+
+        const mergedBrands = new Map<string, any>();
+        [...(brandData || []), ...(referenceData.brands || [])].forEach((brand: any) => {
+          if (brand?.slug && !mergedBrands.has(brand.slug)) {
+            mergedBrands.set(brand.slug, brand);
+          }
+        });
+        setBrands(Array.from(mergedBrands.values()));
       } catch (e) {
         console.error("Failed to load catalog data", e);
       } finally {
