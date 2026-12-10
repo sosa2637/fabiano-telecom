@@ -87,6 +87,14 @@ jobs:
             process.exitCode = 1;
           });
           NODE
+      - name: Test PostgreSQL TLS and authentication with psql
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql-client
+          echo "Testing PostgreSQL connection with libpq..."
+          psql "$DIRECT_URL" -v ON_ERROR_STOP=1 -c "SELECT current_database(), current_user, NOW();"
       - name: Apply schema to isolated Neon database using direct connection
         shell: bash
         run: |
