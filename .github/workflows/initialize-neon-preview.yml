@@ -13,24 +13,24 @@ jobs:
     timeout-minutes: 15
     env:
       DATABASE_URL: ${{ secrets.NEON_PREVIEW_DATABASE_URL }}
-      DIRECT_URL: ${{ secrets.NEON_PREVIEW_DIRECT_URL }}
+      # Prisma db push uses directUrl; override it with Neon Pooler for CI runners.
+      DIRECT_URL: ${{ secrets.NEON_PREVIEW_DATABASE_URL }}
     steps:
-      - name: Check required secrets and Neon endpoints
+      - name: Check isolated Neon pooled endpoint
         shell: bash
         run: |
           set -euo pipefail
           test -n "${DATABASE_URL}" || { echo "Missing NEON_PREVIEW_DATABASE_URL"; exit 1; }
-          test -n "${DIRECT_URL}" || { echo "Missing NEON_PREVIEW_DIRECT_URL"; exit 1; }
+          test -n "${DIRECT_URL}" || { echo "Missing Neon pooled URL for Prisma directUrl override"; exit 1; }
           node -e '
-            const pooled = new URL(process.env.DATABASE_URL);
-            const direct = new URL(process.env.DIRECT_URL);
-            for (const u of [pooled, direct]) {
+            const urls = [process.env.DATABASE_URL, process.env.DIRECT_URL];
+            for (const raw of urls) {
+              const u = new URL(raw);
               if (u.protocol !== "postgresql:" && u.protocol !== "postgres:") throw new Error("Expected PostgreSQL URL");
-              if (!u.hostname.endsWith(".neon.tech")) throw new Error("Refusing to run: database host is not Neon");
+              if (!u.hostname.endsWith(".neon.tech") || !u.hostname.includes("-pooler.")) {
+                throw new Error("Refusing to run: both Prisma URLs must use the Neon pooled endpoint");
+              }
             }
-            if (!pooled.hostname.includes("-pooler.")) throw new Error("Refusing to run: DATABASE_URL must be Neon pooled endpoint");
-            if (direct.hostname.includes("-pooler.")) throw new Error("Refusing to run: DIRECT_URL must be Neon direct endpoint");
-            if (pooled.hostname.replace("-pooler", "") !== direct.hostname) throw new Error("Refusing to run: pooled and direct URLs must target the same Neon host");
           '
       - uses: actions/checkout@v4
         with:
@@ -43,7 +43,7 @@ jobs:
         run: npm ci
       - name: Validate Prisma schema
         run: npx prisma validate
-      - name: Apply schema to isolated Neon database
+      - name: Apply schema to isolated Neon database through pooled endpoint
         run: npx prisma db push
       - name: Generate Prisma Client
         run: npx prisma generate
