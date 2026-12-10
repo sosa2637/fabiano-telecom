@@ -45,6 +45,48 @@ jobs:
         run: npm ci
       - name: Validate Prisma schema
         run: npx prisma validate
+      - name: Diagnose Neon DNS and TCP connectivity from GitHub runner
+        shell: bash
+        run: |
+          node <<'NODE'
+          const dns = require("node:dns").promises;
+          const net = require("node:net");
+          const host = new URL(process.env.DIRECT_URL).hostname;
+          (async () => {
+            console.log("Testing Neon host:", host);
+            try {
+              const records = await dns.lookup(host, { all: true });
+              console.log("DNS records:", JSON.stringify(records));
+            } catch (error) {
+              console.error("DNS lookup failed:", error.code, error.message);
+              process.exitCode = 1;
+              return;
+            }
+            await new Promise((resolve) => {
+              const socket = net.createConnection({ host, port: 5432 });
+              const timer = setTimeout(() => {
+                console.error("TCP connection timed out after 15 seconds");
+                socket.destroy();
+                process.exitCode = 1;
+                resolve();
+              }, 15000);
+              socket.once("connect", () => {
+                clearTimeout(timer);
+                console.log("TCP 5432 reachable from GitHub runner");
+                socket.end();
+                resolve();
+              });
+              socket.once("error", (error) => {
+                clearTimeout(timer);
+                console.error("TCP connection failed:", error.code, error.message);
+                resolve();
+              });
+            });
+          })().catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
       - name: Apply schema to isolated Neon database using direct connection
         shell: bash
         run: |
