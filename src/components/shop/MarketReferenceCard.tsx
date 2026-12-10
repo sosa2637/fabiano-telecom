@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, ExternalLink, ImageOff } from "lucide-react";
+import { MessageCircle, ImageOff } from "lucide-react";
 import { SITE_INFO } from "@/lib/constants";
 import { formatFCFA } from "@/lib/whatsapp";
 
