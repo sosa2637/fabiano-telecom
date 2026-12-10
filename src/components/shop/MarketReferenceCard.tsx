@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, ImageOff } from "lucide-react";
+import { MessageCircle, ImageOff, ExternalLink } from "lucide-react";
 import { SITE_INFO } from "@/lib/constants";
 import { formatFCFA } from "@/lib/whatsapp";
 
@@ -21,6 +21,7 @@ interface Props {
 }
 
 export default function MarketReferenceCard({ product }: Props) {
+  const [imageFailed, setImageFailed] = React.useState(false);
   const message = encodeURIComponent(
     `Bonjour Fabiano Telecom, je souhaite connaître votre prix et la disponibilité de : ${product.name}${product.variant ? " (" + product.variant + ")" : ""}.`
   );
@@ -31,8 +32,8 @@ export default function MarketReferenceCard({ product }: Props) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <div className="relative flex aspect-[1/1.02] items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 p-5">
-        {product.imageUrl ? (
-          <img src={product.imageUrl} alt={product.name} loading="lazy" className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 hover:scale-105" />
+        {product.imageUrl && !imageFailed ? (
+          <img src={product.imageUrl} alt={product.name} loading="lazy" onError={() => setImageFailed(true)} className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 hover:scale-105" />
         ) : (
           <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white bg-white/80 text-slate-300 shadow-sm">
             <ImageOff className="h-8 w-8" />
@@ -48,10 +49,9 @@ export default function MarketReferenceCard({ product }: Props) {
         <h3 className="mt-2 min-h-10 text-sm font-bold leading-5 text-slate-900">{product.name}</h3>
         {product.variant && <p className="mt-1 text-[11px] leading-5 text-slate-500">{product.variant}</p>}
         <div className="mt-3 rounded-xl bg-slate-50 p-3">
-          <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Prix de référence</p>
+          <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Prix</p>
           <p className="mt-1 text-base font-extrabold text-slate-900">{product.observedPrice ? formatFCFA(product.observedPrice) : "Sur devis"}</p>
-          <p className="mt-1 text-[10px] text-amber-700"></p>
-          {product.seller && <p className="mt-1 text-[10px] text-slate-400"></p>}
+          
         </div>
         <div className="mt-auto grid grid-cols-1 gap-2 pt-3">
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#128c4b] px-3 py-2.5 text-[11px] font-bold text-white hover:bg-[#0d713c]">
