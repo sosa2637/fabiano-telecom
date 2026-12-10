@@ -34,7 +34,7 @@ function CatalogueContent() {
   const [newOnly, setNewOnly] = useState(searchParams.get("isNew") === "true");
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sortBy, setSortBy] = useState(searchParams.get("sort") || "featured");
-  const [maxPrice, setMaxPrice] = useState<number>(1000000);
+  const [maxPrice, setMaxPrice] = useState<number>(2000000);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Sync state with URL params when they change
@@ -238,7 +238,7 @@ function CatalogueContent() {
     setPromoOnly(false);
     setNewOnly(false);
     setInStockOnly(false);
-    setMaxPrice(1000000);
+    setMaxPrice(2000000);
     setSortBy("featured");
     router.push("/catalogue");
   };
@@ -251,7 +251,7 @@ function CatalogueContent() {
     promoOnly ||
     newOnly ||
     inStockOnly ||
-    maxPrice < 1000000;
+    maxPrice < 2000000;
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-7">
@@ -423,7 +423,7 @@ function CatalogueContent() {
               <input
                 type="range"
                 min={5000}
-                max={1000000}
+                max={2000000}
                 step={5000}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
@@ -431,7 +431,7 @@ function CatalogueContent() {
               />
               <div className="flex justify-between text-[10px] text-slate-400 mt-1">
                 <span>5 000 FCFA</span>
-                <span>1 000 000 FCFA</span>
+                <span>2 000 000 FCFA</span>
               </div>
             </div>
 
@@ -654,7 +654,7 @@ function CatalogueContent() {
                 id="mobile-max-price"
                 type="range"
                 min={5000}
-                max={1000000}
+                max={2000000}
                 step={5000}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
@@ -662,7 +662,7 @@ function CatalogueContent() {
               />
               <div className="mt-1 flex justify-between text-[10px] text-slate-400">
                 <span>5 000 FCFA</span>
-                <span>1 000 000 FCFA</span>
+                <span>2 000 000 FCFA</span>
               </div>
             </div>
 
