@@ -13,6 +13,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import ProductCard from "@/components/shop/ProductCard";
+import MarketReferenceCard from "@/components/shop/MarketReferenceCard";
 import { formatFCFA } from "@/lib/whatsapp";
 
 function CatalogueContent() {
@@ -56,18 +57,39 @@ function CatalogueContent() {
     async function loadData() {
       setLoading(true);
       try {
-        const [prodRes, catRes, brandRes] = await Promise.all([
+        const [prodRes, catRes, brandRes, referenceRes] = await Promise.all([
           fetch("/api/products?limit=100"),
           fetch("/api/categories"),
           fetch("/api/brands"),
+          fetch("/api/catalogue-reference"),
         ]);
         const prodData = await prodRes.json();
         const catData = await catRes.json();
         const brandData = await brandRes.json();
+        const referenceData = await referenceRes.json();
 
-        setProducts(prodData.products || []);
-        setCategories(catData || []);
-        setBrands(brandData || []);
+        const storeProducts = prodData.products || [];
+        const marketProducts = (referenceData.products || []).map((item: any) => ({
+          ...item,
+          sku: item.id,
+          slug: item.id,
+          model: item.variant || "",
+          stock: 0,
+          price: item.observedPrice || 0,
+          promoPrice: null,
+          isPromo: false,
+          isNew: false,
+          isFeatured: false,
+          createdAt: new Date().toISOString(),
+          warranty: "À confirmer",
+          condition: item.condition?.toLowerCase().includes("reconditionné") ? "Reconditionné" : "Neuf",
+          catalogReviewRequired: true,
+          isMarketReference: true,
+        }));
+
+        setProducts(storeProducts.length > 0 ? storeProducts : marketProducts);
+        setCategories((catData || []).length > 0 ? catData : (referenceData.categories || []));
+        setBrands((brandData || []).length > 0 ? brandData : (referenceData.brands || []));
       } catch (e) {
         console.error("Failed to load catalog data", e);
       } finally {
@@ -179,11 +201,12 @@ function CatalogueContent() {
       {/* Page Title & Breadcrumb */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 rounded-3xl border border-slate-200 bg-gradient-to-r from-white to-slate-50 px-5 py-6 sm:px-7 sm:py-7">
         <div>
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-blue-600">La sélection Fabiano Telecom</p>\n          <h1 className="text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[.22em] text-blue-600">Téléphonie · Informatique · Électronique</p>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-slate-950 tracking-tight">
             Catalogue Produits & Accessoires
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Découvrez tous nos téléphones et accessoires disponibles à la boutique Avenue Kennedy, Yaoundé.
+            Explorez les références du marché camerounais. Prix et disponibilité chez Fabiano Telecom à confirmer avant commande.
           </p>
         </div>
 
@@ -446,7 +469,9 @@ function CatalogueContent() {
           ) : filteredProducts.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                product.isMarketReference
+                  ? <MarketReferenceCard key={product.id} product={product} />
+                  : <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
