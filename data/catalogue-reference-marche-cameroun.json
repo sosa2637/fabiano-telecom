@@ -216,7 +216,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://redmitanzania.com/cdn/shop/files/REDMI-15C3.jpg?v=1757526305&width=1920"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934829/fabiano-telecom/catalogue/gl-redmi-15c-256.png"
     },
     {
       "id": "gl-samsung-tab-a11-64",
@@ -229,7 +229,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://cdn5.coppel.com/mkp/747269240-1.jpg"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934852/fabiano-telecom/catalogue/gl-samsung-tab-a11-64.png"
     },
     {
       "id": "gl-redmi-a7-pro-128",
@@ -242,7 +242,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://cdn11.bigcommerce.com/s-2cvjcuc0hg/images/stencil/1280x1280/products/43372/7860743/ImageHttpHandler.ashx_operationcode_1%26productcode_2260003497%26imageorder_0%26thumbnailsize_1200%26usercode_421%26ip_80.90.95__09742.1778670943.jpg?c=1"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934858/fabiano-telecom/catalogue/gl-redmi-a7-pro-128.jpg"
     },
     {
       "id": "gl-tecno-spark-50-128",
