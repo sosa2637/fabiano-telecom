@@ -30,8 +30,14 @@ export default function ProductImage({
       ? "aspect-video"
       : "";
 
-  // Si pas de source fournie ou erreur de chargement
-  if (!src || hasError) {
+  // Older inventory records store only the Unsplash photo identifier.
+  // Restore the image host so these products do not render broken images.
+  const imageSrc =
+    src && /^photo-[a-zA-Z0-9-]+$/.test(src.trim())
+      ? `https://images.unsplash.com/${src.trim()}?auto=format&fit=crop&w=900&q=85`
+      : src;
+
+  if (!imageSrc || hasError) {
     return (
       <div
         className={`w-full ${aspectClass} bg-gradient-to-br from-slate-100 to-slate-200/80 rounded-2xl flex flex-col items-center justify-center p-4 text-slate-400 select-none border border-slate-200/60 ${containerClassName}`}
@@ -42,7 +48,7 @@ export default function ProductImage({
         <span className="text-[10px] font-bold tracking-tight text-slate-500 uppercase text-center line-clamp-1 max-w-[90%]">
           {alt || "Fabiano Telecom"}
         </span>
-        <span className="text-[9px] text-slate-400 mt-0.5">Photo certifiée boutique</span>
+        <span className="text-[9px] text-slate-400 mt-0.5">Photo à confirmer</span>
       </div>
     );
   }
@@ -56,9 +62,8 @@ export default function ProductImage({
           <Package className="h-6 w-6 text-slate-300 animate-bounce" />
         </div>
       )}
-
       <img
-        src={src}
+        src={imageSrc}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         onLoad={() => setIsLoading(false)}
