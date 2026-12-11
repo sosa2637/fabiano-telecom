@@ -5,13 +5,7 @@ import { createOrderConfirmationWhatsAppUrl } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
-const PAYMENT_METHODS = new Set([
-  "MOMO",
-  "ORANGE_MONEY",
-  "CASH_ON_DELIVERY",
-  "BANK_TRANSFER",
-  "IN_STORE",
-]);
+const PAYMENT_METHODS = new Set(["PAYMENT_ON_CONFIRMATION"]);
 const DELIVERY_TYPES = new Set([
   "STORE_PICKUP",
   "YAOUNDE_DELIVERY",
@@ -50,7 +44,7 @@ export async function POST(req: Request) {
     const whatsapp = cleanText(custData?.whatsapp, 32) || phone;
     const email = cleanText(custData?.email, 254);
     const deliveryType = cleanText(data.deliveryType, 40) || "YAOUNDE_DELIVERY";
-    const paymentMethod = cleanText(data.paymentMethod, 40) || "MOMO";
+    const paymentMethod = cleanText(data.paymentMethod, 40) || "PAYMENT_ON_CONFIRMATION";
     const deliveryZoneId = cleanText(data.deliveryZoneId, 100);
     const promoCode = cleanText(data.promoCode, 40)?.toUpperCase() || null;
     const notes = cleanText(data.notes, 1000);
