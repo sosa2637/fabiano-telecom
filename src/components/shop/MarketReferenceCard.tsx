@@ -13,6 +13,9 @@ interface Props {
     category: { name: string };
     variant?: string;
     observedPrice?: number | null;
+    observedListPrice?: number | null;
+    referenceCode?: string | null;
+    note?: string | null;
     seller?: string;
     sourceUrl?: string | null;
     imageUrl?: string | null;
@@ -49,8 +52,9 @@ export default function MarketReferenceCard({ product }: Props) {
         <h3 className="mt-2 min-h-10 text-sm font-bold leading-5 text-slate-900">{product.name}</h3>
         {product.variant && <p className="mt-1 text-[11px] leading-5 text-slate-500">{product.variant}</p>}
         <div className="mt-3 rounded-xl bg-slate-50 p-3">
-          <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Prix</p>
+          <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Prix catalogue</p>
           <p className="mt-1 text-base font-extrabold text-slate-900">{product.observedPrice ? formatFCFA(product.observedPrice) : "Sur devis"}</p>
+          {product.observedListPrice && product.observedPrice && product.observedListPrice > product.observedPrice && <p className="mt-1 text-[10px] text-slate-400 line-through">{formatFCFA(product.observedListPrice)}</p>}
           
         </div>
         <div className="mt-auto grid grid-cols-1 gap-2 pt-3">
