@@ -52,51 +52,15 @@ export const CAMEROON_CITIES = [
 
 export const PAYMENT_METHODS = [
   {
-    id: "MOMO",
-    name: "MTN Mobile Money (MoMo)",
-    shortName: "MTN MoMo",
-    badgeColor: "bg-yellow-400 text-yellow-950",
-    description: "Paiement instantané via votre compte MTN MoMo Cameroun (*126#).",
-    instructions: "Effectuez votre transfert au numéro officiel Fabiano Telecom : 695 35 66 40 (Nom: Fabiano Telecom). Entrez votre numéro de transaction après paiement.",
-    icon: "Smartphone",
-  },
-  {
-    id: "ORANGE_MONEY",
-    name: "Orange Money Cameroun",
-    shortName: "Orange Money",
-    badgeColor: "bg-orange-500 text-white",
-    description: "Paiement sécurisé via Orange Money (*150#).",
-    instructions: "Effectuez votre transfert au compte marchand Orange Money officiel. Entrez la référence du SMS de confirmation.",
-    icon: "Smartphone",
-  },
-  {
-    id: "CASH_ON_DELIVERY",
-    name: "Paiement à la livraison",
-    shortName: "À la livraison",
-    badgeColor: "bg-emerald-600 text-white",
-    description: "Réglez en espèces à réception du colis (Disponible uniquement à Yaoundé).",
-    instructions: "Préparez l'appoint en espèces lors de l'arrivée du coursier Fabiano Telecom.",
-    icon: "Banknote",
-  },
-  {
-    id: "IN_STORE",
-    name: "Paiement en boutique (Avenue Kennedy)",
-    shortName: "En boutique",
+    id: "PAYMENT_ON_CONFIRMATION",
+    name: "Paiement à confirmer avec Fabiano Telecom",
+    shortName: "À confirmer",
     badgeColor: "bg-blue-600 text-white",
-    description: "Retrait et règlement directement au comptoir de notre boutique Avenue Kennedy.",
-    instructions: "Votre produit est réservé 48h. Présentez votre numéro de commande au comptoir.",
-    icon: "Store",
+    description: "Aucun paiement en ligne n'est activé pour le moment. Après réception de votre commande, notre équipe vous contactera pour confirmer le mode de règlement et les modalités.",
+    instructions: "N'effectuez aucun transfert avant confirmation directe par Fabiano Telecom.",
+    icon: "MessageCircle",
   },
-  {
-    id: "BANK_TRANSFER",
-    name: "Virement / Versement Bancaire",
-    shortName: "Virement bancaire",
-    badgeColor: "bg-slate-700 text-white",
-    description: "Pour les entreprises et commandes en gros (UBA, Afriland, Express Union).",
-    instructions: "Les coordonnées RIB vous seront communiquées immédiatement sur la confirmation.",
-    icon: "Building2",
-  },
-];
+];;
 
 export const DELIVERY_TYPES = [
   {
