@@ -220,12 +220,25 @@
       "brand": "Xiaomi",
       "category": "smartphones",
       "variant": "256 Go / 8 Go RAM",
-      "observedPrice": 88000,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 92990,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934829/fabiano-telecom/catalogue/gl-redmi-15c-256.png"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934829/fabiano-telecom/catalogue/gl-redmi-15c-256.png",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 88000,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 127990,
+      "sourceUrl": "https://kmerphone.com/products/xiaomi-redmi-15c-256gb-rom-8-8gb-ram-2sim-50-2mp-6000mah-garantie-12-mois",
+      "observedAt": "2026-12-10",
+      "referenceCode": "SMP-018",
+      "note": "Garantie vendeur source : 12 mois — 8+8 Go RAM; photo 50+2 MP; 6000 mAh; 2 SIM"
     },
     {
       "id": "gl-samsung-tab-a11-64",
@@ -246,12 +259,25 @@
       "brand": "Xiaomi",
       "category": "smartphones",
       "variant": "128 Go / 4 Go RAM",
-      "observedPrice": 75000,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 75990,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934858/fabiano-telecom/catalogue/gl-redmi-a7-pro-128.jpg"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934858/fabiano-telecom/catalogue/gl-redmi-a7-pro-128.jpg",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 75000,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 81500,
+      "sourceUrl": "https://kmerphone.com/products/xiaomi-redmi-a7-pro-128gb-rom-4-4gb-ram-2sim-13mp-8mp-6000mah-garantie-12-mois",
+      "observedAt": "2026-12-10",
+      "referenceCode": "SMP-017",
+      "note": "Garantie vendeur source : 12 mois — 4+4 Go RAM; photo 13/8 MP; 6000 mAh; 2 SIM"
     },
     {
       "id": "gl-tecno-spark-50-128",
@@ -259,12 +285,25 @@
       "brand": "Tecno",
       "category": "smartphones",
       "variant": "128 Go / 4 Go RAM",
-      "observedPrice": 103500,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 101500,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933836/fabiano-telecom/catalogue/gl-tecno-spark-50-128.png"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933836/fabiano-telecom/catalogue/gl-tecno-spark-50-128.png",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 103500,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 109990,
+      "sourceUrl": "https://kmerphone.com/products/tecno-spark-50-128gb-rom-4gb-ram",
+      "observedAt": "2026-12-10",
+      "referenceCode": "SMP-025",
+      "note": "Garantie vendeur source : 13 mois — 4+8 Go RAM; écran 6,78 po; photo 50/8 MP; 6700 mAh"
     },
     {
       "id": "gl-redmi-a7-64",
@@ -272,12 +311,25 @@
       "brand": "Xiaomi",
       "category": "smartphones",
       "variant": "64 Go / 3 Go RAM",
-      "observedPrice": 62500,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 65990,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934693/fabiano-telecom/catalogue/gl-redmi-a7-64.webp"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934693/fabiano-telecom/catalogue/gl-redmi-a7-64.webp",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 62500,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 82990,
+      "sourceUrl": "https://kmerphone.com/products/xiaomi-redmi-a7-64go-3go-ram-6-9-13mp-5200mah-double-sim-garantie-12-mois",
+      "observedAt": "2026-12-10",
+      "referenceCode": "SMP-016",
+      "note": "Garantie vendeur source : 12 mois — 3 Go RAM; écran 6,88 po; photo 13/8 MP; 5200 mAh; 2 SIM"
     },
     {
       "id": "gl-samsung-a27-128",
@@ -285,12 +337,25 @@
       "brand": "Samsung",
       "category": "smartphones",
       "variant": "128 Go / 6 Go RAM",
-      "observedPrice": 175000,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 155000,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934572/fabiano-telecom/catalogue/gl-samsung-a27-128.webp"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934572/fabiano-telecom/catalogue/gl-samsung-a27-128.webp",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 175000,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 218990,
+      "sourceUrl": "https://kmerphone.com/collections/smartphones-samsung/products/samsung-galaxy-a27-5g-128-go-6-go-ram-garantie-12-mois",
+      "observedAt": "2026-10-26",
+      "referenceCode": "SMP-011",
+      "note": "Garantie vendeur source : 24 mois — 6 Go RAM; écran 6,7 po; photo 50+5+2/12 MP; 5000 mAh; 5G"
     },
     {
       "id": "gl-samsung-a27-256",
@@ -311,12 +376,25 @@
       "brand": "Tecno",
       "category": "smartphones",
       "variant": "64 Go / 4 Go RAM",
-      "observedPrice": 69999,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 67500,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934654/fabiano-telecom/catalogue/gl-tecno-pop-20c-64.webp"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934654/fabiano-telecom/catalogue/gl-tecno-pop-20c-64.webp",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 69999,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 84990,
+      "sourceUrl": "https://kmerphone.com/products/tecno-pop-20c-64go-3-3go-ram-6-78-8mp-8mp-5200mah-dual-sim-garantie-13-mois",
+      "observedAt": "2026-11-05",
+      "referenceCode": "SMP-023",
+      "note": "Garantie vendeur source : 13 mois — 3+3 Go RAM; écran 6,78 po; photo 8/8 MP; 5200 mAh"
     },
     {
       "id": "gl-infinix-smart-20-64",
@@ -324,12 +402,25 @@
       "brand": "Infinix",
       "category": "smartphones",
       "variant": "64 Go / 3 Go RAM",
-      "observedPrice": 65500,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 65990,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934532/fabiano-telecom/catalogue/gl-infinix-smart-20-64.jpg"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934532/fabiano-telecom/catalogue/gl-infinix-smart-20-64.jpg",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 65500,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 86990,
+      "sourceUrl": "https://kmerphone.com/products/infinix-smart-20-64go",
+      "observedAt": "2026-12-10",
+      "referenceCode": "SMP-028",
+      "note": "Garantie vendeur source : 12 mois — 3+3 Go RAM; écran 6,78 po; photo 8/8 MP; 5200 mAh"
     },
     {
       "id": "gl-iphone-18-pro-max-512",
@@ -364,12 +455,25 @@
       "brand": "Tecno",
       "category": "smartphones",
       "variant": "256 Go / 8 Go RAM",
-      "observedPrice": 218000,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 219990,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933842/fabiano-telecom/catalogue/gl-tecno-camon-50-pro-256.png"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796933842/fabiano-telecom/catalogue/gl-tecno-camon-50-pro-256.png",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 218000,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 285200,
+      "sourceUrl": "https://kmerphone.com/products/tecno-camon-50-pro-256go-8-8go-ram-6-78-2sim-50mp-50mp-8mp-32mp-6150-mah-garantie-12-mois",
+      "observedAt": "2026-11-05",
+      "referenceCode": "SMP-027",
+      "note": "Garantie vendeur source : 12 mois — 8+8 Go RAM; écran 6,78 po; photo 50+50+8/32 MP; 6150 mAh"
     },
     {
       "id": "gl-iphone-16-refurb-128",
@@ -600,13 +704,26 @@
       "brand": "Depin",
       "category": "accessoires-mobiles",
       "variant": "50 000 mAh / 22,5 W / câbles intégrés",
-      "observedPrice": 11500,
-      "seller": "Glotelho",
-      "source": "glotelho-home",
+      "observedPrice": 11990,
+      "seller": "KMERPHONE",
+      "source": "kmerphone",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
       "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934726/fabiano-telecom/catalogue/gl-depin-powerbank-50k.webp",
-      "imageNote": "Visuel illustratif d'un powerbank 50 000 mAh avec câbles intégrés; ne pas considérer comme photo certifiée du modèle DEPIN LD-63."
+      "imageNote": "Visuel illustratif d'un powerbank 50 000 mAh avec câbles intégrés; ne pas considérer comme photo certifiée du modèle DEPIN LD-63.",
+      "otherOffers": [
+        {
+          "seller": "Glotelho",
+          "source": "glotelho-home",
+          "observedPrice": 11500,
+          "observedAt": null
+        }
+      ],
+      "observedListPrice": 16990,
+      "sourceUrl": "https://kmerphone.com/products/powerbank-depin-ld-63-50000mah-22-5w-cables-integres-affichage-led-garantie-3-mois",
+      "observedAt": "2026-12-10",
+      "referenceCode": "PWB-005",
+      "note": "Garantie vendeur source : 3 mois — 50000 mAh; 22,5 W; câbles intégrés"
     },
     {
       "id": "gl-oraimo-powernova-q31",
@@ -897,27 +1014,6 @@
       "marketReference": true
     },
     {
-      "id": "kmr-smp-011",
-      "referenceCode": "SMP-011",
-      "name": "Samsung Galaxy A27 5G 128 Go",
-      "brand": "Samsung",
-      "category": "smartphones",
-      "variant": "6 Go RAM; écran 6,7 po; photo 50+5+2/12 MP; 5000 mAh; 5G",
-      "observedPrice": 155000,
-      "observedListPrice": 218990,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/collections/smartphones-samsung/products/samsung-galaxy-a27-5g-128-go-6-go-ram-garantie-12-mois",
-      "brandUrl": "https://www.samsung.com/africa_fr/",
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Samsung+Galaxy+A27+5G+128+Go+test",
-      "observedAt": "2026-10-26",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 24 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
       "id": "kmr-smp-012",
       "referenceCode": "SMP-012",
       "name": "Samsung Galaxy A37 5G 128 Go",
@@ -995,69 +1091,6 @@
       "brandUrl": "https://www.samsung.com/africa_fr/",
       "videoSearchUrl": "https://www.youtube.com/results?search_query=Samsung+Galaxy+Z+Fold+8+5G+256+Go+test",
       "observedAt": "2026-10-26",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 12 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
-      "id": "kmr-smp-016",
-      "referenceCode": "SMP-016",
-      "name": "Xiaomi Redmi A7 64 Go",
-      "brand": "Xiaomi",
-      "category": "smartphones",
-      "variant": "3 Go RAM; écran 6,88 po; photo 13/8 MP; 5200 mAh; 2 SIM",
-      "observedPrice": 65990,
-      "observedListPrice": 82990,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/products/xiaomi-redmi-a7-64go-3go-ram-6-9-13mp-5200mah-double-sim-garantie-12-mois",
-      "brandUrl": "https://www.mi.com/global/",
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Xiaomi+Redmi+A7+64+Go+test",
-      "observedAt": "2026-12-10",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 12 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
-      "id": "kmr-smp-017",
-      "referenceCode": "SMP-017",
-      "name": "Xiaomi Redmi A7 Pro 128 Go",
-      "brand": "Xiaomi",
-      "category": "smartphones",
-      "variant": "4+4 Go RAM; photo 13/8 MP; 6000 mAh; 2 SIM",
-      "observedPrice": 75990,
-      "observedListPrice": 81500,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/products/xiaomi-redmi-a7-pro-128gb-rom-4-4gb-ram-2sim-13mp-8mp-6000mah-garantie-12-mois",
-      "brandUrl": "https://www.mi.com/global/",
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Xiaomi+Redmi+A7+Pro+128+Go+test",
-      "observedAt": "2026-12-10",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 12 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
-      "id": "kmr-smp-018",
-      "referenceCode": "SMP-018",
-      "name": "Xiaomi Redmi 15C 256 Go",
-      "brand": "Xiaomi",
-      "category": "smartphones",
-      "variant": "8+8 Go RAM; photo 50+2 MP; 6000 mAh; 2 SIM",
-      "observedPrice": 92990,
-      "observedListPrice": 127990,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/products/xiaomi-redmi-15c-256gb-rom-8-8gb-ram-2sim-50-2mp-6000mah-garantie-12-mois",
-      "brandUrl": "https://www.mi.com/global/",
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Xiaomi+Redmi+15C+256+Go+test",
-      "observedAt": "2026-12-10",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
       "note": "Garantie vendeur source : 12 mois",
@@ -1149,27 +1182,6 @@
       "marketReference": true
     },
     {
-      "id": "kmr-smp-023",
-      "referenceCode": "SMP-023",
-      "name": "Tecno Pop 20C 64 Go",
-      "brand": "Tecno",
-      "category": "smartphones",
-      "variant": "3+3 Go RAM; écran 6,78 po; photo 8/8 MP; 5200 mAh",
-      "observedPrice": 67500,
-      "observedListPrice": 84990,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/products/tecno-pop-20c-64go-3-3go-ram-6-78-8mp-8mp-5200mah-dual-sim-garantie-13-mois",
-      "brandUrl": "https://www.tecno-mobile.com/cm/",
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Tecno+Pop+20C+64+Go+test",
-      "observedAt": "2026-11-05",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 13 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
       "id": "kmr-smp-024",
       "referenceCode": "SMP-024",
       "name": "Tecno Pop 20 128 Go",
@@ -1191,27 +1203,6 @@
       "marketReference": true
     },
     {
-      "id": "kmr-smp-025",
-      "referenceCode": "SMP-025",
-      "name": "Tecno Spark 50 128 Go",
-      "brand": "Tecno",
-      "category": "smartphones",
-      "variant": "4+8 Go RAM; écran 6,78 po; photo 50/8 MP; 6700 mAh",
-      "observedPrice": 101500,
-      "observedListPrice": 109990,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/products/tecno-spark-50-128gb-rom-4gb-ram",
-      "brandUrl": "https://www.tecno-mobile.com/cm/",
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Tecno+Spark+50+128+Go+test",
-      "observedAt": "2026-12-10",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 13 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
       "id": "kmr-smp-026",
       "referenceCode": "SMP-026",
       "name": "Tecno Camon Slim 256 Go",
@@ -1229,48 +1220,6 @@
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
       "note": "Garantie vendeur source : 13 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
-      "id": "kmr-smp-027",
-      "referenceCode": "SMP-027",
-      "name": "Tecno Camon 50 Pro 256 Go",
-      "brand": "Tecno",
-      "category": "smartphones",
-      "variant": "8+8 Go RAM; écran 6,78 po; photo 50+50+8/32 MP; 6150 mAh",
-      "observedPrice": 219990,
-      "observedListPrice": 285200,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/products/tecno-camon-50-pro-256go-8-8go-ram-6-78-2sim-50mp-50mp-8mp-32mp-6150-mah-garantie-12-mois",
-      "brandUrl": "https://www.tecno-mobile.com/cm/",
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Tecno+Camon+50+Pro+256+Go+test",
-      "observedAt": "2026-11-05",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 12 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
-      "id": "kmr-smp-028",
-      "referenceCode": "SMP-028",
-      "name": "Infinix Smart 20 64 Go",
-      "brand": "Infinix",
-      "category": "smartphones",
-      "variant": "3+3 Go RAM; écran 6,78 po; photo 8/8 MP; 5200 mAh",
-      "observedPrice": 65990,
-      "observedListPrice": 86990,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/products/infinix-smart-20-64go",
-      "brandUrl": "https://www.infinixmobility.com/",
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Infinix+Smart+20+64+Go+test",
-      "observedAt": "2026-12-10",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 12 mois",
       "imageUrl": null,
       "marketReference": true
     },
@@ -1939,27 +1888,6 @@
       "sourceUrl": "https://kmerphone.com/products/powerbank-hoco-db58-30000mah-22-5w-cables-integres-garantie-3-mois",
       "brandUrl": null,
       "videoSearchUrl": "https://www.youtube.com/results?search_query=Powerbank+HOCO+DB58+Max+test",
-      "observedAt": "2026-12-10",
-      "condition": "Neuf annoncé",
-      "availability": "A_CONFIRM",
-      "note": "Garantie vendeur source : 3 mois",
-      "imageUrl": null,
-      "marketReference": true
-    },
-    {
-      "id": "kmr-pwb-005",
-      "referenceCode": "PWB-005",
-      "name": "Powerbank DEPIN LD-63",
-      "brand": "DEPIN",
-      "category": "accessoires-mobiles",
-      "variant": "50000 mAh; 22,5 W; câbles intégrés",
-      "observedPrice": 11990,
-      "observedListPrice": 16990,
-      "seller": "KMERPHONE",
-      "source": "kmerphone",
-      "sourceUrl": "https://kmerphone.com/products/powerbank-depin-ld-63-50000mah-22-5w-cables-integres-affichage-led-garantie-3-mois",
-      "brandUrl": null,
-      "videoSearchUrl": "https://www.youtube.com/results?search_query=Powerbank+DEPIN+LD-63+test",
       "observedAt": "2026-12-10",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
