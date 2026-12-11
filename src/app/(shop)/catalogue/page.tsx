@@ -151,17 +151,31 @@ function CatalogueContent() {
           };
         });
 
-        const existingReferenceIds = new Set(
-          storeProducts
-            .map((product: any) => String(product.sku || "").replace(/^REF-/i, "").toLowerCase())
-            .filter(Boolean)
-        );
-        const uniqueMarketProducts = marketProducts.filter(
-          (product: any) => !existingReferenceIds.has(String(product.id).toLowerCase())
-        );
+        // Public catalogue: show curated market references first. Repeated or missing
+        // photos from legacy database products are excluded from the grid; the records
+        // remain untouched in the database and available to the administration.
+        const seenImageUrls = new Set<string>();
+        const uniqueMarketProducts = marketProducts.filter((product: any) => {
+          const imageUrl = typeof product.imageUrl === "string" ? product.imageUrl.trim() : "";
+          if (!imageUrl) return true;
+          const normalized = imageUrl.split("?")[0].replace(/\\/+/g, "/").toLowerCase();
+          if (seenImageUrls.has(normalized)) return false;
+          seenImageUrls.add(normalized);
+          return true;
+        });
 
-        // Keep the real store inventory and add the wider market reference catalogue.
-        const allProducts = [...storeProducts, ...uniqueMarketProducts];
+        const uniqueStoreProducts = storeProducts.filter((product: any) => {
+          const primaryImage = product.images?.find((image: any) => image.isPrimary) || product.images?.[0];
+          const imageUrl = typeof primaryImage?.url === "string" ? primaryImage.url.trim() : "";
+          if (!imageUrl) return false;
+          const normalized = imageUrl.split("?")[0].replace(/\\/+/g, "/").toLowerCase();
+          if (seenImageUrls.has(normalized)) return false;
+          seenImageUrls.add(normalized);
+          return true;
+        });
+
+        // Market reference images and products take precedence over legacy records.
+        const allProducts = [...uniqueMarketProducts, ...uniqueStoreProducts];
         setProducts(allProducts);
 
         // Build facets from the products actually displayed, not from empty DB records.
