@@ -9,6 +9,9 @@ export const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
   "itel-s23-plus": "https://res.cloudinary.com/mskd4bgl/image/upload/v1797014037/itel-s23-plus.webp",
   "infinix-note-40-pro": "https://res.cloudinary.com/mskd4bgl/image/upload/v1797014041/infinix-note-40-pro.webp",
   "tecno-phantom-v-fold-5g": "https://res.cloudinary.com/mskd4bgl/image/upload/v1797014043/tecno-phantom-v-fold-5g.png",
+  "oraimo-titan-30000": "https://res.cloudinary.com/mskd4bgl/image/upload/v1797017987/oraimo-titan-30000.jpg",
+  "anker-powercore-20000": "https://res.cloudinary.com/mskd4bgl/image/upload/v1797017991/anker-powercore-20000.jpg",
+  "apple-iphone-15-pro-max": "https://res.cloudinary.com/mskd4bgl/image/upload/v1797017995/apple-iphone-15-pro-max.jpg",
 };
 
 export function withProductImageOverride<T extends {
