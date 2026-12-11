@@ -129,13 +129,16 @@ function CatalogueContent() {
             sku: item.id,
             slug: item.id,
             model: item.variant || "",
+            observedAt: item.observedAt || null,
+            note: item.note || null,
+            referenceCode: item.referenceCode || item.id,
             stock: 0,
             price: item.observedPrice || 0,
             promoPrice: null,
             isPromo: false,
             isNew: false,
             isFeatured: false,
-            createdAt: new Date().toISOString(),
+            createdAt: item.observedAt ? new Date(item.observedAt).toISOString() : new Date().toISOString(),
             warranty: "À confirmer",
             condition: item.condition?.toLowerCase().includes("reconditionné") ? "Reconditionné" : "Neuf",
             catalogReviewRequired: true,
@@ -261,7 +264,7 @@ function CatalogueContent() {
 
         if (sortBy === "price_asc") return priceA - priceB;
         if (sortBy === "price_desc") return priceB - priceA;
-        if (sortBy === "newest") return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        if (sortBy === "newest") return new Date(b.observedAt || b.createdAt).getTime() - new Date(a.observedAt || a.createdAt).getTime();
         return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
       });
   }, [
