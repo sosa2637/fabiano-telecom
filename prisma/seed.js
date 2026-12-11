@@ -4,7 +4,17 @@ const bcrypt = require("bcryptjs");
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🚀 Début du seed Fabiano Telecom...");
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Le seed de démonstration est désactivé en production : il contient des produits, clients et commandes fictifs.");
+  }
+
+  const adminEmail = process.env.ADMIN_DEFAULT_EMAIL;
+  const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD;
+  if (!adminEmail || !adminPassword || adminPassword.length < 12) {
+    throw new Error("Définissez ADMIN_DEFAULT_EMAIL et ADMIN_DEFAULT_PASSWORD (12 caractères minimum) pour lancer le seed de démonstration.");
+  }
+
+  console.log("🚀 Début du seed Fabiano Telecom (développement uniquement)...");
 
   // 1. Roles
   const roles = [
@@ -26,9 +36,7 @@ async function main() {
   console.log("✅ Rôles créés avec succès");
 
   // 2. Admin User
-  const adminEmail = process.env.ADMIN_DEFAULT_EMAIL || "admin@fabianotelecom.cm";
-  const adminPassword = process.env.ADMIN_DEFAULT_PASSWORD || "AdminFabiano2024!";
-  const hashedPassword = await bcrypt.hash(adminPassword, 10);
+  const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
   const adminUser = await prisma.user.upsert({
     where: { email: adminEmail },
