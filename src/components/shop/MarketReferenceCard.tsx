@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, ImageOff, ExternalLink, Smartphone, Laptop, Headphones, Watch, Cable, BatteryCharging, ShieldCheck, Tv, HardDrive, Monitor, Mouse, Phone, Camera, Router, Package } from "lucide-react";
+import { MessageCircle, ExternalLink, Smartphone, Laptop, Headphones, Watch, Cable, BatteryCharging, ShieldCheck, Tv, HardDrive, Monitor, Mouse, Phone, Camera, Router, Package } from "lucide-react";
 import { SITE_INFO } from "@/lib/constants";
 import { formatFCFA } from "@/lib/whatsapp";
 
