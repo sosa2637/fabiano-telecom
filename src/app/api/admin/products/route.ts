@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdminAuth, logAdminAction } from "@/lib/auth";
+import { requireAdminRole, logAdminAction } from "@/lib/auth";
 import { slugify } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   try {
-    await requireAdminAuth();
+    await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
     const { searchParams } = new URL(req.url);
     const search = searchParams.get("search");
     const categoryId = searchParams.get("categoryId");
@@ -39,6 +39,9 @@ export async function GET(req: Request) {
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé à la gestion des produits et des stocks." }, { status: 403 });
     }
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
   }
