@@ -40,8 +40,8 @@ async function createAdmin() {
     process.exit(1);
   }
 
-  if (password.length < 8) {
-    console.error("❌ ERREUR : Le mot de passe doit comporter au moins 8 caractères pour la sécurité.");
+  if (password.length < 12 || password.length > 128) {
+    console.error("❌ ERREUR : Le mot de passe doit comporter entre 12 et 128 caractères pour la sécurité.");
     process.exit(1);
   }
 
