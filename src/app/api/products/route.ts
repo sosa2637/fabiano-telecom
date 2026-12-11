@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { withProductImageOverride } from "@/lib/product-image-overrides";
 
 export const dynamic = "force-dynamic";
 
@@ -101,7 +102,7 @@ export async function GET(req: Request) {
     // not automatically invalid; removing duplicates here caused valid photos
     // to disappear from the public catalogue. Only the known generic shop
     // banner is excluded from product cards.
-    const cleanedProducts = products.map((product) => ({
+    const cleanedProducts = products.map((product) => withProductImageOverride({
       ...product,
       images: product.images.filter(
         (image) => !image.url.includes("/images/boutique-fabiano.jpg")
