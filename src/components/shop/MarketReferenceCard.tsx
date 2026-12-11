@@ -57,13 +57,16 @@ export default function MarketReferenceCard({ product }: Props) {
         {product.imageUrl && !imageFailed ? (
           <img src={product.imageUrl} alt={product.name} loading="lazy" onError={() => setImageFailed(true)} className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 hover:scale-105" />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white/70 px-4 text-slate-400">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
-              <CategoryIcon className="h-9 w-9" strokeWidth={1.5} />
+          <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-[radial-gradient(circle_at_50%_35%,rgba(37,99,235,0.10),transparent_42%),linear-gradient(145deg,#ffffff_0%,#f1f5f9_100%)] px-5 py-6 text-center">
+            <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-blue-200/50" />
+            <div className="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full border border-slate-200/80" />
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-[28px] border border-white bg-white/90 text-blue-700 shadow-[0_12px_35px_rgba(15,23,42,0.08)]">
+              <CategoryIcon className="h-12 w-12" strokeWidth={1.25} />
             </div>
-            <div className="text-center">
-              <p className="text-xs font-bold text-slate-600">{product.brand.name}</p>
-              <p className="mt-1 text-[10px] font-medium uppercase tracking-wide">Visuel non fourni</p>
+            <div className="relative mt-5 max-w-[230px]">
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-700">{product.brand.name}</p>
+              <p className="mt-2 line-clamp-2 text-sm font-bold leading-5 text-slate-800">{product.name}</p>
+              <span className="mt-3 inline-flex items-center rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-[9px] font-semibold uppercase tracking-wide text-slate-500">Photo officielle à venir</span>
             </div>
           </div>
         )}
