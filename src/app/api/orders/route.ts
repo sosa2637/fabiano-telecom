@@ -5,248 +5,306 @@ import { createOrderConfirmationWhatsAppUrl } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
+const PAYMENT_METHODS = new Set([
+  "MOMO",
+  "ORANGE_MONEY",
+  "CASH_ON_DELIVERY",
+  "BANK_TRANSFER",
+  "IN_STORE",
+]);
+const DELIVERY_TYPES = new Set([
+  "STORE_PICKUP",
+  "YAOUNDE_DELIVERY",
+  "REGIONAL_SHIPPING",
+]);
+
+class OrderError extends Error {
+  status: number;
+  constructor(message: string, status = 400) {
+    super(message);
+    this.name = "OrderError";
+    this.status = status;
+  }
+}
+
+function cleanText(value: unknown, maxLength: number): string | null {
+  if (typeof value !== "string") return null;
+  const cleaned = value.trim();
+  return cleaned.length > 0 && cleaned.length <= maxLength ? cleaned : null;
+}
+
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const {
-      customer: custData,
-      items,
-      deliveryType,
-      deliveryZoneId,
-      paymentMethod,
-      promoCode,
-      notes,
-    } = body;
-
-    if (!custData?.fullName || !custData?.phone || !custData?.city) {
-      return NextResponse.json(
-        { error: "Veuillez renseigner votre nom, téléphone et ville de livraison." },
-        { status: 400 }
-      );
+    const body: unknown = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      throw new OrderError("Données de commande invalides.");
     }
 
-    if (!items || !items.length) {
-      return NextResponse.json(
-        { error: "Votre panier est vide." },
-        { status: 400 }
-      );
+    const data = body as Record<string, any>;
+    const custData = data.customer;
+    const fullName = cleanText(custData?.fullName, 120);
+    const phone = cleanText(custData?.phone, 32);
+    const city = cleanText(custData?.city, 100);
+    const district = cleanText(custData?.district, 100);
+    const address = cleanText(custData?.address, 300);
+    const whatsapp = cleanText(custData?.whatsapp, 32) || phone;
+    const email = cleanText(custData?.email, 254);
+    const deliveryType = cleanText(data.deliveryType, 40) || "YAOUNDE_DELIVERY";
+    const paymentMethod = cleanText(data.paymentMethod, 40) || "MOMO";
+    const deliveryZoneId = cleanText(data.deliveryZoneId, 100);
+    const promoCode = cleanText(data.promoCode, 40)?.toUpperCase() || null;
+    const notes = cleanText(data.notes, 1000);
+
+    if (!fullName || !phone || !city) {
+      throw new OrderError("Veuillez renseigner votre nom, téléphone et ville de livraison.");
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new OrderError("Veuillez fournir une adresse e-mail valide.");
+    }
+    if (!DELIVERY_TYPES.has(deliveryType)) {
+      throw new OrderError("Mode de livraison invalide.");
+    }
+    if (!PAYMENT_METHODS.has(paymentMethod)) {
+      throw new OrderError("Mode de paiement invalide.");
     }
 
-    // 1. Calculate items total and fetch products
-    let subtotal = 0;
-    const orderItemsData: any[] = [];
+    if (!Array.isArray(data.items) || data.items.length === 0 || data.items.length > 20) {
+      throw new OrderError("Votre panier est vide ou contient trop d'articles.");
+    }
 
-    for (const item of items) {
-      const product = await prisma.product.findUnique({
-        where: { id: item.productId },
-      });
-
-      if (!product) {
-        return NextResponse.json(
-          { error: `Produit introuvable : ${item.name}` },
-          { status: 400 }
-        );
+    // Regrouper les lignes identiques évite de contourner le contrôle de stock.
+    const quantities = new Map<string, number>();
+    for (const item of data.items) {
+      const productId = cleanText(item?.productId, 100);
+      const quantity = Number(item?.quantity);
+      if (!productId || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 20) {
+        throw new OrderError("Un article du panier contient une quantité ou une référence invalide.");
       }
+      const nextQuantity = (quantities.get(productId) || 0) + quantity;
+      if (nextQuantity > 20) {
+        throw new OrderError("La quantité maximale autorisée par produit est de 20 unités.");
+      }
+      quantities.set(productId, nextQuantity);
+    }
 
-      const unitPrice = product.promoPrice && product.promoPrice > 0 ? product.promoPrice : product.price;
-      const itemTotal = unitPrice * item.quantity;
-      subtotal += itemTotal;
+    const result = await prisma.$transaction(async (tx) => {
+      let subtotal = 0;
+      const orderItemsData: Array<{
+        productId: string;
+        productName: string;
+        productPrice: number;
+        quantity: number;
+        variantName: string | null;
+        total: number;
+      }> = [];
 
-      orderItemsData.push({
-        productId: product.id,
-        productName: product.name,
-        productPrice: unitPrice,
-        quantity: item.quantity,
-        variantName: item.variantName || null,
-        total: itemTotal,
-      });
+      for (const [productId, quantity] of quantities.entries()) {
+        const product = await tx.product.findUnique({ where: { id: productId } });
+        if (!product || !product.isActive) {
+          throw new OrderError("Un produit de votre panier n'est plus disponible.", 409);
+        }
 
-      // Update stock
-      if (product.stock >= item.quantity) {
-        await prisma.product.update({
-          where: { id: product.id },
-          data: { stock: { decrement: item.quantity } },
+        // Décrément atomique : deux commandes simultanées ne peuvent pas vendre
+        // les mêmes dernières unités.
+        const stockUpdate = await tx.product.updateMany({
+          where: { id: product.id, isActive: true, stock: { gte: quantity } },
+          data: { stock: { decrement: quantity } },
+        });
+        if (stockUpdate.count !== 1) {
+          throw new OrderError(`Stock insuffisant pour : ${product.name}.`, 409);
+        }
+
+        const unitPrice = product.promoPrice && product.promoPrice > 0
+          ? product.promoPrice
+          : product.price;
+        const itemTotal = unitPrice * quantity;
+        subtotal += itemTotal;
+
+        orderItemsData.push({
+          productId: product.id,
+          productName: product.name,
+          productPrice: unitPrice,
+          quantity,
+          variantName: null,
+          total: itemTotal,
         });
 
-        await prisma.stockMovement.create({
+        // Maintenir le tableau de stock synchronisé avec le stock produit.
+        const remainingStock = product.stock - quantity;
+        await tx.stock.upsert({
+          where: { productId: product.id },
+          update: { quantity: remainingStock },
+          create: { productId: product.id, quantity: remainingStock, alertThreshold: 3 },
+        });
+
+        await tx.stockMovement.create({
           data: {
             productId: product.id,
             type: "OUT",
-            quantity: item.quantity,
+            quantity,
             previousStock: product.stock,
-            newStock: product.stock - item.quantity,
-            reason: "Vente en ligne (Commande client)",
+            newStock: remainingStock,
+            reason: "Vente en ligne (commande client)",
           },
         });
       }
-    }
 
-    // 2. Shipping fee
-    let shippingFee = 0;
-    if (deliveryType === "YAOUNDE_DELIVERY") {
-      shippingFee = 1500;
-    } else if (deliveryType === "REGIONAL_SHIPPING") {
-      shippingFee = 3000;
-      // If deliveryZoneId provided, use zone fee
+      let shippingFee = 0;
+      if (deliveryType === "YAOUNDE_DELIVERY") shippingFee = 1500;
+      if (deliveryType === "REGIONAL_SHIPPING") shippingFee = 3000;
+
       if (deliveryZoneId) {
-        const zone = await prisma.deliveryZone.findUnique({ where: { id: deliveryZoneId } });
-        if (zone) shippingFee = zone.fee;
+        const zone = await tx.deliveryZone.findFirst({
+          where: { id: deliveryZoneId, isActive: true },
+        });
+        if (!zone) throw new OrderError("La zone de livraison sélectionnée n'est plus disponible.", 409);
+        if (deliveryType === "REGIONAL_SHIPPING") shippingFee = zone.fee;
       }
-    } else if (deliveryType === "STORE_PICKUP") {
-      shippingFee = 0;
-    }
 
-    // 3. Discount if promo
-    let discount = 0;
-    if (promoCode) {
-      const promo = await prisma.promoCode.findUnique({ where: { code: promoCode.toUpperCase().trim() } });
-      if (promo && promo.isActive) {
-        if (promo.discountType === "PERCENTAGE") {
-          discount = (subtotal * promo.discountValue) / 100;
-        } else {
-          discount = promo.discountValue;
+      let discount = 0;
+      if (promoCode) {
+        const promo = await tx.promoCode.findUnique({ where: { code: promoCode } });
+        const now = new Date();
+        const isWithinDates =
+          (!promo?.startDate || promo.startDate <= now) &&
+          (!promo?.endDate || promo.endDate >= now);
+        const hasUsageLeft = !promo?.maxUsage || (promo.usageCount < promo.maxUsage);
+        if (!promo || !promo.isActive || !isWithinDates || !hasUsageLeft || subtotal < promo.minSpend) {
+          throw new OrderError("Ce code promotionnel est invalide, expiré ou non applicable.");
         }
-        await prisma.promoCode.update({
+        discount = promo.discountType === "PERCENTAGE"
+          ? (subtotal * promo.discountValue) / 100
+          : promo.discountValue;
+        discount = Math.min(Math.max(0, discount), subtotal + shippingFee);
+        await tx.promoCode.update({
           where: { id: promo.id },
           data: { usageCount: { increment: 1 } },
         });
       }
-    }
 
-    const totalAmount = Math.max(0, subtotal + shippingFee - discount);
+      const totalAmount = Math.max(0, subtotal + shippingFee - discount);
+      let customer = await tx.customer.findFirst({ where: { phone } });
+      if (customer?.isBlocked) {
+        throw new OrderError("Ce numéro de client a été restreint. Veuillez contacter la boutique.", 403);
+      }
 
-    // 4. Upsert Customer
-    let customer = await prisma.customer.findFirst({
-      where: { phone: custData.phone.trim() },
-    });
+      if (!customer) {
+        customer = await tx.customer.create({
+          data: {
+            fullName,
+            phone,
+            whatsapp,
+            email,
+            city,
+            district,
+            address,
+            totalOrders: 1,
+            totalSpent: totalAmount,
+          },
+        });
+      } else {
+        customer = await tx.customer.update({
+          where: { id: customer.id },
+          data: {
+            fullName,
+            whatsapp,
+            email: email || customer.email,
+            city,
+            district,
+            address,
+            totalOrders: { increment: 1 },
+            totalSpent: { increment: totalAmount },
+          },
+        });
+      }
 
-    if (customer && customer.isBlocked) {
-      return NextResponse.json(
-        {
-          error:
-            "Ce numéro de client a été restreint. Veuillez contacter notre boutique directement sur WhatsApp (+237 6 95 35 66 40).",
-        },
-        { status: 403 }
-      );
-    }
-
-    if (!customer) {
-      customer = await prisma.customer.create({
+      const orderNumber = generateOrderNumber();
+      const order = await tx.order.create({
         data: {
-          fullName: custData.fullName.trim(),
-          phone: custData.phone.trim(),
-          whatsapp: custData.whatsapp ? custData.whatsapp.trim() : custData.phone.trim(),
-          email: custData.email ? custData.email.trim() : null,
-          city: custData.city.trim(),
-          district: custData.district ? custData.district.trim() : null,
-          address: custData.address ? custData.address.trim() : null,
-          totalOrders: 1,
-          totalSpent: totalAmount,
-        },
-      });
-    } else {
-      customer = await prisma.customer.update({
-        where: { id: customer.id },
-        data: {
-          fullName: custData.fullName.trim(),
-          whatsapp: custData.whatsapp ? custData.whatsapp.trim() : customer.whatsapp,
-          email: custData.email ? custData.email.trim() : customer.email,
-          city: custData.city.trim(),
-          district: custData.district ? custData.district.trim() : customer.district,
-          address: custData.address ? custData.address.trim() : customer.address,
-          totalOrders: { increment: 1 },
-          totalSpent: { increment: totalAmount },
-        },
-      });
-    }
-
-    // 5. Generate Order Number
-    const orderNumber = generateOrderNumber();
-
-    // 6. Create Order
-    const order = await prisma.order.create({
-      data: {
-        orderNumber,
-        customerId: customer.id,
-        subtotal,
-        shippingFee,
-        discount,
-        totalAmount,
-        status: "PENDING",
-        paymentStatus: "PENDING",
-        paymentMethod: paymentMethod || "MOMO",
-        deliveryType: deliveryType || "YAOUNDE_DELIVERY",
-        promoCode: promoCode || null,
-        notes: notes || null,
-        items: {
-          create: orderItemsData,
-        },
-        payments: {
-          create: [
-            {
-              method: paymentMethod || "MOMO",
+          orderNumber,
+          customerId: customer.id,
+          subtotal,
+          shippingFee,
+          discount,
+          totalAmount,
+          status: "PENDING",
+          paymentStatus: "PENDING",
+          paymentMethod,
+          deliveryType,
+          promoCode,
+          notes,
+          items: { create: orderItemsData },
+          payments: {
+            create: [{
+              method: paymentMethod,
               amount: totalAmount,
               status: "PENDING",
-              payerPhone: custData.phone.trim(),
+              payerPhone: phone,
+            }],
+          },
+          delivery: {
+            create: {
+              recipientName: fullName,
+              recipientPhone: phone,
+              city,
+              district,
+              fullAddress: address || [city, district].filter(Boolean).join(" - "),
+              status: "PENDING",
+              deliveryZoneId: deliveryZoneId || null,
             },
-          ],
-        },
-        delivery: {
-          create: {
-            recipientName: custData.fullName.trim(),
-            recipientPhone: custData.phone.trim(),
-            city: custData.city.trim(),
-            district: custData.district ? custData.district.trim() : null,
-            fullAddress: custData.address ? custData.address.trim() : `${custData.city} - ${custData.district || ""}`,
-            status: "PENDING",
-            deliveryZoneId: deliveryZoneId || null,
           },
         },
-      },
-      include: {
-        items: true,
-        customer: true,
-        delivery: true,
-      },
-    });
+        include: { items: true, customer: true, delivery: true },
+      });
 
-    // 7. Create Admin Notification
-    await prisma.notification.create({
-      data: {
-        title: `Nouvelle commande : #${order.orderNumber}`,
-        message: `${custData.fullName} de ${custData.city} a commandé pour ${new Intl.NumberFormat("fr-FR").format(totalAmount)} FCFA.`,
-        type: "NEW_ORDER",
-        link: `/admin/commandes`,
-      },
-    });
+      await tx.notification.create({
+        data: {
+          title: `Nouvelle commande : #${order.orderNumber}`,
+          message: `${fullName} de ${city} a commandé pour ${new Intl.NumberFormat("fr-FR").format(totalAmount)} FCFA.`,
+          type: "NEW_ORDER",
+          link: "/admin/commandes",
+        },
+      });
 
-    // 8. Generate WhatsApp link for customer
+      return order;
+    }, { isolationLevel: "Serializable" });
+
     const whatsappUrl = createOrderConfirmationWhatsAppUrl({
-      orderNumber: order.orderNumber,
-      customerName: customer.fullName,
-      totalAmount: order.totalAmount,
-      city: customer.city,
-      paymentMethod: order.paymentMethod,
-      items: order.items.map((i) => ({
-        productName: i.productName,
-        quantity: i.quantity,
-        variantName: i.variantName,
+      orderNumber: result.orderNumber,
+      customerName: result.customer.fullName,
+      totalAmount: result.totalAmount,
+      city: result.customer.city,
+      paymentMethod: result.paymentMethod,
+      items: result.items.map((item) => ({
+        productName: item.productName,
+        quantity: item.quantity,
+        variantName: item.variantName,
       })),
     });
 
     return NextResponse.json({
       success: true,
       order: {
-        id: order.id,
-        orderNumber: order.orderNumber,
-        totalAmount: order.totalAmount,
-        status: order.status,
-        paymentStatus: order.paymentStatus,
-        paymentMethod: order.paymentMethod,
+        id: result.id,
+        orderNumber: result.orderNumber,
+        totalAmount: result.totalAmount,
+        status: result.status,
+        paymentStatus: result.paymentStatus,
+        paymentMethod: result.paymentMethod,
         whatsappUrl,
       },
-    });
-  } catch (error: any) {
+    }, { status: 201 });
+  } catch (error: unknown) {
+    if (error instanceof OrderError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+    // Une transaction sérialisable peut échouer en cas de commandes simultanées.
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") {
+      return NextResponse.json(
+        { error: "Une commande simultanée est en cours. Veuillez réessayer." },
+        { status: 409 }
+      );
+    }
     console.error("Order creation error:", error);
     return NextResponse.json(
       { error: "Impossible d'enregistrer la commande. Veuillez réessayer." },
