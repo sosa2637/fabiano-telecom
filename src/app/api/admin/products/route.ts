@@ -49,7 +49,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
     const body = await req.json();
 
     const {
@@ -149,6 +149,9 @@ export async function POST(req: Request) {
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé à la gestion des produits et des stocks." }, { status: 403 });
     }
     console.error("Create product error:", error);
     return NextResponse.json({ error: "Impossible de créer le produit." }, { status: 500 });
