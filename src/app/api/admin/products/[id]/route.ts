@@ -44,6 +44,25 @@ export async function PUT(
       return NextResponse.json({ error: "Produit non trouvé" }, { status: 404 });
     }
 
+    // Refuser toute référence à une image appartenant à un autre produit
+    // avant de modifier le produit ou sa galerie.
+    if (Array.isArray(images)) {
+      const incomingIds = images
+        .filter((img: any) => img && typeof img.id === "string")
+        .map((img: any) => img.id);
+      if (new Set(incomingIds).size !== incomingIds.length) {
+        return NextResponse.json({ error: "La galerie contient des images dupliquées." }, { status: 400 });
+      }
+      if (incomingIds.length) {
+        const ownedCount = await prisma.productImage.count({
+          where: { productId: params.id, id: { in: incomingIds } },
+        });
+        if (ownedCount !== incomingIds.length) {
+          return NextResponse.json({ error: "Une image ne correspond pas à ce produit." }, { status: 400 });
+        }
+      }
+    }
+
     const updated = await prisma.product.update({
       where: { id: params.id },
       data: {
@@ -97,8 +116,8 @@ export async function PUT(
         const order = typeof img.displayOrder === "number" ? img.displayOrder : idx;
 
         if (img.id) {
-          await prisma.productImage.update({
-            where: { id: img.id },
+          const imageUpdate = await prisma.productImage.updateMany({
+            where: { id: img.id, productId: params.id },
             data: {
               url: img.url,
               isPrimary: isPrim,
@@ -106,6 +125,9 @@ export async function PUT(
               altText: img.altText || updated.name,
             },
           });
+          if (imageUpdate.count !== 1) {
+            throw new Error("IMAGE_SCOPE_MISMATCH");
+          }
         } else if (img.url) {
           await prisma.productImage.create({
             data: {
@@ -142,6 +164,9 @@ export async function PUT(
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    }
+    if (error.message === "IMAGE_SCOPE_MISMATCH") {
+      return NextResponse.json({ error: "Une image ne correspond pas à ce produit." }, { status: 400 });
     }
     console.error("Update product error:", error);
     return NextResponse.json({ error: "Erreur modification produit" }, { status: 500 });
