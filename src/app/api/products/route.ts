@@ -79,7 +79,7 @@ export async function GET(req: Request) {
       orderBy = [{ isFeatured: "desc" }, { createdAt: "desc" }];
     }
 
-    const [total, products, imageInventory] = await Promise.all([
+    const [total, products] = await Promise.all([
       prisma.product.count({ where }),
       prisma.product.findMany({
         where,
@@ -95,24 +95,17 @@ export async function GET(req: Request) {
         skip: (page - 1) * limit,
         take: limit,
       }),
-      prisma.product.findMany({
-        where: { isActive: true },
-        select: { images: { select: { url: true } } },
-      }),
     ]);
 
-    // Hide reused stock photos and generic shop banners until each product has
-    // its own verified photo. This is presentation-only: no database rows are changed.
-    const imageUsage = new Map<string, number>();
-    imageInventory.forEach((item) => item.images.forEach((image) => {
-      imageUsage.set(image.url, (imageUsage.get(image.url) || 0) + 1);
-    }));
+    // Keep each product's own saved images. A URL shared by two variants is
+    // not automatically invalid; removing duplicates here caused valid photos
+    // to disappear from the public catalogue. Only the known generic shop
+    // banner is excluded from product cards.
     const cleanedProducts = products.map((product) => ({
       ...product,
-      images: product.images.filter((image) => {
-        const isGenericPlaceholder = image.url.includes("/images/boutique-fabiano.jpg");
-        return !isGenericPlaceholder && imageUsage.get(image.url) === 1;
-      }),
+      images: product.images.filter(
+        (image) => !image.url.includes("/images/boutique-fabiano.jpg")
+      ),
       catalogReviewRequired: true,
     }));
 
