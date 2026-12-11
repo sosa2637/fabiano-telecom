@@ -5,6 +5,8 @@ import { createOrderConfirmationWhatsAppUrl } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
+const PAYMENT_METHODS = new Set(["PAYMENT_ON_CONFIRMATION"]);
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
@@ -17,6 +19,10 @@ export async function POST(req: Request) {
       promoCode,
       notes,
     } = body;
+
+    if (!PAYMENT_METHODS.has(paymentMethod)) {
+      return NextResponse.json({ error: "Mode de paiement non disponible. Veuillez choisir le paiement à confirmer avec Fabiano Telecom." }, { status: 400 });
+    }
 
     if (!custData?.fullName || !custData?.phone || !custData?.city) {
       return NextResponse.json(
@@ -174,7 +180,7 @@ export async function POST(req: Request) {
         totalAmount,
         status: "PENDING",
         paymentStatus: "PENDING",
-        paymentMethod: paymentMethod || "MOMO",
+        paymentMethod: paymentMethod || "PAYMENT_ON_CONFIRMATION",
         deliveryType: deliveryType || "YAOUNDE_DELIVERY",
         promoCode: promoCode || null,
         notes: notes || null,
@@ -184,7 +190,7 @@ export async function POST(req: Request) {
         payments: {
           create: [
             {
-              method: paymentMethod || "MOMO",
+              method: paymentMethod || "PAYMENT_ON_CONFIRMATION",
               amount: totalAmount,
               status: "PENDING",
               payerPhone: custData.phone.trim(),
