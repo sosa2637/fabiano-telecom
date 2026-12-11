@@ -161,7 +161,7 @@ function CatalogueContent() {
         );
 
         // Keep the real store inventory and add the wider market reference catalogue.
-        const allProducts = [...storeProducts, ...uniqueMarketProducts];
+        const allProducts = [...uniqueMarketProducts, ...storeProducts];
         setProducts(allProducts);
 
         // Build facets from the products actually displayed, not from empty DB records.
