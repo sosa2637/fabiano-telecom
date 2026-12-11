@@ -73,18 +73,21 @@ export async function POST(req: Request) {
     }
 
     // Regrouper les lignes identiques évite de contourner le contrôle de stock.
-    const quantities = new Map<string, number>();
+    const normalizedItems: Array<{ productId: string; quantity: number; variantName: string | null }> = [];
+    const quantitiesByProduct = new Map<string, number>();
     for (const item of data.items) {
       const productId = cleanText(item?.productId, 100);
       const quantity = Number(item?.quantity);
+      const variantName = cleanText(item?.variantName, 120);
       if (!productId || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 20) {
         throw new OrderError("Un article du panier contient une quantité ou une référence invalide.");
       }
-      const nextQuantity = (quantities.get(productId) || 0) + quantity;
+      const nextQuantity = (quantitiesByProduct.get(productId) || 0) + quantity;
       if (nextQuantity > 20) {
         throw new OrderError("La quantité maximale autorisée par produit est de 20 unités.");
       }
-      quantities.set(productId, nextQuantity);
+      quantitiesByProduct.set(productId, nextQuantity);
+      normalizedItems.push({ productId, quantity, variantName });
     }
 
     const result = await prisma.$transaction(async (tx) => {
@@ -98,7 +101,8 @@ export async function POST(req: Request) {
         total: number;
       }> = [];
 
-      for (const [productId, quantity] of quantities.entries()) {
+      for (const item of normalizedItems) {
+        const { productId, quantity, variantName } = item;
         const product = await tx.product.findUnique({ where: { id: productId } });
         if (!product || !product.isActive) {
           throw new OrderError("Un produit de votre panier n'est plus disponible.", 409);
@@ -114,7 +118,7 @@ export async function POST(req: Request) {
           throw new OrderError(`Stock insuffisant pour : ${product.name}.`, 409);
         }
 
-        const unitPrice = product.promoPrice && product.promoPrice > 0
+        const unitPrice = product.isPromo && product.promoPrice && product.promoPrice > 0
           ? product.promoPrice
           : product.price;
         const itemTotal = unitPrice * quantity;
@@ -125,7 +129,7 @@ export async function POST(req: Request) {
           productName: product.name,
           productPrice: unitPrice,
           quantity,
-          variantName: null,
+          variantName,
           total: itemTotal,
         });
 
