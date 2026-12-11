@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ShoppingBag, MessageCircle, Check, ArrowUpRight, ImageOff } from "lucide-react";
+import { ShoppingBag, MessageCircle, Check, ImageOff } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatFCFA, createProductWhatsAppUrl } from "@/lib/whatsapp";
 import ProductImage from "@/components/ui/ProductImage";
@@ -48,10 +48,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <span className="absolute right-3 top-3 z-10 rounded-full border border-white/80 bg-white/90 px-2.5 py-1 text-[9px] font-semibold text-slate-600 backdrop-blur">{product.condition}</span>
           <Link href={`/produit/${product.slug}`} className="flex h-full w-full items-center justify-center">
             <ProductImage src={mainImage} alt={product.name} className="transition-transform duration-500 group-hover:scale-105" />
-          </Link>
-          <Link href={`/produit/${product.slug}`} aria-label={`Voir ${product.name}`} className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-800 shadow-sm transition hover:bg-blue-600 hover:text-white">
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          </Link> 
         </div>
       </div>
       <div className="flex flex-1 flex-col px-4 pb-4 pt-1 sm:px-5">
