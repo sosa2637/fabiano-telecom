@@ -30,3 +30,4 @@ export function withProductImageOverride<T extends {
       displayOrder: 0,
     }],
   } as T);
+}
