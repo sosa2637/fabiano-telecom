@@ -38,8 +38,9 @@ export default function MarketReferenceCard({ product }: Props) {
         {product.imageUrl && !imageFailed ? (
           <img src={product.imageUrl} alt={product.name} loading="lazy" onError={() => setImageFailed(true)} className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 hover:scale-105" />
         ) : (
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white bg-white/80 text-slate-300 shadow-sm">
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white/70 text-slate-400">
             <ImageOff className="h-8 w-8" />
+            <span className="text-[10px] font-semibold uppercase tracking-wide">Photo à vérifier</span>
           </div>
         )}
         <span className="absolute left-3 top-3 rounded-full bg-blue-600 px-2.5 py-1 text-[9px] font-bold text-white">Fabiano Telecom</span>
