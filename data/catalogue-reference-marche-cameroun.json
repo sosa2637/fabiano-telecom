@@ -632,7 +632,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934555/fabiano-telecom/catalogue/gl-acer-nitro-lite-4050.jpg"
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796988461/gl-acer-nitro-lite-4050.jpg"
     },
     {
       "id": "gl-aoc-24b30h2",
@@ -723,7 +723,7 @@
       "source": "glotelho-home",
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796934702/fabiano-telecom/catalogue/gl-depin-powerbank-20k.webp",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796988464/gl-depin-powerbank-20k.webp",
       "imageNote": "Visuel représentatif du modèle DEPIN 20 000 mAh avec câbles intégrés; vérifier la correspondance exacte du boîtier."
     },
     {
@@ -1374,7 +1374,7 @@
       "condition": "Neuf annoncé",
       "availability": "A_CONFIRM",
       "note": "Garantie vendeur source : 12 mois",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796986881/fabiano-telecom/catalogue/kmr-smp-034.webp",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796988469/kmr-smp-034.png",
       "marketReference": true
     },
     {
@@ -2892,7 +2892,7 @@
       "condition": "À confirmer",
       "availability": "A_CONFIRM",
       "note": "Gamme 2025 — référence catalogue. Capacité, état, prix et disponibilité à confirmer auprès de Fabiano Telecom.",
-      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796987357/fabiano-telecom/catalogue/apple-iphone-air.jpg",
+      "imageUrl": "https://res.cloudinary.com/mskd4bgl/image/upload/v1796988473/apple-iphone-air.jpg",
       "marketReference": true
     },
     {
