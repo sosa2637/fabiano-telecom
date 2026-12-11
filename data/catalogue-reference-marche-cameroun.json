@@ -73,84 +73,24 @@
   ],
   "categories": [
     {
-      "name": "Smartphones",
-      "slug": "smartphones",
-      "universe": "Téléphonie"
+      "name": "Batteries externes (Powerbanks)",
+      "slug": "powerbanks",
+      "universe": "Accessoires mobiles"
     },
     {
-      "name": "Téléphones basiques",
-      "slug": "telephones-basiques",
-      "universe": "Téléphonie"
+      "name": "Chargeurs et câbles",
+      "slug": "chargeurs-cables",
+      "universe": "Accessoires mobiles"
     },
     {
-      "name": "Téléphones reconditionnés et occasion",
-      "slug": "telephones-reconditionnes",
-      "universe": "Téléphonie"
+      "name": "Coques et pochettes",
+      "slug": "coques-pochettes",
+      "universe": "Accessoires mobiles"
     },
     {
-      "name": "Tablettes",
-      "slug": "tablettes",
-      "universe": "Téléphonie"
-    },
-    {
-      "name": "Accessoires mobiles",
-      "slug": "accessoires-mobiles",
-      "universe": "Téléphonie"
-    },
-    {
-      "name": "Ordinateurs portables",
-      "slug": "ordinateurs-portables",
-      "universe": "Informatique"
-    },
-    {
-      "name": "MacBook et Apple",
-      "slug": "macbook-apple",
-      "universe": "Informatique"
-    },
-    {
-      "name": "Ordinateurs de bureau",
-      "slug": "ordinateurs-bureau",
-      "universe": "Informatique"
-    },
-    {
-      "name": "Composants PC",
-      "slug": "composants-pc",
-      "universe": "Informatique"
-    },
-    {
-      "name": "Écrans et moniteurs",
-      "slug": "ecrans-moniteurs",
-      "universe": "Informatique"
-    },
-    {
-      "name": "Imprimantes et consommables",
-      "slug": "imprimantes-consommables",
-      "universe": "Informatique"
-    },
-    {
-      "name": "Claviers, souris et périphériques",
-      "slug": "peripheriques-informatiques",
-      "universe": "Informatique"
-    },
-    {
-      "name": "Stockage et mémoire",
-      "slug": "stockage-memoire",
-      "universe": "Informatique"
-    },
-    {
-      "name": "Réseaux et connectivité",
-      "slug": "reseaux-connectivite",
-      "universe": "Électronique"
-    },
-    {
-      "name": "Sécurité et vidéosurveillance",
-      "slug": "securite-videosurveillance",
-      "universe": "Électronique"
-    },
-    {
-      "name": "Téléviseurs et accessoires TV",
-      "slug": "televiseurs-accessoires",
-      "universe": "Électronique"
+      "name": "Verres trempés et protections",
+      "slug": "verres-trempes",
+      "universe": "Accessoires mobiles"
     },
     {
       "name": "Audio, écouteurs et enceintes",
@@ -171,6 +111,86 @@
       "name": "Onduleurs et alimentation",
       "slug": "onduleurs-alimentation",
       "universe": "Électronique"
+    },
+    {
+      "name": "Réseaux et connectivité",
+      "slug": "reseaux-connectivite",
+      "universe": "Électronique"
+    },
+    {
+      "name": "Sécurité et vidéosurveillance",
+      "slug": "securite-videosurveillance",
+      "universe": "Électronique"
+    },
+    {
+      "name": "Téléviseurs et accessoires TV",
+      "slug": "televiseurs-accessoires",
+      "universe": "Électronique"
+    },
+    {
+      "name": "Claviers, souris et périphériques",
+      "slug": "peripheriques-informatiques",
+      "universe": "Informatique"
+    },
+    {
+      "name": "Composants PC",
+      "slug": "composants-pc",
+      "universe": "Informatique"
+    },
+    {
+      "name": "Écrans et moniteurs",
+      "slug": "ecrans-moniteurs",
+      "universe": "Informatique"
+    },
+    {
+      "name": "Imprimantes et consommables",
+      "slug": "imprimantes-consommables",
+      "universe": "Informatique"
+    },
+    {
+      "name": "MacBook et Apple",
+      "slug": "macbook-apple",
+      "universe": "Informatique"
+    },
+    {
+      "name": "Ordinateurs de bureau",
+      "slug": "ordinateurs-bureau",
+      "universe": "Informatique"
+    },
+    {
+      "name": "Ordinateurs portables",
+      "slug": "ordinateurs-portables",
+      "universe": "Informatique"
+    },
+    {
+      "name": "Stockage et mémoire",
+      "slug": "stockage-memoire",
+      "universe": "Informatique"
+    },
+    {
+      "name": "Accessoires mobiles",
+      "slug": "accessoires-mobiles",
+      "universe": "Téléphonie"
+    },
+    {
+      "name": "Smartphones",
+      "slug": "smartphones",
+      "universe": "Téléphonie"
+    },
+    {
+      "name": "Tablettes",
+      "slug": "tablettes",
+      "universe": "Téléphonie"
+    },
+    {
+      "name": "Téléphones basiques",
+      "slug": "telephones-basiques",
+      "universe": "Téléphonie"
+    },
+    {
+      "name": "Téléphones reconditionnés et occasion",
+      "slug": "telephones-reconditionnes",
+      "universe": "Téléphonie"
     }
   ],
   "products": [
@@ -702,7 +722,7 @@
       "id": "gl-depin-powerbank-50k",
       "name": "Powerbank Depin LD-63",
       "brand": "Depin",
-      "category": "accessoires-mobiles",
+      "category": "powerbanks",
       "variant": "50 000 mAh / 22,5 W / câbles intégrés",
       "observedPrice": 11990,
       "seller": "KMERPHONE",
@@ -1627,7 +1647,7 @@
       "referenceCode": "CHA-001",
       "name": "Boîtier chargeur Samsung 25W",
       "brand": "Samsung",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "USB-C; Super Fast Charging",
       "observedPrice": 3000,
       "observedListPrice": 3990,
@@ -1648,7 +1668,7 @@
       "referenceCode": "CHA-002",
       "name": "Chargeur Samsung 25W + câble",
       "brand": "Samsung",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "Boîtier + cordon USB-C",
       "observedPrice": 4000,
       "observedListPrice": 5500,
@@ -1669,7 +1689,7 @@
       "referenceCode": "CHA-003",
       "name": "Chargeur Samsung 45W + câble",
       "brand": "Samsung",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "Boîtier + cordon USB-C 5A",
       "observedPrice": 6000,
       "observedListPrice": 8000,
@@ -1690,7 +1710,7 @@
       "referenceCode": "CHA-004",
       "name": "Chargeur Apple 25W",
       "brand": "Apple",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "Boîtier + cordon USB-C vers Lightning 1 m",
       "observedPrice": 3000,
       "observedListPrice": 3990,
@@ -1711,7 +1731,7 @@
       "referenceCode": "CHA-005",
       "name": "Cordon Apple USB-C vers USB-C",
       "brand": "Apple",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "2 m",
       "observedPrice": 2000,
       "observedListPrice": 2990,
@@ -1732,7 +1752,7 @@
       "referenceCode": "CHA-006",
       "name": "Chargeur Xiaomi 33W",
       "brand": "Xiaomi",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "Boîtier + cordon USB-A vers USB-C",
       "observedPrice": 3990,
       "observedListPrice": 5500,
@@ -1753,7 +1773,7 @@
       "referenceCode": "CHA-007",
       "name": "Chargeur Xiaomi 67W",
       "brand": "Xiaomi",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "Boîtier + cordon USB-A vers Type-C",
       "observedPrice": 5990,
       "observedListPrice": 7990,
@@ -1774,7 +1794,7 @@
       "referenceCode": "CHA-008",
       "name": "Boîtier chargeur DEPIN 38W",
       "brand": "DEPIN",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "USB-A + USB-C; PD & QC 3.0",
       "observedPrice": 1990,
       "observedListPrice": 2800,
@@ -1795,7 +1815,7 @@
       "referenceCode": "CHA-009",
       "name": "Cordon HOCO X88 USB-A vers Type-C",
       "brand": "HOCO",
-      "category": "accessoires-mobiles",
+      "category": "chargeurs-cables",
       "variant": "3 A; 1 m",
       "observedPrice": 1000,
       "observedListPrice": 1290,
@@ -1816,7 +1836,7 @@
       "referenceCode": "PWB-001",
       "name": "Powerbank DEPIN LD-23S2",
       "brand": "DEPIN",
-      "category": "accessoires-mobiles",
+      "category": "powerbanks",
       "variant": "10000 mAh; 22,5 W; 2 câbles intégrés",
       "observedPrice": 4990,
       "observedListPrice": 7990,
@@ -1837,7 +1857,7 @@
       "referenceCode": "PWB-002",
       "name": "Powerbank DEPIN LD-15F1",
       "brand": "DEPIN",
-      "category": "accessoires-mobiles",
+      "category": "powerbanks",
       "variant": "20000 mAh; 22,5 W; 4 câbles intégrés",
       "observedPrice": 6500,
       "observedListPrice": 7990,
@@ -1858,7 +1878,7 @@
       "referenceCode": "PWB-003",
       "name": "Powerbank Tecno TPB-P202",
       "brand": "Tecno",
-      "category": "accessoires-mobiles",
+      "category": "powerbanks",
       "variant": "20000 mAh; 2 ports; affichage LED",
       "observedPrice": 5990,
       "observedListPrice": 7990,
@@ -1879,7 +1899,7 @@
       "referenceCode": "PWB-004",
       "name": "Powerbank HOCO DB58 Max",
       "brand": "HOCO",
-      "category": "accessoires-mobiles",
+      "category": "powerbanks",
       "variant": "30000 mAh; 22,5 W; câbles intégrés",
       "observedPrice": 10990,
       "observedListPrice": 14990,
@@ -2173,7 +2193,7 @@
       "referenceCode": "VER-001",
       "name": "Verre trempé Samsung A07/A06/A05, Tecno Pop 20, ZTE",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "verres-trempes",
       "variant": "Full glue",
       "observedPrice": 2000,
       "observedListPrice": 2990,
@@ -2194,7 +2214,7 @@
       "referenceCode": "VER-002",
       "name": "Verre trempé Samsung A17/A16/A26",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "verres-trempes",
       "variant": "Full glue",
       "observedPrice": 2000,
       "observedListPrice": 2990,
@@ -2215,7 +2235,7 @@
       "referenceCode": "VER-003",
       "name": "Verre trempé Samsung A57/A37/A27/A56/A36",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "verres-trempes",
       "variant": "Full glue",
       "observedPrice": 2000,
       "observedListPrice": 2990,
@@ -2236,7 +2256,7 @@
       "referenceCode": "VER-004",
       "name": "Verre trempé Tecno Camon 50",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "verres-trempes",
       "variant": "Full glue",
       "observedPrice": 2000,
       "observedListPrice": 2990,
@@ -2257,7 +2277,7 @@
       "referenceCode": "VER-005",
       "name": "Verre trempé Tecno Spark 50 / Pop 20C / Infinix Smart 20 / Hot 70",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "verres-trempes",
       "variant": "Standard",
       "observedPrice": 1000,
       "observedListPrice": 1990,
@@ -2278,7 +2298,7 @@
       "referenceCode": "COQ-001",
       "name": "Pochette silicone Samsung Galaxy A06",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "coques-pochettes",
       "variant": "Silicone ou pochette de protection",
       "observedPrice": 2000,
       "observedListPrice": 2990,
@@ -2299,7 +2319,7 @@
       "referenceCode": "COQ-002",
       "name": "Pochette silicone Samsung Galaxy A17",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "coques-pochettes",
       "variant": "Silicone ou pochette de protection",
       "observedPrice": 3000,
       "observedListPrice": 3990,
@@ -2320,7 +2340,7 @@
       "referenceCode": "COQ-003",
       "name": "Pochette silicone Samsung Galaxy A37",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "coques-pochettes",
       "variant": "Silicone ou pochette de protection",
       "observedPrice": 3000,
       "observedListPrice": 3990,
@@ -2341,7 +2361,7 @@
       "referenceCode": "COQ-004",
       "name": "Pochette silicone Infinix Hot 70",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "coques-pochettes",
       "variant": "Silicone ou pochette de protection",
       "observedPrice": 2000,
       "observedListPrice": 2990,
@@ -2362,7 +2382,7 @@
       "referenceCode": "COQ-005",
       "name": "Pochette à brillants Tecno Camon 50",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "coques-pochettes",
       "variant": "Silicone ou pochette de protection",
       "observedPrice": 2000,
       "observedListPrice": 2990,
@@ -2383,7 +2403,7 @@
       "referenceCode": "COQ-006",
       "name": "Pochette à brillants Redmi Note 15",
       "brand": "Générique",
-      "category": "accessoires-mobiles",
+      "category": "coques-pochettes",
       "variant": "Silicone ou pochette de protection",
       "observedPrice": 2000,
       "observedListPrice": 2990,
