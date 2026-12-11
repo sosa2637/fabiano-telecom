@@ -97,6 +97,12 @@ export async function requireSuperAdmin(): Promise<AdminPayload> {
   return admin;
 }
 
+export async function requireAdminRole(allowedRoles: string[]): Promise<AdminPayload> {
+  const admin = await requireAdminAuth();
+  if (!allowedRoles.includes(admin.role)) throw new Error("FORBIDDEN");
+  return admin;
+}
+
 export async function logAdminAction(
   userId: string | null,
   action: string,
