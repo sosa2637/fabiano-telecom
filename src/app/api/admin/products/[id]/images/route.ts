@@ -64,6 +64,9 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     }
 
     const ids = images.map((img: any) => img?.id).filter((id: unknown) => typeof id === "string");
+    if (ids.length !== images.length) {
+      return NextResponse.json({ error: "Chaque image doit posséder un identifiant valide." }, { status: 400 });
+    }
     if (new Set(ids).size !== ids.length) {
       return NextResponse.json({ error: "La galerie contient des images dupliquées." }, { status: 400 });
     }
@@ -131,7 +134,7 @@ export async function DELETE(req: Request, { params }: { params: { id: string } 
 
     const remainingImages = await prisma.$transaction(async (tx) => {
       await tx.productImage.deleteMany({ where: { id: imageId, productId: params.id } });
-      const remaining = await tx.productImage.findMany({
+      let remaining = await tx.productImage.findMany({
         where: { productId: params.id },
         orderBy: { displayOrder: "asc" },
       });
@@ -139,6 +142,10 @@ export async function DELETE(req: Request, { params }: { params: { id: string } 
         await tx.productImage.update({
           where: { id: remaining[0].id },
           data: { isPrimary: true },
+        });
+        remaining = await tx.productImage.findMany({
+          where: { productId: params.id },
+          orderBy: { displayOrder: "asc" },
         });
       }
       return remaining;
