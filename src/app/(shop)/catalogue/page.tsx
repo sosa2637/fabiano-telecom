@@ -41,6 +41,7 @@ function CatalogueContent() {
   const [newOnly, setNewOnly] = useState(searchParams.get("isNew") === "true");
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sortBy, setSortBy] = useState(searchParams.get("sort") || "featured");
+  const [minPrice, setMinPrice] = useState<number>(0);
   const [maxPrice, setMaxPrice] = useState<number>(2000000);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -140,7 +141,11 @@ function CatalogueContent() {
             isFeatured: false,
             createdAt: item.observedAt ? new Date(item.observedAt).toISOString() : new Date().toISOString(),
             warranty: "À confirmer",
-            condition: item.condition?.toLowerCase().includes("reconditionné") ? "Reconditionné" : "Neuf",
+            condition: String(item.condition || "").toLowerCase().includes("reconditionné")
+              ? "Reconditionné"
+              : String(item.condition || "").toLowerCase().includes("confirmer")
+                ? "À confirmer"
+                : "Neuf",
             catalogReviewRequired: true,
             isMarketReference: true,
           };
@@ -252,7 +257,7 @@ function CatalogueContent() {
 
         // Max Price
         const effectivePrice = Number(p.promoPrice && p.promoPrice > 0 ? p.promoPrice : p.price || 0);
-        if (effectivePrice > maxPrice) {
+        if (effectivePrice < minPrice || effectivePrice > maxPrice) {
           return false;
         }
 
@@ -276,6 +281,7 @@ function CatalogueContent() {
     promoOnly,
     newOnly,
     inStockOnly,
+    minPrice,
     maxPrice,
     sortBy,
   ]);
@@ -295,6 +301,7 @@ function CatalogueContent() {
     setPromoOnly(false);
     setNewOnly(false);
     setInStockOnly(false);
+    setMinPrice(0);
     setMaxPrice(2000000);
     setSortBy("featured");
     router.push("/catalogue");
@@ -308,6 +315,7 @@ function CatalogueContent() {
     promoOnly ||
     newOnly ||
     inStockOnly ||
+    minPrice > 0 ||
     maxPrice < 2000000;
 
   return (
@@ -475,23 +483,25 @@ function CatalogueContent() {
             </div>
 
             {/* Price Filter */}
-            <div className="pt-2 border-t border-slate-100">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
-                <span>Prix max :</span>
-                <span className="text-blue-600">{formatFCFA(maxPrice)}</span>
+            <div className="pt-2 border-t border-slate-100 space-y-3">
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                  <span>Prix minimum :</span>
+                  <span className="text-blue-600">{formatFCFA(minPrice)}</span>
+                </div>
+                <input type="range" min={0} max={1000000} step={5000} value={minPrice}
+                  onChange={(e) => setMinPrice(Math.min(maxPrice, parseInt(e.target.value, 10)))}
+                  className="w-full accent-blue-600 cursor-pointer" />
               </div>
-              <input
-                type="range"
-                min={5000}
-                max={2000000}
-                step={5000}
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
-                className="w-full accent-blue-600 cursor-pointer"
-              />
-              <div className="flex justify-between text-[10px] text-slate-400 mt-1">
-                <span>5 000 FCFA</span>
-                <span>2 000 000 FCFA</span>
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+                  <span>Prix maximum :</span>
+                  <span className="text-blue-600">{formatFCFA(maxPrice)}</span>
+                </div>
+                <input type="range" min={Math.max(5000, minPrice)} max={2000000} step={5000} value={maxPrice}
+                  onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
+                  className="w-full accent-blue-600 cursor-pointer" />
+                <div className="flex justify-between text-[10px] text-slate-400 mt-1"><span>5 000 FCFA</span><span>2 000 000 FCFA</span></div>
               </div>
             </div>
 
@@ -705,24 +715,25 @@ function CatalogueContent() {
             </div>
 
             {/* Price filter */}
-            <div className="pt-2 border-t border-slate-100">
-              <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-700">
-                <label htmlFor="mobile-max-price">Prix maximum</label>
-                <span className="text-blue-600">{formatFCFA(maxPrice)}</span>
+            <div className="space-y-3 pt-2 border-t border-slate-100">
+              <div>
+                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-700">
+                  <label htmlFor="mobile-min-price">Prix minimum</label>
+                  <span className="text-blue-600">{formatFCFA(minPrice)}</span>
+                </div>
+                <input id="mobile-min-price" type="range" min={0} max={1000000} step={5000} value={minPrice}
+                  onChange={(e) => setMinPrice(Math.min(maxPrice, parseInt(e.target.value, 10)))}
+                  className="w-full cursor-pointer accent-blue-600" />
               </div>
-              <input
-                id="mobile-max-price"
-                type="range"
-                min={5000}
-                max={2000000}
-                step={5000}
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
-                className="w-full cursor-pointer accent-blue-600"
-              />
-              <div className="mt-1 flex justify-between text-[10px] text-slate-400">
-                <span>5 000 FCFA</span>
-                <span>2 000 000 FCFA</span>
+              <div>
+                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-slate-700">
+                  <label htmlFor="mobile-max-price">Prix maximum</label>
+                  <span className="text-blue-600">{formatFCFA(maxPrice)}</span>
+                </div>
+                <input id="mobile-max-price" type="range" min={Math.max(5000, minPrice)} max={2000000} step={5000} value={maxPrice}
+                  onChange={(e) => setMaxPrice(parseInt(e.target.value, 10))}
+                  className="w-full cursor-pointer accent-blue-600" />
+                <div className="mt-1 flex justify-between text-[10px] text-slate-400"><span>5 000 FCFA</span><span>2 000 000 FCFA</span></div>
               </div>
             </div>
 
