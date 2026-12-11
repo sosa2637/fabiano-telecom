@@ -10,49 +10,70 @@ export interface UploadResult {
   size: number;
 }
 
-const ALLOWED_MIME_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/avif",
-  "image/gif",
-];
-
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 Mo
+const EXTENSIONS: Record<string, string> = {
+  "image/jpeg": ".jpg",
+  "image/png": ".png",
+  "image/webp": ".webp",
+  "image/avif": ".avif",
+  "image/gif": ".gif",
+};
+
+function detectImageMimeType(buffer: Buffer): string | null {
+  if (buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+    return "image/jpeg";
+  }
+  if (buffer.length >= 8 && buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+    return "image/png";
+  }
+  if (buffer.length >= 12 && buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP") {
+    return "image/webp";
+  }
+  if (buffer.length >= 6) {
+    const signature = buffer.toString("ascii", 0, 6);
+    if (signature === "GIF87a" || signature === "GIF89a") return "image/gif";
+  }
+  if (
+    buffer.length >= 12 &&
+    buffer.toString("ascii", 4, 8) === "ftyp" &&
+    ["avif", "avis"].includes(buffer.toString("ascii", 8, 12))
+  ) {
+    return "image/avif";
+  }
+  return null;
+}
 
 /**
- * Sauvegarde une image soit sur Cloudinary (si configuré), soit sur stockage local persistant.
+ * Sauvegarde une image sur Cloudinary ou, en développement uniquement, sur disque.
+ * Le type réel est déterminé à partir de la signature binaire, jamais du nom ou du MIME déclaré.
  */
 export async function saveImageFile(file: File): Promise<UploadResult> {
-  // 1. Validation du type MIME
-  if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-    throw new Error(
-      `Format de fichier non supporté (${file.type}). Seuls les formats JPEG, PNG, WebP et AVIF sont acceptés.`
-    );
+  if (!file || file.size <= 0 || file.size > MAX_FILE_SIZE) {
+    throw new Error("L'image doit avoir une taille comprise entre 1 octet et 5 Mo.");
   }
 
-  // 2. Validation de la taille
-  if (file.size > MAX_FILE_SIZE) {
-    throw new Error("L'image dépasse la taille maximale autorisée de 5 Mo.");
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const mimeType = detectImageMimeType(buffer);
+  if (!mimeType) {
+    throw new Error("Fichier refusé : le contenu n'est pas une image JPEG, PNG, WebP, AVIF ou GIF valide.");
+  }
+  if (file.type && file.type !== mimeType) {
+    throw new Error("Le type de fichier déclaré ne correspond pas au contenu réel de l'image.");
   }
 
-  const bytes = await file.arrayBuffer();
-  const buffer = Buffer.from(bytes);
-
-  // 3. Option Cloudinary si configuré
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
 
   if (cloudName && apiKey && apiSecret) {
     try {
-      const timestamp = Math.round(new Date().getTime() / 1000);
+      const timestamp = Math.round(Date.now() / 1000);
       const folder = "fabiano-telecom/products";
       const paramsToSign = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
       const signature = crypto.createHash("sha1").update(paramsToSign).digest("hex");
 
       const formData = new FormData();
-      formData.append("file", new Blob([buffer], { type: file.type }));
+      formData.append("file", new Blob([buffer], { type: mimeType }));
       formData.append("api_key", apiKey);
       formData.append("timestamp", String(timestamp));
       formData.append("signature", signature);
@@ -62,59 +83,49 @@ export async function saveImageFile(file: File): Promise<UploadResult> {
         method: "POST",
         body: formData,
       });
-
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
         throw new Error(errData.error?.message || "Échec upload Cloudinary");
       }
 
       const data = await res.json();
+      if (!data.secure_url || !data.public_id) throw new Error("Réponse Cloudinary invalide.");
       return {
         url: data.secure_url,
         publicId: data.public_id,
         originalName: file.name,
-        mimeType: file.type,
+        mimeType,
         size: file.size,
       };
-    } catch (err: any) {
-      console.warn("Échec upload Cloudinary:", err.message);
-      if (process.env.VERCEL === "1") {
-        throw new Error("Le stockage Cloudinary est indisponible. Vérifiez CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY et CLOUDINARY_API_SECRET avant de réessayer.");
+    } catch (error) {
+      console.warn("Échec upload Cloudinary:", error instanceof Error ? error.message : error);
+      if (process.env.VERCEL === "1" || process.env.NODE_ENV === "production") {
+        throw new Error("Le stockage Cloudinary est indisponible. Vérifiez sa configuration avant de réessayer.");
       }
     }
   }
 
-  // Vercel utilise un système de fichiers éphémère : ne jamais y enregistrer une image localement.
-  if (process.env.VERCEL === "1") {
-    throw new Error("Le téléversement en production nécessite la configuration de Cloudinary (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET).");
+  if (process.env.VERCEL === "1" || process.env.NODE_ENV === "production") {
+    throw new Error("Le téléversement nécessite Cloudinary configuré. Aucun stockage local n'est utilisé en production.");
   }
 
-  // 4. Stockage local pour le développement uniquement dans public/uploads/products/
   const uploadDir = path.join(process.cwd(), "public", "uploads", "products");
-  if (!fs.existsSync(uploadDir)) {
-    fs.mkdirSync(uploadDir, { recursive: true });
-  }
+  if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
 
-  const ext = path.extname(file.name) || ".jpg";
   const safeHash = crypto.randomBytes(12).toString("hex");
-  const fileName = `fabiano_${Date.now()}_${safeHash}${ext.toLowerCase()}`;
-  const filePath = path.join(uploadDir, fileName);
+  const fileName = `fabiano_${Date.now()}_${safeHash}${EXTENSIONS[mimeType]}`;
+  fs.writeFileSync(path.join(uploadDir, fileName), buffer);
 
-  fs.writeFileSync(filePath, buffer);
-
-  const url = `/uploads/products/${fileName}`;
   return {
-    url,
+    url: `/uploads/products/${fileName}`,
     publicId: fileName,
     originalName: file.name,
-    mimeType: file.type,
+    mimeType,
     size: file.size,
   };
 }
 
-/**
- * Supprime une image soit de Cloudinary soit du disque local.
- */
+/** Supprime une image Cloudinary ou un fichier local de développement. */
 export async function deleteImageFile(publicIdOrUrl: string): Promise<boolean> {
   if (!publicIdOrUrl) return false;
 
@@ -122,51 +133,59 @@ export async function deleteImageFile(publicIdOrUrl: string): Promise<boolean> {
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
 
-  // Si c'est une image Cloudinary
   if (
     publicIdOrUrl.includes("cloudinary.com") ||
     (publicIdOrUrl.startsWith("fabiano-telecom/") && cloudName && apiKey && apiSecret)
   ) {
+    if (!cloudName || !apiKey || !apiSecret) return false;
     try {
       const publicId = publicIdOrUrl.includes("cloudinary.com")
         ? publicIdOrUrl.split("/upload/")[1]?.replace(/^v\d+\//, "").replace(/\.[^/.]+$/, "")
         : publicIdOrUrl;
+      if (!publicId) return false;
 
-      if (publicId && cloudName && apiKey && apiSecret) {
-        const timestamp = Math.round(new Date().getTime() / 1000);
-        const paramsToSign = `public_id=${publicId}&timestamp=${timestamp}${apiSecret}`;
-        const signature = crypto.createHash("sha1").update(paramsToSign).digest("hex");
+      const timestamp = Math.round(Date.now() / 1000);
+      const paramsToSign = `public_id=${publicId}&timestamp=${timestamp}${apiSecret}`;
+      const signature = crypto.createHash("sha1").update(paramsToSign).digest("hex");
+      const formData = new FormData();
+      formData.append("public_id", publicId);
+      formData.append("api_key", apiKey);
+      formData.append("timestamp", String(timestamp));
+      formData.append("signature", signature);
 
-        const formData = new FormData();
-        formData.append("public_id", publicId);
-        formData.append("api_key", apiKey);
-        formData.append("timestamp", String(timestamp));
-        formData.append("signature", signature);
-
-        await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/destroy`, {
-          method: "POST",
-          body: formData,
-        });
-        return true;
-      }
-    } catch (err) {
-      console.error("Erreur suppression image Cloudinary:", err);
+      const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/destroy`, {
+        method: "POST",
+        body: formData,
+      });
+      if (!response.ok) return false;
+      const result = await response.json().catch(() => null);
+      return result?.result === "ok" || result?.result === "not found";
+    } catch (error) {
+      console.error("Erreur suppression image Cloudinary:", error);
+      return false;
     }
   }
 
-  // Si c'est un fichier local dans /uploads/products/
-  if (publicIdOrUrl.startsWith("/uploads/products/")) {
-    try {
-      const fileName = path.basename(publicIdOrUrl);
-      const filePath = path.join(process.cwd(), "public", "uploads", "products", fileName);
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-        return true;
-      }
-    } catch (err) {
-      console.error("Erreur suppression image locale:", err);
-    }
+  // Le publicId local historique est le nom de fichier seul ; l'URL peut aussi être fournie.
+  const fileName = publicIdOrUrl.startsWith("/uploads/products/")
+    ? path.basename(publicIdOrUrl)
+    : publicIdOrUrl;
+  if (
+    process.env.VERCEL === "1" ||
+    process.env.NODE_ENV === "production" ||
+    !/^fabiano_[A-Za-z0-9_-]+\.(jpg|png|webp|avif|gif)$/.test(fileName)
+  ) {
+    return false;
   }
 
-  return false;
+  try {
+    const uploadDir = path.join(process.cwd(), "public", "uploads", "products");
+    const filePath = path.join(uploadDir, fileName);
+    if (!filePath.startsWith(uploadDir + path.sep) || !fs.existsSync(filePath)) return false;
+    fs.unlinkSync(filePath);
+    return true;
+  } catch (error) {
+    console.error("Erreur suppression image locale:", error);
+    return false;
+  }
 }
