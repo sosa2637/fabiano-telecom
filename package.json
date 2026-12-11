@@ -18,7 +18,8 @@
     "clean:demo": "node scripts/clean-demo.js",
     "clean:all": "node scripts/clean-demo.js --all",
     "admin:create": "node scripts/create-admin.js",
-    "setup": "npm run prisma:generate && npm run prisma:push && npm run prisma:seed"
+    "setup": "npm run prisma:generate && npm run prisma:push && npm run prisma:seed",
+    "db:seed-catalogue-core": "node scripts/seed-catalogue-core.js"
   },
   "dependencies": {
     "@next/swc-wasm-nodejs": "^14.2.23",
