@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdminAuth, logAdminAction } from "@/lib/auth";
+import { requireAdminRole, logAdminAction } from "@/lib/auth";
 import { deleteImageFile } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request, { params }: { params: { id: string } }) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
     const body = await req.json();
     const { url, isPrimary, displayOrder, publicId, altText } = body || {};
 
@@ -48,6 +48,7 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     return NextResponse.json(newImage, { status: 201 });
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    if (error.message === "FORBIDDEN") return NextResponse.json({ error: "Accès réservé à la gestion des produits et des stocks." }, { status: 403 });
     console.error("Add product image error:", error);
     return NextResponse.json({ error: "Erreur lors de l'ajout de la photo." }, { status: 500 });
   }
@@ -55,7 +56,7 @@ export async function POST(req: Request, { params }: { params: { id: string } })
 
 export async function PUT(req: Request, { params }: { params: { id: string } }) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
     const body = await req.json();
     const images = body?.images;
     if (!Array.isArray(images) || images.length > 20) {
@@ -107,6 +108,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     return NextResponse.json(updatedImages);
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    if (error.message === "FORBIDDEN") return NextResponse.json({ error: "Accès réservé à la gestion des produits et des stocks." }, { status: 403 });
     if (error.message === "IMAGE_SCOPE_MISMATCH") {
       return NextResponse.json({ error: "Une image ne correspond pas à ce produit." }, { status: 400 });
     }
@@ -117,7 +119,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
 
 export async function DELETE(req: Request, { params }: { params: { id: string } }) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
     const { searchParams } = new URL(req.url);
     const imageId = searchParams.get("imageId");
     if (!imageId) return NextResponse.json({ error: "Identifiant imageId requis." }, { status: 400 });
@@ -151,6 +153,7 @@ export async function DELETE(req: Request, { params }: { params: { id: string } 
     return NextResponse.json({ success: true, images: remainingImages });
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    if (error.message === "FORBIDDEN") return NextResponse.json({ error: "Accès réservé à la gestion des produits et des stocks." }, { status: 403 });
     console.error("Delete product image error:", error);
     return NextResponse.json({ error: "Erreur lors de la suppression de la photo." }, { status: 500 });
   }
