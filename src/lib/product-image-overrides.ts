@@ -19,7 +19,7 @@ export function withProductImageOverride<T extends {
 }>(product: T): T {
   const imageUrl = PRODUCT_IMAGE_OVERRIDES[String(product.slug || "")];
   if (!imageUrl) return product;
-  return {
+  return ({
     ...product,
     images: [{
       id: `verified-image-${product.slug}`,
@@ -29,5 +29,4 @@ export function withProductImageOverride<T extends {
       isPrimary: true,
       displayOrder: 0,
     }],
-  };
-}
+  } as T);
