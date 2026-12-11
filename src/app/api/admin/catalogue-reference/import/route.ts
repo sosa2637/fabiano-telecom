@@ -49,7 +49,11 @@ export async function POST() {
           categoryId: category.id,
           brandId: brand.id,
           model: item.variant || null,
-          condition: item.condition?.toLowerCase().includes("reconditionné") ? "Reconditionné" : "Neuf",
+          condition: String(item.condition || "").toLowerCase().includes("reconditionné")
+            ? "Reconditionné"
+            : String(item.condition || "").toLowerCase().includes("confirmer")
+              ? "À confirmer"
+              : "Neuf",
           warranty: "À confirmer",
           stock: 0,
           isActive: true,
