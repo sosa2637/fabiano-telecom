@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdminAuth, logAdminAction } from "@/lib/auth";
+import { requireAdminRole, logAdminAction } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   try {
-    await requireAdminAuth();
+    await requireAdminRole(["SUPER_ADMIN", "SELLER", "DELIVERY_PERSON"]);
     const { searchParams } = new URL(req.url);
     const status = searchParams.get("status");
     const paymentStatus = searchParams.get("paymentStatus");
@@ -43,18 +43,38 @@ export async function GET(req: Request) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé à la gestion des commandes." }, { status: 403 });
+    }
     return NextResponse.json({ error: "Erreur serveur" }, { status: 500 });
   }
 }
 
 export async function PUT(req: Request) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "SELLER", "DELIVERY_PERSON"]);
     const body = await req.json();
     const { orderId, status, paymentStatus, trackingNumber, shippingCompanyId, cancellationReason } = body;
 
     if (!orderId) {
       return NextResponse.json({ error: "orderId requis" }, { status: 400 });
+    }
+
+    const allowedStatuses = new Set(["PENDING", "CONFIRMED", "PREPARING", "SHIPPED", "IN_TRANSIT", "DELIVERED", "CANCELLED"]);
+    const allowedPaymentStatuses = new Set(["PENDING", "PAID", "FAILED", "REFUNDED", "CANCELLED"]);
+    if (status !== undefined && !allowedStatuses.has(status)) {
+      return NextResponse.json({ error: "Statut de commande invalide." }, { status: 400 });
+    }
+    if (paymentStatus !== undefined && !allowedPaymentStatuses.has(paymentStatus)) {
+      return NextResponse.json({ error: "Statut de paiement invalide." }, { status: 400 });
+    }
+    if (admin.role === "DELIVERY_PERSON") {
+      if (paymentStatus !== undefined) {
+        return NextResponse.json({ error: "Un livreur ne peut pas modifier les paiements." }, { status: 403 });
+      }
+      if (status !== undefined && !["SHIPPED", "IN_TRANSIT", "DELIVERED"].includes(status)) {
+        return NextResponse.json({ error: "Un livreur ne peut modifier que le suivi de livraison." }, { status: 403 });
+      }
     }
 
     const existingOrder = await prisma.order.findUnique({
@@ -114,6 +134,9 @@ export async function PUT(req: Request) {
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé à la gestion des commandes." }, { status: 403 });
     }
     return NextResponse.json({ error: "Erreur modification commande" }, { status: 500 });
   }
