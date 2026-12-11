@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { withProductImageOverride } from "@/lib/product-image-overrides";
 
 export async function GET(
   req: Request,
@@ -50,8 +51,8 @@ export async function GET(
     });
 
     return NextResponse.json({
-      product,
-      similarProducts,
+      product: withProductImageOverride(product),
+      similarProducts: similarProducts.map(withProductImageOverride),
     });
   } catch (error) {
     console.error("Product GET error:", error);
