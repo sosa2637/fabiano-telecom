@@ -41,7 +41,7 @@ export default function CheckoutPage() {
   const [district, setDistrict] = useState("");
   const [address, setAddress] = useState("");
   const [deliveryType, setDeliveryType] = useState("YAOUNDE_DELIVERY");
-  const [paymentMethod, setPaymentMethod] = useState("MOMO");
+  const [paymentMethod, setPaymentMethod] = useState("PAYMENT_ON_CONFIRMATION");
   const [notes, setNotes] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -415,6 +415,11 @@ export default function CheckoutPage() {
               </h2>
             </div>
 
+            <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs leading-5 text-blue-900">
+              Le paiement en ligne (MTN MoMo, Orange Money et virement) n'est pas encore activé.
+              Envoyez votre commande sans effectuer de transfert : l'équipe Fabiano vous contactera
+              pour confirmer le règlement avant toute préparation.
+            </div>
             <div className="space-y-3">
               {PAYMENT_METHODS.map((pm) => {
                 // Cash on delivery only available for Yaoundé
