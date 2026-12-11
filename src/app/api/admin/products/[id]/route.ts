@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireAdminAuth, logAdminAction } from "@/lib/auth";
+import { requireAdminRole, logAdminAction } from "@/lib/auth";
 import { deleteImageFile } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +10,7 @@ export async function PUT(
   { params }: { params: { id: string } }
 ) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
     const body = await req.json();
 
     const {
@@ -165,6 +165,9 @@ export async function PUT(
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé à la gestion des produits et des stocks." }, { status: 403 });
+    }
     if (error.message === "IMAGE_SCOPE_MISMATCH") {
       return NextResponse.json({ error: "Une image ne correspond pas à ce produit." }, { status: 400 });
     }
@@ -207,6 +210,9 @@ export async function DELETE(
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé à la gestion des produits et des stocks." }, { status: 403 });
     }
     console.error("Delete product error:", error);
     return NextResponse.json({ error: "Erreur suppression produit" }, { status: 500 });
