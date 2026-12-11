@@ -181,7 +181,7 @@ export async function DELETE(
   { params }: { params: { id: string } }
 ) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
 
     // Nettoyer les fichiers médias physiques associés
     const productImages = await prisma.productImage.findMany({
