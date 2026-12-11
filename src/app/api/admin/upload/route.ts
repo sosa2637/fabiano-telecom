@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { requireAdminAuth, logAdminAction } from "@/lib/auth";
+import { requireAdminRole, logAdminAction } from "@/lib/auth";
 import { saveImageFile, deleteImageFile } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
     const formData = await req.formData();
     const file = formData.get("file") as File | null;
 
@@ -34,6 +34,9 @@ export async function POST(req: Request) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé à la gestion des produits et des médias." }, { status: 403 });
+    }
     console.error("Upload route error:", error);
     return NextResponse.json(
       { error: error.message || "Erreur lors du téléversement de l'image." },
@@ -44,7 +47,7 @@ export async function POST(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
-    const admin = await requireAdminAuth();
+    const admin = await requireAdminRole(["SUPER_ADMIN", "STOCK_MANAGER"]);
     const body = await req.json();
     const { url, publicId } = body;
 
@@ -66,6 +69,9 @@ export async function DELETE(req: Request) {
   } catch (error: any) {
     if (error.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    }
+    if (error.message === "FORBIDDEN") {
+      return NextResponse.json({ error: "Accès réservé à la gestion des produits et des médias." }, { status: 403 });
     }
     console.error("Delete media error:", error);
     return NextResponse.json({ error: "Erreur lors de la suppression." }, { status: 500 });
