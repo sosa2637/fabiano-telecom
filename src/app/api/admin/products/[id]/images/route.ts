@@ -5,189 +5,152 @@ import { deleteImageFile } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
 
-/**
- * Ajouter une photo à un produit
- */
-export async function POST(
-  req: Request,
-  { params }: { params: { id: string } }
-) {
+export async function POST(req: Request, { params }: { params: { id: string } }) {
   try {
     const admin = await requireAdminAuth();
     const body = await req.json();
-    const { url, isPrimary, displayOrder, publicId, altText } = body;
+    const { url, isPrimary, displayOrder, publicId, altText } = body || {};
 
-    if (!url) {
-      return NextResponse.json({ error: "L'URL de l'image est requise." }, { status: 400 });
+    if (typeof url !== "string" || url.length > 2048 || !/^(https:\/\/|\/uploads\/products\/)/.test(url)) {
+      return NextResponse.json({ error: "URL d'image invalide." }, { status: 400 });
     }
 
     const product = await prisma.product.findUnique({
       where: { id: params.id },
       include: { images: true },
     });
+    if (!product) return NextResponse.json({ error: "Produit non trouvé." }, { status: 404 });
 
-    if (!product) {
-      return NextResponse.json({ error: "Produit non trouvé" }, { status: 404 });
-    }
-
-    const shouldBePrimary = isPrimary || product.images.length === 0;
-
-    // Si cette image devient la principale, désactiver les autres
-    if (shouldBePrimary) {
-      await prisma.productImage.updateMany({
-        where: { productId: params.id },
-        data: { isPrimary: false },
+    const shouldBePrimary = Boolean(isPrimary) || product.images.length === 0;
+    const newImage = await prisma.$transaction(async (tx) => {
+      if (shouldBePrimary) {
+        await tx.productImage.updateMany({
+          where: { productId: params.id },
+          data: { isPrimary: false },
+        });
+      }
+      return tx.productImage.create({
+        data: {
+          productId: params.id,
+          url,
+          publicId: typeof publicId === "string" ? publicId.slice(0, 500) : null,
+          altText: typeof altText === "string" ? altText.slice(0, 200) : product.name,
+          isPrimary: shouldBePrimary,
+          displayOrder: Number.isSafeInteger(displayOrder) && displayOrder >= 0
+            ? displayOrder
+            : product.images.length,
+        },
       });
-    }
-
-    const nextOrder =
-      displayOrder !== undefined ? displayOrder : product.images.length;
-
-    const newImage = await prisma.productImage.create({
-      data: {
-        productId: params.id,
-        url,
-        publicId: publicId || null,
-        altText: altText || product.name,
-        isPrimary: shouldBePrimary,
-        displayOrder: nextOrder,
-      },
     });
 
-    await logAdminAction(
-      admin.userId,
-      "ADD_PRODUCT_IMAGE",
-      "ProductImage",
-      newImage.id,
-      `Ajout d'une photo pour le produit ${product.name}`
-    );
-
-    return NextResponse.json(newImage);
+    await logAdminAction(admin.userId, "ADD_PRODUCT_IMAGE", "ProductImage", newImage.id,
+      `Ajout d'une photo pour le produit ${product.name}`);
+    return NextResponse.json(newImage, { status: 201 });
   } catch (error: any) {
-    if (error.message === "UNAUTHORIZED") {
-      return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
-    }
+    if (error.message === "UNAUTHORIZED") return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     console.error("Add product image error:", error);
     return NextResponse.json({ error: "Erreur lors de l'ajout de la photo." }, { status: 500 });
   }
 }
 
-/**
- * Réorganiser les images ou modifier le statut principale
- */
-export async function PUT(
-  req: Request,
-  { params }: { params: { id: string } }
-) {
+export async function PUT(req: Request, { params }: { params: { id: string } }) {
   try {
     const admin = await requireAdminAuth();
     const body = await req.json();
-    const { images } = body; // Array of { id: string, isPrimary: boolean, displayOrder: number }
-
-    if (!Array.isArray(images)) {
-      return NextResponse.json({ error: "Format invalide." }, { status: 400 });
+    const images = body?.images;
+    if (!Array.isArray(images) || images.length > 20) {
+      return NextResponse.json({ error: "Format de galerie invalide." }, { status: 400 });
     }
 
-    // Mettre à jour chaque image
-    for (const img of images) {
-      if (img.id) {
-        await prisma.productImage.update({
-          where: { id: img.id },
-          data: {
-            isPrimary: Boolean(img.isPrimary),
-            displayOrder: typeof img.displayOrder === "number" ? img.displayOrder : 0,
-          },
+    const ids = images.map((img: any) => img?.id).filter((id: unknown) => typeof id === "string");
+    if (new Set(ids).size !== ids.length) {
+      return NextResponse.json({ error: "La galerie contient des images dupliquées." }, { status: 400 });
+    }
+
+    const ownedCount = ids.length
+      ? await prisma.productImage.count({ where: { productId: params.id, id: { in: ids } } })
+      : 0;
+    if (ownedCount !== ids.length) {
+      return NextResponse.json({ error: "Une image ne correspond pas à ce produit." }, { status: 400 });
+    }
+
+    const product = await prisma.product.findUnique({ where: { id: params.id }, select: { id: true } });
+    if (!product) return NextResponse.json({ error: "Produit non trouvé." }, { status: 404 });
+
+    const primaryIndex = images.findIndex((img: any) => Boolean(img?.isPrimary));
+    const normalized = images.map((img: any, index: number) => ({
+      id: img.id,
+      isPrimary: primaryIndex === -1 ? index === 0 : index === primaryIndex,
+      displayOrder: Number.isSafeInteger(img.displayOrder) && img.displayOrder >= 0
+        ? img.displayOrder
+        : index,
+    }));
+
+    await prisma.$transaction(async (tx) => {
+      await tx.productImage.updateMany({
+        where: { productId: params.id },
+        data: { isPrimary: false },
+      });
+      for (const img of normalized) {
+        const updated = await tx.productImage.updateMany({
+          where: { id: img.id, productId: params.id },
+          data: { isPrimary: img.isPrimary, displayOrder: img.displayOrder },
         });
+        if (updated.count !== 1) throw new Error("IMAGE_SCOPE_MISMATCH");
       }
-    }
+    });
 
     const updatedImages = await prisma.productImage.findMany({
       where: { productId: params.id },
       orderBy: { displayOrder: "asc" },
     });
-
     return NextResponse.json(updatedImages);
   } catch (error: any) {
-    if (error.message === "UNAUTHORIZED") {
-      return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    if (error.message === "UNAUTHORIZED") return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    if (error.message === "IMAGE_SCOPE_MISMATCH") {
+      return NextResponse.json({ error: "Une image ne correspond pas à ce produit." }, { status: 400 });
     }
     console.error("Update product images error:", error);
     return NextResponse.json({ error: "Erreur lors de la mise à jour des photos." }, { status: 500 });
   }
 }
 
-/**
- * Supprimer une photo individuellement
- */
-export async function DELETE(
-  req: Request,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(req: Request, { params }: { params: { id: string } }) {
   try {
     const admin = await requireAdminAuth();
     const { searchParams } = new URL(req.url);
     const imageId = searchParams.get("imageId");
+    if (!imageId) return NextResponse.json({ error: "Identifiant imageId requis." }, { status: 400 });
 
-    if (!imageId) {
-      return NextResponse.json({ error: "Identifiant imageId requis." }, { status: 400 });
-    }
+    const image = await prisma.productImage.findFirst({
+      where: { id: imageId, productId: params.id },
+    });
+    if (!image) return NextResponse.json({ error: "Image introuvable pour ce produit." }, { status: 404 });
 
-    const image = await prisma.productImage.findUnique({
-      where: { id: imageId },
+    const remainingImages = await prisma.$transaction(async (tx) => {
+      await tx.productImage.deleteMany({ where: { id: imageId, productId: params.id } });
+      const remaining = await tx.productImage.findMany({
+        where: { productId: params.id },
+        orderBy: { displayOrder: "asc" },
+      });
+      if (image.isPrimary && remaining[0]) {
+        await tx.productImage.update({
+          where: { id: remaining[0].id },
+          data: { isPrimary: true },
+        });
+      }
+      return remaining;
     });
 
-    if (!image) {
-      return NextResponse.json({ error: "Image introuvable" }, { status: 404 });
-    }
-
-    // Supprimer le fichier physique ou distant si publicId / url locale
     if (image.publicId || image.url.startsWith("/uploads/")) {
       await deleteImageFile(image.publicId || image.url);
     }
 
-    const wasPrimary = image.isPrimary;
-
-    // Supprimer l'enregistrement en base
-    await prisma.productImage.delete({
-      where: { id: imageId },
-    });
-
-    // Si l'image supprimée était l'image principale, désigner automatiquement la première image restante
-    if (wasPrimary) {
-      const remainingImage = await prisma.productImage.findFirst({
-        where: { productId: params.id },
-        orderBy: { displayOrder: "asc" },
-      });
-
-      if (remainingImage) {
-        await prisma.productImage.update({
-          where: { id: remainingImage.id },
-          data: { isPrimary: true },
-        });
-      }
-    }
-
-    await logAdminAction(
-      admin.userId,
-      "DELETE_PRODUCT_IMAGE",
-      "ProductImage",
-      imageId,
-      `Suppression de la photo ${imageId} du produit id ${params.id}`
-    );
-
-    const remainingImages = await prisma.productImage.findMany({
-      where: { productId: params.id },
-      orderBy: { displayOrder: "asc" },
-    });
-
-    return NextResponse.json({
-      success: true,
-      images: remainingImages,
-    });
+    await logAdminAction(admin.userId, "DELETE_PRODUCT_IMAGE", "ProductImage", imageId,
+      `Suppression de la photo ${imageId} du produit id ${params.id}`);
+    return NextResponse.json({ success: true, images: remainingImages });
   } catch (error: any) {
-    if (error.message === "UNAUTHORIZED") {
-      return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
-    }
+    if (error.message === "UNAUTHORIZED") return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     console.error("Delete product image error:", error);
     return NextResponse.json({ error: "Erreur lors de la suppression de la photo." }, { status: 500 });
   }
