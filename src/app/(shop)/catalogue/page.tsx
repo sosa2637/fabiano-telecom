@@ -16,6 +16,13 @@ import ProductCard from "@/components/shop/ProductCard";
 import MarketReferenceCard from "@/components/shop/MarketReferenceCard";
 import { formatFCFA } from "@/lib/whatsapp";
 
+const normalizeSearchText = (value: unknown) =>
+  String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .toLocaleLowerCase("fr")
+    .trim();
+
 function CatalogueContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -72,14 +79,21 @@ function CatalogueContent() {
         const brandData = await brandRes.json();
         const referenceData = await referenceRes.json();
 
-        const storeProducts = prodData.products || [];
+        // API endpoints may return { error } instead of arrays when the database is
+        // temporarily unavailable. Keep the static market catalogue usable regardless.
+        const storeProducts = Array.isArray(prodData?.products) ? prodData.products : [];
+        const databaseCategories = Array.isArray(catData) ? catData : [];
+        const databaseBrands = Array.isArray(brandData) ? brandData : [];
+        const referenceProductList = Array.isArray(referenceData?.products) ? referenceData.products : [];
+        const referenceCategoryList = Array.isArray(referenceData?.categories) ? referenceData.categories : [];
+        const referenceBrandList = Array.isArray(referenceData?.brands) ? referenceData.brands : [];
         const referenceCategories = new Map(
-          (referenceData.categories || []).map((category: any) => [category.slug, category])
+          referenceCategoryList.map((category: any) => [category.slug, category])
         );
         const referenceBrands = new Map(
-          (referenceData.brands || []).map((brand: any) => [brand.slug, brand])
+          referenceBrandList.map((brand: any) => [brand.slug, brand])
         );
-        const marketProducts = (referenceData.products || []).map((item: any) => {
+        const marketProducts = referenceProductList.map((item: any) => {
           // The API already returns brand/category objects; the JSON source stores strings.
           // Accept both shapes so reference products never pass objects as React text.
           const categoryValue =
@@ -139,23 +153,47 @@ function CatalogueContent() {
         );
 
         // Keep the real store inventory and add the wider market reference catalogue.
-        setProducts([...storeProducts, ...uniqueMarketProducts]);
+        const allProducts = [...storeProducts, ...uniqueMarketProducts];
+        setProducts(allProducts);
 
-        const mergedCategories = new Map<string, any>();
-        [...(catData || []), ...(referenceData.categories || [])].forEach((category: any) => {
-          if (category?.slug && !mergedCategories.has(category.slug)) {
-            mergedCategories.set(category.slug, category);
-          }
+        // Build facets from the products actually displayed, not from empty DB records.
+        const categoryLookup = new Map<string, any>();
+        [...databaseCategories, ...referenceCategoryList].forEach((category: any) => {
+          if (category?.slug) categoryLookup.set(category.slug, category);
         });
-        setCategories(Array.from(mergedCategories.values()));
+        const categoryCounts = new Map<string, number>();
+        allProducts.forEach((product: any) => {
+          const slug = product.category?.slug || "";
+          if (slug) categoryCounts.set(slug, (categoryCounts.get(slug) || 0) + 1);
+        });
+        setCategories(Array.from(categoryCounts.entries())
+          .map(([slug, count]) => ({
+            ...(categoryLookup.get(slug) || {}),
+            id: categoryLookup.get(slug)?.id || slug,
+            slug,
+            name: categoryLookup.get(slug)?.name || slug,
+            _count: { products: count },
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name, "fr")));
 
-        const mergedBrands = new Map<string, any>();
-        [...(brandData || []), ...(referenceData.brands || [])].forEach((brand: any) => {
-          if (brand?.slug && !mergedBrands.has(brand.slug)) {
-            mergedBrands.set(brand.slug, brand);
-          }
+        const brandLookup = new Map<string, any>();
+        [...databaseBrands, ...referenceBrandList].forEach((brand: any) => {
+          if (brand?.slug) brandLookup.set(brand.slug, brand);
         });
-        setBrands(Array.from(mergedBrands.values()));
+        const brandCounts = new Map<string, number>();
+        allProducts.forEach((product: any) => {
+          const slug = product.brand?.slug || "";
+          if (slug) brandCounts.set(slug, (brandCounts.get(slug) || 0) + 1);
+        });
+        setBrands(Array.from(brandCounts.entries())
+          .map(([slug, count]) => ({
+            ...(brandLookup.get(slug) || {}),
+            id: brandLookup.get(slug)?.id || slug,
+            slug,
+            name: brandLookup.get(slug)?.name || slug,
+            _count: { products: count },
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name, "fr")));
       } catch (e) {
         console.error("Failed to load catalog data", e);
       } finally {
@@ -171,12 +209,12 @@ function CatalogueContent() {
       .filter((p) => {
         // Search
         if (search.trim()) {
-          const q = search.toLowerCase();
-          const matchName = String(p.name || "").toLowerCase().includes(q);
-          const matchSku = String(p.sku || "").toLowerCase().includes(q);
-          const matchBrand = String(p.brand?.name || "").toLowerCase().includes(q);
-          const matchModel = String(p.model || "").toLowerCase().includes(q);
-          if (!matchName && !matchSku && !matchBrand && !matchModel) return false;
+          const q = normalizeSearchText(search);
+          const searchable = [
+            p.name, p.sku, p.brand?.name, p.model, p.variant,
+            p.category?.name, p.description, p.shortDesc,
+          ].map(normalizeSearchText);
+          if (!searchable.some((value) => value.includes(q))) return false;
         }
 
         // Category
@@ -205,12 +243,12 @@ function CatalogueContent() {
         }
 
         // In Stock
-        if (inStockOnly && p.stock <= 0) {
+        if (inStockOnly && Number(p.stock || 0) <= 0) {
           return false;
         }
 
         // Max Price
-        const effectivePrice = p.promoPrice && p.promoPrice > 0 ? p.promoPrice : p.price;
+        const effectivePrice = Number(p.promoPrice && p.promoPrice > 0 ? p.promoPrice : p.price || 0);
         if (effectivePrice > maxPrice) {
           return false;
         }
@@ -242,6 +280,9 @@ function CatalogueContent() {
   const conditionOptions = Array.from(
     new Set(products.map((product) => product.condition).filter(Boolean))
   ).sort((a, b) => String(a).localeCompare(String(b), "fr"));
+  const hasPromotions = products.some((product) => product.isPromo === true);
+  const hasNewProducts = products.some((product) => product.isNew === true);
+  const hasInStockProducts = products.some((product) => Number(product.stock || 0) > 0);
 
   const clearAllFilters = () => {
     setSearch("");
@@ -339,28 +380,31 @@ function CatalogueContent() {
                 <input
                   type="checkbox"
                   checked={promoOnly}
+                  disabled={!hasPromotions}
                   onChange={(e) => setPromoOnly(e.target.checked)}
-                  className="rounded text-red-600 focus:ring-red-500 h-4 w-4"
+                  className="rounded text-red-600 focus:ring-red-500 h-4 w-4 disabled:opacity-40"
                 />
-                <span className="text-red-600 font-bold">🔥 En promotion uniquement</span>
+                <span className={hasPromotions ? "text-red-600 font-bold" : "text-slate-400"}>🔥 Promotions {hasPromotions ? "" : "(aucune actuellement)"}</span>
               </label>
               <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={newOnly}
+                  disabled={!hasNewProducts}
                   onChange={(e) => setNewOnly(e.target.checked)}
-                  className="rounded text-blue-600 focus:ring-blue-500 h-4 w-4"
+                  className="rounded text-blue-600 focus:ring-blue-500 h-4 w-4 disabled:opacity-40"
                 />
-                <span>Nouveautés</span>
+                <span className={hasNewProducts ? "" : "text-slate-400"}>Nouveautés {hasNewProducts ? "" : "(aucune actuellement)"}</span>
               </label>
               <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={inStockOnly}
+                  disabled={!hasInStockProducts}
                   onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="rounded text-emerald-600 focus:ring-emerald-500 h-4 w-4"
+                  className="rounded text-emerald-600 focus:ring-emerald-500 h-4 w-4 disabled:opacity-40"
                 />
-                <span>En stock à Yaoundé</span>
+                <span className={hasInStockProducts ? "" : "text-slate-400"}>En stock à Yaoundé {hasInStockProducts ? "" : "(stock à confirmer)"}</span>
               </label>
             </div>
 
@@ -685,28 +729,31 @@ function CatalogueContent() {
                 <input
                   type="checkbox"
                   checked={promoOnly}
+                  disabled={!hasPromotions}
                   onChange={(e) => setPromoOnly(e.target.checked)}
-                  className="rounded text-red-600"
+                  className="rounded text-red-600 disabled:opacity-40"
                 />
-                <span className="text-red-600 font-bold">Promotions</span>
+                <span className={hasPromotions ? "text-red-600 font-bold" : "text-slate-400"}>Promotions {hasPromotions ? "" : "(aucune actuellement)"}</span>
               </label>
               <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700">
                 <input
                   type="checkbox"
                   checked={newOnly}
+                  disabled={!hasNewProducts}
                   onChange={(e) => setNewOnly(e.target.checked)}
-                  className="rounded text-blue-600"
+                  className="rounded text-blue-600 disabled:opacity-40"
                 />
-                <span>Nouveautés</span>
+                <span className={hasNewProducts ? "" : "text-slate-400"}>Nouveautés {hasNewProducts ? "" : "(aucune actuellement)"}</span>
               </label>
               <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700">
                 <input
                   type="checkbox"
                   checked={inStockOnly}
+                  disabled={!hasInStockProducts}
                   onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="rounded text-emerald-600"
+                  className="rounded text-emerald-600 disabled:opacity-40"
                 />
-                <span>En stock</span>
+                <span className={hasInStockProducts ? "" : "text-slate-400"}>En stock {hasInStockProducts ? "" : "(stock à confirmer)"}</span>
               </label>
             </div>
 
