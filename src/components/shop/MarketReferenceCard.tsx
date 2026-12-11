@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, ImageOff, ExternalLink } from "lucide-react";
+import { MessageCircle, ImageOff, ExternalLink, Smartphone, Laptop, Headphones, Watch, Cable, BatteryCharging, ShieldCheck, Tv, HardDrive, Monitor, Mouse, Phone, Camera, Router, Package } from "lucide-react";
 import { SITE_INFO } from "@/lib/constants";
 import { formatFCFA } from "@/lib/whatsapp";
 
@@ -25,6 +25,25 @@ interface Props {
 
 export default function MarketReferenceCard({ product }: Props) {
   const [imageFailed, setImageFailed] = React.useState(false);
+  const categoryIcon = (() => {
+    const slug = product.category?.name?.toLowerCase() || "";
+    if (slug.includes("smartphone")) return Smartphone;
+    if (slug.includes("ordinateur")) return Laptop;
+    if (slug.includes("audio") || slug.includes("casque")) return Headphones;
+    if (slug.includes("montre") || slug.includes("connect")) return Watch;
+    if (slug.includes("chargeur") || slug.includes("câble") || slug.includes("cable")) return Cable;
+    if (slug.includes("powerbank") || slug.includes("batterie")) return BatteryCharging;
+    if (slug.includes("verre") || slug.includes("coque") || slug.includes("protection")) return ShieldCheck;
+    if (slug.includes("téléviseur") || slug.includes("television")) return Tv;
+    if (slug.includes("stockage")) return HardDrive;
+    if (slug.includes("écran") || slug.includes("moniteur")) return Monitor;
+    if (slug.includes("périphérique") || slug.includes("peripherique")) return Mouse;
+    if (slug.includes("téléphone") || slug.includes("telephone")) return Phone;
+    if (slug.includes("sécurité") || slug.includes("camera")) return Camera;
+    if (slug.includes("réseau") || slug.includes("reseau")) return Router;
+    return Package;
+  })();
+  const CategoryIcon = categoryIcon;
   const message = encodeURIComponent(
     `Bonjour Fabiano Telecom, je souhaite connaître votre prix et la disponibilité de : ${product.name}${product.variant ? " (" + product.variant + ")" : ""}.`
   );
@@ -38,9 +57,14 @@ export default function MarketReferenceCard({ product }: Props) {
         {product.imageUrl && !imageFailed ? (
           <img src={product.imageUrl} alt={product.name} loading="lazy" onError={() => setImageFailed(true)} className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 hover:scale-105" />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white/70 text-slate-400">
-            <ImageOff className="h-8 w-8" />
-            <span className="text-[10px] font-semibold uppercase tracking-wide">Photo à vérifier</span>
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-300 bg-white/70 px-4 text-slate-400">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+              <CategoryIcon className="h-9 w-9" strokeWidth={1.5} />
+            </div>
+            <div className="text-center">
+              <p className="text-xs font-bold text-slate-600">{product.brand.name}</p>
+              <p className="mt-1 text-[10px] font-medium uppercase tracking-wide">Visuel non fourni</p>
+            </div>
           </div>
         )}
         <span className="absolute left-3 top-3 rounded-full bg-blue-600 px-2.5 py-1 text-[9px] font-bold text-white">Fabiano Telecom</span>
