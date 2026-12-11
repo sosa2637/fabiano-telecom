@@ -12,8 +12,22 @@ async function main() {
     if (brand?.name && brand?.slug) brandsBySlug.set(brand.slug, brand);
   }
 
-  console.log("Initialisation des catégories et marques Fabiano Telecom...");
+  console.log("Initialisation des rôles, catégories et marques Fabiano Telecom...");
   console.log("Aucun produit, prix, stock, client ou commande ne sera créé.");
+
+  const roles = [
+    { name: "SUPER_ADMIN", description: "Accès total à la gestion de la boutique." },
+    { name: "STOCK_MANAGER", description: "Gestion des produits, images et stocks." },
+    { name: "SELLER", description: "Gestion des clients et des commandes." },
+    { name: "DELIVERY_PERSON", description: "Suivi des livraisons et expéditions." },
+  ];
+  for (const role of roles) {
+    await prisma.role.upsert({
+      where: { name: role.name },
+      update: { description: role.description },
+      create: role,
+    });
+  }
 
   for (let index = 0; index < categories.length; index += 1) {
     const category = categories[index];
@@ -49,7 +63,8 @@ async function main() {
     prisma.brand.count(),
   ]);
 
-  console.log(`Terminé : ${categoryCount} catégories et ${brandCount} marques disponibles.`);
+  const roleCount = await prisma.role.count();
+  console.log(`Terminé : ${roleCount} rôles, ${categoryCount} catégories et ${brandCount} marques disponibles.`);
   console.log("Les prix et stocks réels restent à saisir dans l'administration.");
 }
 
