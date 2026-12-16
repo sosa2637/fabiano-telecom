@@ -21,6 +21,7 @@ import {
   Menu,
   X,
   Bell,
+  Database,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -36,6 +37,7 @@ const NAV_ITEMS = [
   { name: "Contenu & Réglages", href: "/admin/contenu", icon: Settings },
   { name: "Administrateurs & Rôles", href: "/admin/utilisateurs", icon: ShieldAlert },
   { name: "Rapports & Ventes", href: "/admin/rapports", icon: BarChart3 },
+  { name: "Base de données", href: "/admin/database", icon: Database },
 ];
 
 export default function AdminLayout({
@@ -47,6 +49,7 @@ export default function AdminLayout({
   const router = useRouter();
   const [adminUser, setAdminUser] = useState<{ name: string; role: string; email: string } | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const visibleNavItems = NAV_ITEMS.filter((item) => item.href !== "/admin/database" || adminUser?.role === "SUPER_ADMIN");
 
   // If we are on the login page, render children directly without the layout
   const isLoginPage = pathname === "/admin/login";
@@ -106,7 +109,7 @@ export default function AdminLayout({
 
           {/* Navigation Links */}
           <nav className="space-y-1">
-            {NAV_ITEMS.map((item) => {
+            {visibleNavItems.map((item) => {
               const Icon = item.icon;
               const isActive =
                 item.href === "/admin"
@@ -200,7 +203,7 @@ export default function AdminLayout({
               </div>
 
               <nav className="space-y-1">
-                {NAV_ITEMS.map((item) => (
+                {visibleNavItems.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
